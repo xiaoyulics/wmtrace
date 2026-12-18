@@ -1,0 +1,5 @@
+{"id":"method","tool":"qwen_evidence","arguments":{"id":"qwen-1-4-1-synthid","mode":"methods"}}
+{"id":"slot","tool":"qwen_evidence","arguments":{"id":"qwen-1-4-1-synthid","mode":"keys","key_sha256":"caf604568fead6f56ec7e5095ff0dbc855fc436d9c93b20a0771a80aeb6926d6"}}
+{"id":"trace","tool":"qwen_trace","arguments":{"id":"qwen-1-4-1-synthid","lag":47}}
+{"id":"singleton","tool":"qwen_evidence","arguments":{"id":"qwen-1-12-1-synthid","mode":"methods"}}
+{"id":"frontier","tool":"qwen_evidence","arguments":{"id":"qwen-1-4-1-synthid","mode":"frontier","budget":0.1}}

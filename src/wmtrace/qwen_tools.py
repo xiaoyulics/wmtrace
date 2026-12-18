@@ -88,6 +88,20 @@ def definitions():
             ),
         ),
         descriptor(
+            "qwen_evidence",
+            "Infer a hidden watermark method or public key slot from one observed token. "
+            "Frontier mode measures entropy headroom at a shared KL budget in nats. "
+            "The 16 public key slots are only available for bundled Qwen recordings.",
+            dict(
+                id=S,
+                mode=enum("methods", "keys", "frontier"),
+                budget={"type": "number"},
+                key_sha256=S,
+                **pin,
+            ),
+            ["id"],
+        ),
+        descriptor(
             "qwen_power",
             "Ideal randomized power at conditional false-positive rate 1%, assuming known key, prompt, position and token distributions. Model index required. No attribution claims about natural text.",
             dict(model=N, prompt_index=N, **pin),
@@ -250,6 +264,10 @@ class QwenReader:
             obj = qwen.verify(self.paths)
             if qwen.panel_digest(obj["sha256"].values()) != self.panel_id:
                 raise ValueError("panel_id mismatch. Reopen the recording")
+        elif name == "qwen_evidence":
+            from .evidence import query
+
+            obj = query(self, args)
         elif name == "qwen_trace":
             obj = _trace(
                 qwen.evidence(args["id"], self.paths, expected_panel=self.panel_id),

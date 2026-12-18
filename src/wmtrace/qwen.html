@@ -1531,6 +1531,7 @@
             <p id="limitNote"></p>
             <p id="observed"></p>
             <p id="attribution"></p>
+            <a id="openEvidence" class="link" hidden>Compare methods and public key slots →</a>
             <p id="limitFoot">
               Switch is the probability that shared noise yields different first tokens. Power is the
               probability of flagging a marked draw with the optimal randomized test. These are
@@ -2133,6 +2134,10 @@
         }
       }
       function drawLimits() {
+        if (report.bundled) {
+          $("openEvidence").hidden = false;
+          $("openEvidence").href = "evidence.html#case=" + trial.id + "&mode=methods&lag=" + lag;
+        }
         const m = data.limits.models.find((row) => row.index === model.index);
         const p = m.prompts.find((row) => row.prompt_index === promptOf(trial));
         const selected = p.arms[arm];

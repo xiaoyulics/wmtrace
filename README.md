@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://xiaoyulics.com/wmtrace/qwen.html#case=qwen-0-1-47-gamma&amp;lag=11"><b>Explore Qwen</b></a> ·
+  <a href="https://xiaoyulics.com/wmtrace/evidence.html#case=qwen-1-4-1-synthid&amp;mode=methods">Evidence</a> ·
   <a href="https://xiaoyulics.com/wmtrace/">Propagation</a> ·
   <a href="https://xiaoyulics.com/wmtrace/arena.html">Arena</a> ·
   <a href="https://xiaoyulics.com/wmtrace/time-machine.html">Time Machine</a> ·
@@ -24,6 +25,7 @@ In a SmolLM2 recording, Gamma turns *As the sun rises* into *As the sun rose*. *
 
 | Research question | Start here |
 | --- | --- |
+| Does a long divergence give a detector more evidence? | [Evidence](https://xiaoyulics.com/wmtrace/evidence.html#case=qwen-1-4-1-synthid&mode=methods&lag=47) · [Theory and scope](docs/evidence.md) |
 | Can two watermarks have similar effects on average yet choose different tokens? | [Compare Gamma and KGW](https://xiaoyulics.com/wmtrace/qwen.html#case=qwen-0-0-4-gamma&lag=12&against=kgw) · [Qwen data](docs/qwen.md) |
 | How much can one token tell an ideal detector? | [Detection limits](docs/detection-limits.md) |
 | How do seven built-in watermarks and my own processor change the same logits? | [Arena](https://xiaoyulics.com/wmtrace/arena.html) · [Write a processor](docs/algorithms.md) |
@@ -34,17 +36,18 @@ In a SmolLM2 recording, Gamma turns *As the sun rises* into *As the sun rose*. *
 
 ## Quickstart
 
-Python 3.9+ · Standard library replay · Optional CPU inference · Research preview 0.7.0
+Python 3.9+ · Standard library replay · Optional CPU inference · Research preview 0.8.0
 
 ~~~sh
 git clone https://github.com/xiaoyulics/wmtrace.git
 cd wmtrace
 python -m pip install .
 wmtrace qwen --verify --html qwen.html --csv qwen.csv
+wmtrace evidence --html evidence.html --csv evidence.csv
 wmtrace verify-study --html study.html --csv curves.csv
 ~~~
 
-Open `qwen.html` or `study.html` locally. No weights or API key are needed for the recorded examples. To run a new prompt, see [local model setup](docs/models.md). To cite the software, use [CITATION.cff](CITATION.cff).
+Open `qwen.html`, `evidence.html` or `study.html` locally. No weights or API key are needed for the recorded examples. To run a new prompt, see [local model setup](docs/models.md). To cite the software, use [CITATION.cff](CITATION.cff).
 
 ## Seven watermarks, one draw
 
@@ -74,6 +77,20 @@ The [Katana study](docs/qwen.md) crosses **Qwen2.5-0.5B** and **Qwen3-1.7B-Base*
 On both checkpoints, Gamma changes the first draw more often than KGW under ideal shared sampling. Yet at a 1% false-positive budget, an ideal detector has lower power for Gamma. This [calculation](docs/detection-limits.md) assumes the detector knows the key, prompt, intervention position and both sampling distributions.
 
 [Run your own watermark on Qwen](docs/qwen.md#run-your-own-watermark) · [Experimental design](docs/qwen.md) · [Generation code](examples/qwen/run.py) · [Replay checks](docs/qwen-verification.json) · [Per-prompt limits](docs/qwen-limits.json)
+
+## Can one token identify a watermark?
+
+Qwen3 finishes *“When the river froze overnight, the villagers decided to”* with **move**. Its unmarked twin picks **make**. All 48 recorded token IDs differ. With a shared decoder after the first draw and fresh future randomness, the other 47 tokens add **zero new information** about the source once the first token is known.
+
+[![The recorded token move has different implications for method and key attribution](docs/evidence.png)](https://xiaoyulics.com/wmtrace/evidence.html#case=qwen-1-4-1-synthid&mode=methods&lag=0)
+
+1. [Guess the method](https://xiaoyulics.com/wmtrace/evidence.html#case=qwen-1-4-1-synthid&mode=methods&lag=0). With the public key fixed and equal priors on seven methods, observing this one ID assigns **90.1%** posterior probability to SynthID-Text.
+2. [Guess the key](https://xiaoyulics.com/wmtrace/evidence.html#case=qwen-1-4-1-synthid&mode=keys&lag=0). Fix SynthID-Text and give 16 public keys equal prior probability. Slot 11 leads at **51.2%**. The actual key, slot 00, gets **40.3%**.
+3. [Adjust the entropy budget](https://xiaoyulics.com/wmtrace/evidence.html#case=qwen-1-4-1-synthid&mode=frontier&budget=0.10). Change the mean KL allowance on the fixed unmarked candidate sets and compare maximum entropy with the detection power of an ideal single race.
+
+The [study and paper guide](docs/evidence.md) connects the information profile of [Li, Gao et al.](https://arxiv.org/abs/2607.13003), the contextual entropy optimizer of [Gao, Li et al.](https://arxiv.org/abs/2612.22262) and the [TRACE selection rule](https://arxiv.org/abs/2607.08400). The [Katana experiment](examples/qwen/keys.py) evaluates 5,376 marked first-step distributions. The additional keys supply conditional scores. All displayed continuations use the original public key. These calculations identify experimental labels only.
+
+[Information profiles](docs/forensics.md) · [Reward constraints](docs/frontier.md) · [Numerical results](docs/evidence.json) · [Agent queries](examples/qwen/evidence.jsonl)
 
 ## Give an agent a research question
 

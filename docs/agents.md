@@ -57,6 +57,7 @@ wmtrace agent --jsonl < examples/qwen/queries.jsonl
 | `qwen_compare` | Direct mismatch between `target` and `reference`. `filter` restricts the paged witnesses only. |
 | `qwen_find` | Find a `resplit`, `changed` winner, `unchanged` winner or a changed path `shared` with another method. |
 | `qwen_trace` | Token ID paths and first winners. Set `include_race` for candidate evidence and `include_text` for the prompt and token labels. |
+| `qwen_evidence` | Infer the generating method, compare public candidate keys, or calculate entropy headroom on fixed supports. |
 | `qwen_power` | Ideal known-key power for a model or one prompt. See [assumptions](detection-limits.md). |
 
 To serve [your own panel](qwen.md#run-your-own-watermark), run `wmtrace agent --qwen-input custom.jsonl --mcp`. Repeat `--qwen-input` for additional recordings in the same order as the HTML export. For Python use `StudyReader(qwen_paths=["custom.jsonl"])`. The host chooses the files. The agent can read scores and provenance without executing processor code.
@@ -68,6 +69,12 @@ wmtrace agent qwen_compare '{"model":0,"target":"gamma","reference":"kgw","lag":
 ~~~
 
 Read `contributors.items[0]`. Use its `id` and `reference_id` in two `qwen_trace` calls at lag 12, or append `fragment` to [the Qwen viewer](https://xiaoyulics.com/wmtrace/qwen.html). The same seed, prompt and unmarked path occur in both results. The [study guide](qwen.md) describes censoring, shared draws and replication.
+
+### What can the observer actually infer?
+
+Run [the example queries](../examples/qwen/evidence.jsonl) with `wmtrace agent --jsonl < examples/qwen/evidence.jsonl`. They hold the first observed token fixed and change the question. For `mode="methods"` the observer knows the key. For `mode="keys"` it knows the method. Entries in `posterior` align with `labels`. The observer has a uniform prior and sees no seed or actual source label. Returns include those identifiers for independent auditing. Use `panel_id` to pin the original recording and `key_sha256` to pin the additional scores in keys mode. Only the bundled study has matching key captures.
+
+In `mode="frontier"` pass a nonnegative `budget` in nats. The optimizer uses unmarked supports across all prompts of the selected model with one shared budget. A result outside the viewer's 0.01-nat grid from zero through 0.50 has a null fragment. Use [the standalone optimizer](frontier.md) for custom rewards. [Detailed interpretation and replication](evidence.md)
 
 ## Find a counterexample in three calls
 

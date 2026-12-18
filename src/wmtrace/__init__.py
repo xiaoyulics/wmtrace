@@ -35,6 +35,9 @@ from .pulse_web import render_pulse
 from .study import run_study, verify_study, load_study, save_study
 from .curves import curves
 from .detection import detection_limit, attribution_limit
+from .forensics import information_profile, update_registry
+from .frontier import solve_frontier, bellman_frontier
+from .evidence import selection_race, selection_power, render_evidence
 from .qwen_web import render_qwen
 from .qwen_tools import QwenReader
 from .sensitivity import sensitivity
@@ -47,7 +50,7 @@ from .extra import SWEET, Delta, DiPmark, SynthID, registry as _extra_methods
 # Arena recordings. Register the new classes from their own fingerprinted module.
 _BUILTINS.update({slug: type(impl) for slug, impl in _extra_methods().items()})
 
-__version__ = "0.7.0"
+__version__ = "0.8.0"
 __all__ = [
     "atlas_curve",
     "expand_atlas",
@@ -74,6 +77,13 @@ __all__ = [
     "curves",
     "render_qwen",
     "QwenReader",
+    "information_profile",
+    "update_registry",
+    "solve_frontier",
+    "bellman_frontier",
+    "selection_race",
+    "selection_power",
+    "render_evidence",
     "detection_limit",
     "attribution_limit",
     "sensitivity",

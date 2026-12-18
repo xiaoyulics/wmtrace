@@ -1,0 +1,1663 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Watermark evidence · wmtrace</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :root {
+        --ink: #252d48;
+        --muted: #646e86;
+        --blue: #425b97;
+        --line: #e0e5ef;
+        --mist: #eff2f9;
+        --paper: #fefeff;
+        --serif: "Iowan Old Style", Charter, Georgia, serif;
+        --mono: ui-monospace, "SF Mono", Menlo, monospace;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        font: 14px/1.55 var(--sans);
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+        accent-color: var(--blue);
+        min-width: 0;
+      }
+      button,
+      select {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        background: transparent;
+        cursor: pointer;
+        border: 1px solid #d0d6e4;
+        padding: 7px 13px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 510;
+        transition:
+          background-color 0.13s,
+          color 0.13s;
+      }
+      button:enabled:hover,
+      select:hover {
+        background: var(--mist);
+      }
+      button:disabled {
+        cursor: default;
+      }
+      .solid {
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+      }
+      .solid:enabled:hover {
+        background: #41568e;
+      }
+      .link,
+      a {
+        color: var(--muted);
+        text-decoration: none;
+        border: 0;
+        background: transparent;
+        padding: 4px 0;
+        font-weight: 490;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .link:enabled:hover,
+      a:hover {
+        background: transparent;
+        color: var(--blue);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      :focus-visible {
+        outline: 2px solid #6b84bf;
+        outline-offset: 2px;
+      }
+      p,
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.55px;
+      }
+      h3 {
+        font-size: 15px;
+        margin-top: 18px;
+      }
+      .wrap {
+        max-width: 1320px;
+        width: 91%;
+        margin: 0 auto;
+      }
+      .flex {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        flex-wrap: wrap;
+      }
+      .push {
+        margin-left: auto;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      header > .flex {
+        min-height: 71px;
+        gap: 21px;
+      }
+      .logo {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font: 700 27px/1 var(--serif);
+        letter-spacing: -1px;
+      }
+      .logo svg {
+        color: var(--blue);
+      }
+      h1 {
+        font-size: 16px;
+        line-height: 1.2;
+        font-weight: 490;
+        color: #545f7d;
+        padding-left: 21px;
+        border-left: 1px solid #c6cede;
+        letter-spacing: -0.3px;
+      }
+      nav .link,
+      nav a {
+        margin-right: 8px;
+      }
+
+      :root {
+        --red: #b44934;
+        --fog: #f1f4fa;
+      }
+      *,
+      *::before,
+      *::after {
+        min-width: 0;
+      }
+      .mono {
+        font: 12px var(--mono);
+        white-space: nowrap;
+      }
+      .small {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      h2 {
+        font-size: 18px;
+        line-height: 1.25;
+        letter-spacing: -0.5px;
+        font-weight: 620;
+      }
+      button:disabled {
+        opacity: 0.42;
+      }
+      .link {
+        color: var(--blue);
+      }
+      #overview {
+        margin: 24px 0 19px;
+      }
+      #heading {
+        font: 500 32px/1.28 var(--serif);
+        letter-spacing: -0.7px;
+      }
+      #description {
+        margin-top: 4px;
+        font-size: 13px;
+        color: #546684;
+      }
+      #filters {
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      select {
+        padding: 6px 9px;
+        height: 34px;
+        max-width: 180px;
+      }
+      #mode {
+        gap: 3px;
+        background: var(--fog);
+        padding: 3px;
+        border-radius: 9px;
+      }
+      #mode button {
+        padding: 4px 13px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        color: var(--muted);
+      }
+      #mode button[aria-pressed="true"] {
+        color: var(--ink);
+        background: white;
+        border-color: #d9dfeb;
+        box-shadow: 0 1px 2px #252d480a;
+      }
+
+      :root {
+        --sea: #17786d;
+        --rust: #b34f32;
+        --slate: #536486;
+      }
+      .wrap {
+        max-width: 1260px;
+      }
+      header .wrap {
+        padding-block: 12px;
+      }
+      #model {
+        max-width: 260px;
+      }
+      #settings {
+        gap: 9px;
+      }
+      #filters .link {
+        font-size: 12px;
+        margin-left: 4px;
+      }
+      #filters select {
+        font-size: 13px;
+      }
+      #mode {
+        flex-wrap: nowrap;
+      }
+      #mode button {
+        white-space: nowrap;
+      }
+      .stage {
+        display: grid;
+        grid-template-columns: 1.42fr 1fr;
+        gap: clamp(27px, 3vw, 52px);
+      }
+      .paper {
+        background: var(--fog);
+        border-radius: 17px;
+        padding: 22px 26px;
+      }
+      section p.small {
+        margin-top: 6px;
+        color: var(--slate);
+      }
+      #posterior {
+        overflow-wrap: anywhere;
+      }
+      #posterior h2 {
+        font-size: 19px;
+      }
+      #baseline {
+        font: 12px var(--mono);
+        color: var(--muted);
+      }
+      #columns,
+      .barrow {
+        display: grid;
+        grid-template-columns: 23% 1fr 14% 16%;
+        align-items: center;
+        gap: 8px;
+      }
+      #columns {
+        margin: 19px 0 6px;
+        font: 12px var(--sans);
+        color: var(--slate);
+      }
+      #columns > *:nth-child(n + 3),
+      .barrow .mono {
+        text-align: right;
+      }
+      .barrow {
+        border-top: 1px solid #dde3ed;
+        min-height: 37px;
+        font-size: 13px;
+      }
+      .barrow b {
+        font-weight: 520;
+        line-height: 1.2;
+      }
+      .track {
+        height: 11px;
+        background: #dfe6f1;
+        border-radius: 0 4px 4px 0;
+        position: relative;
+      }
+      .track i {
+        height: 100%;
+        display: block;
+        background: #6d84b9;
+        border-radius: 0 4px 4px 0;
+      }
+      .track::after {
+        content: "";
+        position: absolute;
+        left: var(--prior);
+        top: -3px;
+        width: 1px;
+        height: 17px;
+        background: #485673;
+      }
+      .keys .barrow {
+        min-height: 26px;
+      }
+      .keys .track {
+        height: 8px;
+      }
+      .keys .track::after {
+        height: 14px;
+      }
+      .source b,
+      .source .mono {
+        color: var(--sea);
+        font-weight: 600;
+      }
+      .source .track i {
+        background: var(--sea);
+      }
+      .source b::after {
+        content: " ●";
+        font-size: 10px;
+      }
+      .legend {
+        margin-top: 11px;
+        gap: 9px 18px;
+      }
+      .legend span:first-child {
+        color: var(--sea);
+      }
+      #finding {
+        border-top: 1px solid #d9e2ef;
+        margin-top: 15px;
+        padding-top: 13px;
+        font-size: 13px;
+      }
+      #finding b {
+        font-weight: 600;
+      }
+      aside {
+        padding: 8px 0;
+      }
+      #quote,
+      #frontPrompt {
+        margin: 14px 0 10px;
+        font: 20px/1.46 var(--serif);
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+      mark {
+        background: #d6eee8;
+        color: #156659;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+      #outcomes {
+        font-size: 13px;
+        gap: 12px;
+      }
+      #outcomes .mono {
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+      #outcomes b {
+        font-weight: 560;
+        color: var(--sea);
+      }
+      #paths {
+        border-top: 1px solid var(--line);
+        margin-top: 20px;
+        padding-top: 20px;
+      }
+      #paths h3 {
+        font-size: 16px;
+        margin: 0;
+      }
+      #lag {
+        font: 14px var(--mono);
+      }
+      #meter {
+        position: relative;
+        margin: 15px 0 0;
+        padding-top: 1px;
+      }
+      #meter .flex {
+        font-size: 12.5px;
+        margin-bottom: 7px;
+      }
+      #meter .line + .flex {
+        margin-top: 14px;
+      }
+      #meter .line {
+        height: 20px;
+        display: flex;
+        gap: 2px;
+        cursor: pointer;
+        touch-action: pan-y;
+      }
+      .line i {
+        flex: 1;
+        border-radius: 2px;
+        background: #dfe5f1;
+        position: relative;
+      }
+      .line i.change {
+        background: #cc6d4d;
+      }
+      .line i.signal {
+        background: var(--sea);
+      }
+      .line i.none {
+        background: transparent;
+        border: 1px solid var(--line);
+      }
+      .line i.active {
+        outline: 1px solid var(--ink);
+        outline-offset: 1px;
+      }
+      input[type="range"] {
+        width: 100%;
+        margin: 10px 0 0;
+        display: block;
+        cursor: pointer;
+      }
+      #pathStatus {
+        color: var(--rust);
+      }
+      #bits {
+        color: var(--sea);
+      }
+      #paths p {
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      #paths .small {
+        font-size: 12.5px;
+      }
+      #openTrial {
+        color: var(--blue);
+        margin-top: 10px;
+        display: inline-block;
+      }
+      #aggregate,
+      footer {
+        margin: 25px 0 20px;
+        border-top: 1px solid var(--line);
+        padding-top: 19px;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin: 20px 0;
+      }
+      .facts > div {
+        border-left: 1px solid var(--line);
+        padding: 0 20px;
+      }
+      .facts > div:first-child {
+        border: none;
+        padding-left: 0;
+      }
+      .facts strong {
+        display: block;
+        font: 500 27px/1.28 var(--serif);
+        letter-spacing: -0.4px;
+        margin: 5px 0;
+      }
+      .facts span {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .facts b {
+        font-weight: 560;
+      }
+      footer a {
+        font-size: 13px;
+        color: var(--blue);
+      }
+      footer p {
+        margin-bottom: 7px;
+      }
+      #frontierPlot {
+        display: block;
+        width: 100%;
+        height: 232px;
+        margin-top: 13px;
+        touch-action: pan-y;
+        cursor: pointer;
+      }
+      #budgetLine {
+        font-size: 13px;
+        margin-top: 16px;
+      }
+      #budgetLine output {
+        font: 14px var(--mono);
+        color: var(--blue);
+      }
+      #frontFacts {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      #frontFacts > div {
+        padding-inline: 12px;
+      }
+      #frontFacts > div:first-child {
+        padding-left: 0;
+      }
+      #frontFacts strong {
+        font-size: 24px;
+      }
+      #promptChart {
+        display: grid;
+        gap: 4px;
+        height: 114px;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        align-items: end;
+        position: relative;
+        margin-top: 18px;
+        border-bottom: 1px solid #c0cada;
+      }
+      #promptChart button {
+        position: relative;
+        height: 100%;
+        border: 0;
+        display: block;
+        padding: 0;
+        border-radius: 0;
+        transition: none;
+      }
+      #promptChart button:hover,
+      #promptChart button[aria-pressed="true"] {
+        background: #e7ecf5;
+      }
+      #promptChart i {
+        position: absolute;
+        left: 12%;
+        bottom: 0;
+        width: 76%;
+        border-radius: 3px 3px 0 0;
+        background: #bfd0e5;
+      }
+      #promptChart i:last-child {
+        background: #6388a9;
+        border-radius: 0;
+      }
+      #promptChart [aria-pressed="true"] i:last-child {
+        background: var(--sea);
+      }
+      #promptChart [aria-pressed="true"] i:first-child {
+        background: #98d3c0;
+      }
+      #promptChart [aria-pressed="true"]::after {
+        content: "";
+        position: absolute;
+        left: calc(50% - 3px);
+        top: -7px;
+        width: 6px;
+        height: 6px;
+        background: var(--sea);
+        border-radius: 50%;
+      }
+      #frontLegend {
+        margin-top: 5px;
+      }
+      #frontDetail {
+        padding-top: 12px;
+        margin-top: 13px;
+        border-top: 1px solid var(--line);
+      }
+      #frontDetail p {
+        font-size: 13px;
+      }
+      #race + h3 {
+        margin-top: 14px;
+      }
+      #frontMetrics b {
+        font: 500 23px/1.2 var(--serif);
+        letter-spacing: -0.2px;
+      }
+      #frontPrompt {
+        font-size: 18px;
+      }
+      #frontCaption,
+      .fine {
+        font-size: 13px;
+        color: var(--slate);
+      }
+      dialog {
+        border: none;
+        padding: 24px 29px;
+        max-width: min(92vw, 610px);
+        color: var(--ink);
+        overflow-wrap: anywhere;
+        box-shadow: 0 14px 44px #1e33592f;
+        border-radius: 16px;
+      }
+      dialog::backdrop {
+        background: #14223d55;
+      }
+      dialog p {
+        margin: 13px 0 0;
+      }
+      dialog a {
+        color: var(--blue);
+      }
+      code,
+      textarea {
+        font: 12.5px/1.65 var(--mono);
+        display: block;
+        border-radius: 8px;
+        padding: 14px;
+        background: var(--fog);
+        overflow-wrap: anywhere;
+        margin: 14px 0;
+        white-space: pre-wrap;
+        width: 100%;
+      }
+      #status {
+        color: var(--sea);
+      }
+      @media (max-width: 1040px) {
+        .stage {
+          grid-template-columns: 1.25fr 1fr;
+          gap: 22px;
+        }
+        .paper {
+          padding: 18px;
+        }
+        .barrow,
+        #columns {
+          grid-template-columns: 25% 1fr 15% 16%;
+          gap: 6px;
+        }
+        .facts div {
+          padding-inline: 13px;
+        }
+      }
+      @media (max-width: 885px) {
+        .stage {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        #mode {
+          margin-left: 0;
+        }
+        #filters #settings {
+          margin-left: 0;
+        }
+        #meter .line {
+          height: 16px;
+        }
+        #columns,
+        .barrow {
+          grid-template-columns: 24% 1fr 13% 15%;
+        }
+        .facts {
+          grid-template-columns: 1fr 1fr;
+          row-gap: 14px;
+        }
+        .facts > div:nth-child(3) {
+          border: none;
+          padding-left: 0;
+        }
+        #frontFacts > div:nth-child(3) {
+          border-left: 1px solid var(--line);
+          padding-left: 12px;
+        }
+        #paths,
+        #aggregate {
+          margin-top: 14px;
+          padding-top: 14px;
+        }
+      }
+      @media (max-width: 670px) {
+        header > .flex {
+          gap: 10px;
+        }
+        header nav {
+          margin: 0 !important;
+          width: 100%;
+          gap: 11px !important;
+        }
+        header .logo {
+          font-size: 25px;
+          gap: 8px;
+        }
+        header .logo svg {
+          width: 33px;
+        }
+        h1 {
+          font-size: 14px;
+          padding-left: 12px;
+        }
+        header #export {
+          margin-left: auto;
+        }
+        header button {
+          padding: 5px 9px;
+          font-size: 12px;
+        }
+        header nav .link {
+          margin-right: 0;
+        }
+        #heading {
+          font-size: 26px;
+        }
+        #overview {
+          margin: 17px 0 13px;
+          gap: 12px;
+        }
+        #filters {
+          gap: 7px;
+          margin-bottom: 14px;
+        }
+        #filters select {
+          padding: 5px 6px;
+          max-width: 100%;
+          font-size: 12px;
+        }
+        #filters .link {
+          margin-left: 0;
+        }
+        #mode {
+          width: 100%;
+        }
+        #mode button {
+          flex: 1;
+          padding: 5px 3px;
+          font-size: 12px;
+        }
+        #settings {
+          gap: 7px;
+        }
+        .paper {
+          padding: 16px 14px;
+          border-radius: 13px;
+        }
+        #posterior h2 {
+          font-size: 17px;
+        }
+        #columns,
+        .barrow {
+          grid-template-columns: 25% 1fr 17% 18%;
+          gap: 5px;
+        }
+        .barrow b,
+        #columns,
+        #baseline,
+        .mono {
+          font-size: 11px;
+        }
+        #columns {
+          line-height: 1.1;
+        }
+        .barrow {
+          min-height: 34px;
+        }
+        #meter .line {
+          gap: 1px;
+        }
+        .facts strong {
+          font-size: 23px;
+        }
+        #frontFacts strong {
+          font-size: 18px;
+        }
+        .facts b,
+        .facts span {
+          font-size: 12px;
+        }
+        dialog {
+          padding: 18px;
+        }
+        #frontierPlot {
+          height: 202px;
+        }
+        #quote {
+          font-size: 18px;
+        }
+      }
+      @media (max-width: 390px) {
+        #columns,
+        .barrow {
+          grid-template-columns: 25% 1fr 16% 21%;
+        }
+        header nav button.link {
+          font-size: 12px;
+        }
+        #status:empty {
+          display: none;
+        }
+
+        header nav {
+          gap: 6px !important;
+        }
+        header button {
+          padding: 4px 7px;
+        }
+        #frontFacts > div {
+          padding-inline: 6px;
+        }
+        #frontFacts strong {
+          font-size: 17px;
+        }
+        #mode button {
+          font-size: 11px;
+        }
+        .barrow b,
+        #columns,
+        .barrow .mono {
+          font-size: 10px;
+        }
+        #filters select {
+          max-width: 54%;
+        }
+        #frontFacts b {
+          font-size: 11px;
+        }
+      }
+      @media print {
+        header nav,
+        #mode,
+        #export,
+        #paths input,
+        #links,
+        button.link {
+          display: none;
+        }
+        body {
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap flex">
+        <div class="logo">
+          <svg
+            width="39"
+            height="34"
+            viewBox="0 0 44 38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 23 C11 18 10 4 19 4 S27 29 41 14M2 27 C13 22 11 8 19 8 S27 33 41 18M3 31 C15 25 12 12 19 12 S27 37 41 22M8 33 C17 28 14 16 19 16 S26 40 40 27"
+            /></svg
+          >wmtrace
+        </div>
+        <h1>Watermark evidence</h1>
+        <nav class="flex push">
+          <button class="link" id="method">Guide</button
+          ><button class="link" id="agent">Agent</button><button id="export">Export JSON</button
+          ><button class="solid" id="share">Copy link</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="overview" class="flex">
+        <div>
+          <h2 id="heading"></h2>
+          <p id="description"></p>
+        </div>
+        <div class="flex push" id="mode" role="group" aria-label="Analysis">
+          <button id="methods">Methods</button><button id="keys">Key slots</button
+          ><button id="frontier">Entropy frontier</button>
+        </div>
+      </section>
+      <div id="filters" class="flex">
+        <select id="model" aria-label="Model"></select>
+        <select id="prompt" aria-label="Prompt"></select>
+        <div class="flex" id="settings">
+          <select id="arm" aria-label="Recorded watermark"></select>
+          <select id="seed" aria-label="Seed"></select>
+          <button class="link" id="strongest">Most informative seed →</button>
+        </div>
+        <span class="small push" id="status" role="status"></span>
+      </div>
+
+      <div id="attribution">
+        <div class="stage">
+          <section class="paper" id="posterior">
+            <div class="flex">
+              <h2 id="chartTitle"></h2>
+              <span class="push" id="baseline"></span>
+            </div>
+            <p class="small" id="assumption"></p>
+            <div id="columns">
+              <span id="sourceType"></span><span>Posterior</span><span>Share</span
+              ><span>Likelihood</span>
+            </div>
+            <div id="rows"></div>
+            <div class="legend small flex">
+              <span>● Recorded source</span><span id="priorMarker"></span
+              ><span>Bar length · 0 to 100%</span>
+            </div>
+            <div id="finding"></div>
+          </section>
+          <aside>
+            <div class="flex">
+              <h2>Recorded draw</h2>
+              <span class="push mono" id="tokenId"></span>
+            </div>
+            <div id="quote"><span id="prefix"></span><mark id="observed"></mark></div>
+            <div id="outcomes" class="flex">
+              <span>Unmarked <span id="plain" class="mono"></span></span><span id="actual"></span>
+            </div>
+            <section id="paths">
+              <div class="flex">
+                <h3>After the watermark stops</h3>
+                <span class="mono push" id="lag"></span>
+              </div>
+              <div id="meter">
+                <div class="flex">
+                  <span>Recorded path vs. unmarked</span><span class="push" id="pathStatus"></span>
+                </div>
+                <div id="changes" class="line" aria-hidden="true"></div>
+                <div class="flex">
+                  <span>New information given the prefix</span><span class="push" id="bits"></span>
+                </div>
+                <div id="signal" class="line" aria-hidden="true"></div>
+                <input
+                  id="seek"
+                  type="range"
+                  min="0"
+                  step="1"
+                  aria-label="Lag from watermarked token"
+                />
+                <div class="flex small"><span>+0</span><span id="horizon" class="push"></span></div>
+              </div>
+              <p id="pathDetail"></p>
+              <p class="small">
+                Both paths return to the same decoder at +1. With fresh independent draws, a later
+                token adds no source information once the entire prefix is known.
+              </p>
+              <a id="openTrial">Replay this position on Qwen ↗</a>
+            </section>
+          </aside>
+        </div>
+        <section id="aggregate">
+          <h2>Across all first tokens for this prompt</h2>
+          <p id="experiment" class="small"></p>
+          <div class="facts">
+            <div>
+              <b>Mean information</b><strong id="info"></strong
+              ><span>Expected reduction in uncertainty</span>
+            </div>
+            <div>
+              <b>Best single guess</b><strong id="accuracy"></strong><span id="chance"></span>
+            </div>
+            <div>
+              <b id="listName"></b><strong id="list"></strong
+              ><span>Probability the source is on the list</span>
+            </div>
+            <div>
+              <b>Detection power</b><strong id="power"></strong
+              ><span>Unknown source, 1% false-positive budget</span>
+            </div>
+          </div>
+          <p class="fine" id="drift"></p>
+        </section>
+      </div>
+
+      <div class="stage" id="capacity" hidden>
+        <section class="paper">
+          <div class="flex">
+            <h2>Maximum mean entropy</h2>
+            <span class="small push">Nats per token</span>
+          </div>
+          <p class="small" id="frontScope"></p>
+          <svg id="frontierPlot" aria-hidden="true"></svg>
+          <div id="budgetLine" class="flex">
+            <label for="budget">Mean KL budget</label
+            ><output class="push" id="cost" for="budget"></output>
+          </div>
+          <input type="range" id="budget" min="0" step="1" />
+          <div class="facts" id="frontFacts">
+            <div><b>At baseline</b><strong id="startH"></strong></div>
+            <div><b>At budget</b><strong id="endH"></strong></div>
+            <div><b>Gain</b><strong id="gainH"></strong></div>
+          </div>
+          <p class="fine" id="frontCaption"></p>
+        </section>
+        <aside>
+          <h2>Where does the entropy go?</h2>
+          <p class="small">
+            Compare the unmarked policy and the optimized policy. Select a prompt to inspect its
+            share of the budget.
+          </p>
+          <div id="promptChart" role="group" aria-label="Entropy per prompt"></div>
+          <div class="flex small">
+            <span id="frontLegend"></span><span class="push" id="barScale"></span>
+          </div>
+          <div id="frontDetail">
+            <div id="promptTitle" class="small"></div>
+            <div id="frontPrompt"></div>
+            <div id="frontMetrics" class="flex"></div>
+            <p id="frontCost"></p>
+          </div>
+          <div id="race">
+            <h3>Ideal race power at 1% false positives</h3>
+            <div class="flex" style="margin-top: 6px">
+              Mean across prompts <b class="push" id="raceMean"></b>
+            </div>
+            <div class="flex">Selected prompt <b class="push" id="racePrompt"></b></div>
+            <p class="small">
+              A hypothetical single selection with fresh independent uniforms. Adapted from TRACE
+              §4.1, without an agent log or tally channel.
+            </p>
+          </div>
+          <h3>What the ceiling means</h3>
+          <p class="fine">
+            Entropy bounds the information a watermark can convey about its key when averaging over
+            keys preserves the token distribution. A higher bound alone gives no guarantee of better
+            detection.
+          </p>
+        </aside>
+      </div>
+      <footer>
+        <p class="small">Research behind this view</p>
+        <p>
+          <a href="https://arxiv.org/abs/2607.13003" target="_blank" rel="noopener"
+            >Li, Gao et al. · Watermark Forensics for Generative Models ↗</a
+          >
+        </p>
+        <p>
+          <a href="https://arxiv.org/abs/2612.22262" target="_blank" rel="noopener"
+            >Gao, Li et al. · Watermarking Post-Trained Language Models on the Entropy Frontier ↗</a
+          >
+        </p>
+        <p>
+          <a href="https://arxiv.org/abs/2607.08400" target="_blank" rel="noopener"
+            >Gao, Li et al. · TRACE, selection channel §4.1 ↗</a
+          >
+        </p>
+        <p class="small">
+          Independent calculations on wmtrace recordings. Public research keys identify experimental
+          slots only. These results cannot establish authorship.
+        </p>
+      </footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="title">
+      <div class="flex">
+        <h2 id="title"></h2>
+        <button class="link push" id="close">Close ×</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <script>
+      "use strict";
+      const data = __WMTRACE_EVIDENCE__;
+      const $ = (id) => document.getElementById(id),
+        put = (id, x) => ($(id).textContent = x);
+      function element(parent, tag, label, cls) {
+        const node = document.createElement(tag);
+        if (label != null) node.textContent = label;
+        if (cls) node.className = cls;
+        parent.append(node);
+        return node;
+      }
+      const pct = (v) =>
+        v == null
+          ? "—"
+          : v > 0 && v < 0.0005
+            ? "<0.1%"
+            : v < 1 && v > 0.9995
+              ? ">99.9%"
+              : (v * 100).toFixed(1) + "%";
+      const nats = (v) => v.toFixed(3),
+        bits = (v) => Math.max(0, v / Math.LN2).toFixed(3) + " bits";
+      const glyph = (v) =>
+        v.trim() ||
+        v.replace(/ /g, "␣").replace(/\n/g, "↵").replace(/\t/g, "⇥").replace(/\r/g, "␍") ||
+        "∅";
+      const methods = Object.keys(data.methods);
+      const modes = ["methods", "keys", "frontier"];
+      let model, prompt, seed, arm, lag, mode, budget, timer;
+      const current = () => data.models[model],
+        context = () => current().prompts[prompt],
+        trial = () => context().trials[seed - 1],
+        observed = () => trial()[arm];
+      const registry = () => (mode === "keys" ? context().keys[arm] : context().methods);
+      const event = () => registry().observations[observed()[0]];
+      const caseId = () => ["qwen", model, prompt, seed, arm].join("-");
+      const frontier = () => current().frontier[budget];
+      const cap = (n, min, max) => Math.max(min, Math.min(Number.isInteger(n) ? n : min, max));
+      const keyLabel = (i) => "Key " + String(i).padStart(2, "0");
+      function options(el, n, title) {
+        if (el.options.length === n) return;
+        el.replaceChildren();
+        for (let i = 0; i < n; i++) el.add(new Option(title + (i + 1), String(i)));
+      }
+      data.models.forEach((m, i) => $("model").add(new Option(m.model, String(i))));
+      methods.forEach((k) => $("arm").add(new Option(data.methods[k], k)));
+      function fragment() {
+        const q = new URLSearchParams({ case: caseId(), mode });
+        if (mode === "frontier") q.set("budget", frontier().budget);
+        else q.set("lag", lag);
+        return "#" + q.toString();
+      }
+      function sync() {
+        if (location.hash !== fragment()) {
+          try {
+            history.replaceState(null, "", fragment());
+          } catch {}
+        }
+      }
+      function load() {
+        const q = new URLSearchParams(location.hash.slice(1) || data.selection?.slice(1));
+        const c = (q.get("case") || "qwen-0-1-47-gamma").split("-");
+        model = cap(Number(c[1]), 0, data.models.length - 1);
+        prompt = cap(Number(c[2]), 0, current().prompts.length - 1);
+        seed = cap(Number(c[3]), 1, context().trials.length);
+        arm = methods.includes(c[4]) ? c[4] : methods[0];
+        mode = modes.includes(q.get("mode")) ? q.get("mode") : "methods";
+        lag = q.has("lag") ? Number(q.get("lag")) : q.has("case") ? 0 : 11;
+        const v = q.has("budget") ? Number(q.get("budget")) : 0.15;
+        budget = current().frontier.reduce(
+          (j, x, i, f) => (Math.abs(x.budget - v) < Math.abs(f[j].budget - v) ? i : j),
+          0,
+        );
+        render();
+      }
+      function render() {
+        const hasKeys = !!context().keys?.[arm];
+        $("keys").hidden = !hasKeys;
+        if (mode === "keys" && !hasKeys) mode = "methods";
+        const front = mode === "frontier";
+        $("attribution").hidden = $("settings").hidden = front;
+        $("capacity").hidden = !front;
+        $("model").value = model;
+        options($("prompt"), current().prompts.length, "Prompt ");
+        $("prompt").value = prompt;
+        options($("seed"), context().trials.length, "Seed ");
+        $("seed").value = seed - 1;
+        $("arm").value = arm;
+        for (const tab of modes) $(tab).setAttribute("aria-pressed", mode === tab);
+        put(
+          "heading",
+          front ? "How much entropy can the decoder gain?" : "What does one token reveal?",
+        );
+        put(
+          "description",
+          front
+            ? "Explore the maximum entropy at a fixed KL budget from the original decoder."
+            : "A single watermark at +0. Unmarked decoding from +1. Shared draws throughout the replay.",
+        );
+        if (front) {
+          showFrontier();
+          return;
+        }
+        const [token, label, mask] = observed(),
+          s = registry(),
+          o = event(),
+          keys = mode === "keys",
+          n = o.posterior.length;
+        const source = keys ? 0 : methods.indexOf(arm);
+        put("chartTitle", keys ? "Which key fits this token?" : "Which watermark fits this token?");
+        $("posterior").classList.toggle("keys", keys);
+        put("baseline", n + " candidates");
+        put(
+          "assumption",
+          "Observe “" +
+            glyph(label) +
+            "” only. " +
+            (keys
+              ? "Fix " +
+                data.methods[arm] +
+                " and vary the key. Slot 00 generated every recorded example."
+              : "Fix the public key and vary the method."),
+        );
+        put("sourceType", keys ? "Slot" : "Method");
+        put("priorMarker", "│ Equal prior " + pct(1 / n));
+        const rows = $("rows");
+        rows.replaceChildren();
+        rows.style.setProperty("--prior", 100 / n + "%");
+        const candidates = o.posterior
+          .map((p, i) => ({
+            p,
+            i,
+            label: keys ? keyLabel(i) : data.methods[methods[i]],
+            likelihood: p * n * o.observation_prob,
+          }))
+          .sort((a, b) => b.p - a.p || a.i - b.i);
+        for (const x of candidates) {
+          const row = element(rows, "div", null, "barrow" + (x.i === source ? " source" : ""));
+          element(row, "b", x.label);
+          const track = element(row, "div", null, "track");
+          element(track, "i").style.width = x.p * 100 + "%";
+          element(row, "span", pct(x.p), "mono");
+          element(row, "span", pct(Math.min(1, x.likelihood)), "mono");
+          row.title =
+            x.label +
+            " · Probability of this token given the candidate " +
+            pct(x.likelihood) +
+            " · Posterior " +
+            pct(x.p);
+        }
+        const top = candidates.filter((x) => x.p === candidates[0].p),
+          original = candidates.find((x) => x.i === source);
+        const finding = $("finding");
+        finding.replaceChildren();
+        element(finding, "b", "Information gain for this draw · " + bits(o.surprise) + ". ");
+        finding.append(
+          (top.length === 1
+            ? top[0].label + " leads with " + pct(top[0].p) + ". "
+            : top.length + " candidates tie at " + pct(top[0].p) + " each. ") +
+            (top.some((x) => x.i === source)
+              ? ""
+              : "The recorded source, " + original.label + ", receives " + pct(original.p) + "."),
+        );
+        put("prefix", context().prompt + " ");
+        put("observed", glyph(label));
+        put("tokenId", "ID " + token);
+        put("plain", "“" + glyph(trial().plain[1]) + "”");
+        put(
+          "actual",
+          data.methods[arm] +
+            " · " +
+            (keys ? keyLabel(0) + " · " : "") +
+            (token === trial().plain[0] ? "Same first token" : "Changed first token"),
+        );
+        put(
+          "experiment",
+          "Known prompt and model, uniform prior over " +
+            n +
+            (keys ? " key slots for " + data.methods[arm] : " watermark methods") +
+            ". These expectations use the full post-filter laws, independent of seed.",
+        );
+        put("info", bits(s.information));
+        put("accuracy", pct(s.map_accuracy));
+        put("chance", "Random guessing · " + pct(1 / n));
+        put("listName", "Best list of " + s.top_k);
+        put("list", pct(s.list_accuracy));
+        put("power", pct(s.mixture_power));
+        put(
+          "drift",
+          "Total variation from unmarked decoding, after averaging over candidates · " +
+            pct(s.drift_tv) +
+            ". Detection compares this mixture to unmarked decoding for the selected prompt.",
+        );
+        for (const id of ["changes", "signal"]) {
+          const line = $(id);
+          line.replaceChildren();
+          for (let i = 0; i < mask.length; i++) {
+            element(
+              line,
+              "i",
+              null,
+              id === "changes"
+                ? { 0: "", 1: "change", "-": "none" }[mask[i]]
+                : i === 0 && s.information > 0
+                  ? "signal"
+                  : "",
+            );
+          }
+        }
+        put("horizon", "+" + (mask.length - 1));
+        $("seek").max = mask.length - 1;
+        showLag(lag);
+      }
+      function showLag(i) {
+        const mask = observed()[2],
+          s = registry();
+        lag = cap(i, 0, mask.length - 1);
+        for (const id of ["changes", "signal"]) {
+          $(id).querySelector(".active")?.classList.remove("active");
+          $(id).children[lag].classList.add("active");
+        }
+        $("seek").value = lag;
+        put("lag", "+" + lag);
+        put("pathStatus", { 0: "Same ID", 1: "Different IDs", "-": "Unpaired" }[mask[lag]]);
+        put("bits", bits(lag === 0 ? s.information : 0) + " expected");
+        const count = [...mask].filter((v) => v === "1").length,
+          total = mask.replaceAll("-", "").length;
+        put(
+          "pathDetail",
+          count +
+            " of " +
+            total +
+            " paired positions differ in this replay. At +0 the expected information about the " +
+            (mode === "keys" ? "key slot" : "method") +
+            " is " +
+            bits(s.information) +
+            ".",
+        );
+        $("openTrial").href = "qwen.html#case=" + caseId() + "&lag=" + lag;
+        sync();
+      }
+
+      function drawCurve() {
+        const svg = $("frontierPlot"),
+          series = current().frontier,
+          f = frontier();
+        const w = svg.clientWidth,
+          h = svg.clientHeight,
+          l = 43,
+          r = w - 17,
+          t = 15,
+          b = h - 27;
+        const min = series[0].entropy,
+          max = Math.max(min + 0.001, ...series.map((v) => v.entropy));
+        const x = (i) => l + ((r - l) * i) / (series.length - 1),
+          y = (v) => b - ((b - t) * (v - min)) / (max - min);
+        svg.replaceChildren();
+        function node(tag, props, label) {
+          const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+          for (const [k, v] of Object.entries(props)) el.setAttribute(k, v);
+          if (label != null) el.textContent = label;
+          svg.append(el);
+          return el;
+        }
+        function label(px, py, v, anchor) {
+          node(
+            "text",
+            {
+              x: px,
+              y: py,
+              fill: "#536486",
+              "font-family": "ui-monospace, monospace",
+              "font-size": 10.5,
+              "text-anchor": anchor,
+            },
+            v,
+          );
+        }
+        for (let j = 0; j <= 4; j++) {
+          const v = min + ((max - min) * j) / 4;
+          label(l - 7, y(v) + 4, v.toFixed(2), "end");
+          node("line", {
+            x1: l,
+            x2: r,
+            y1: y(v),
+            y2: y(v),
+            stroke: "#cbd6e8",
+            "stroke-dasharray": j ? "3 4" : "0",
+          });
+        }
+        for (let j = 0; j <= 5; j++) {
+          const i = Math.round((j * (series.length - 1)) / 5);
+          label(x(i), b + 19, series[i].budget.toFixed(2), "middle");
+        }
+        node("polyline", {
+          points: series.map((v, i) => x(i) + "," + y(v.entropy)).join(" "),
+          stroke: "#17786d",
+          "stroke-width": 2.3,
+          fill: "none",
+          "stroke-linejoin": "round",
+        });
+        node("line", {
+          x1: x(budget),
+          x2: x(budget),
+          y1: b,
+          y2: y(f.entropy),
+          stroke: "#496497",
+          "stroke-dasharray": "3 3",
+        });
+        node("circle", {
+          cx: x(budget),
+          cy: y(f.entropy),
+          r: 5.5,
+          fill: "#17786d",
+          stroke: "white",
+          "stroke-width": 2,
+        });
+        svg.onclick = (e) => {
+          budget = cap(
+            Math.round(
+              ((e.clientX - svg.getBoundingClientRect().left - l) / (r - l)) * (series.length - 1),
+            ),
+            0,
+            series.length - 1,
+          );
+          showFrontier();
+        };
+      }
+      function showFrontier() {
+        const modelData = current(),
+          series = modelData.frontier,
+          base = series[0],
+          f = frontier();
+        const before = base.policies[prompt],
+          after = f.policies[prompt];
+        $("budget").max = series.length - 1;
+        $("budget").value = budget;
+        put("cost", f.budget.toFixed(2) + " nats");
+        put(
+          "frontScope",
+          "Average over " +
+            modelData.prompts.length +
+            " prompts, holding each prompt’s unmarked post-filter support fixed. No reward constraint.",
+        );
+        put("startH", nats(base.entropy));
+        put("endH", nats(f.entropy));
+        put("gainH", "+" + nats(Math.max(0, f.entropy - base.entropy)));
+        put(
+          "frontCaption",
+          "The optimum uses " +
+            nats(f.kl) +
+            " nats of mean KL. Raise each token probability to the power θ = " +
+            nats(f.theta) +
+            " and normalize within its prompt.",
+        );
+        put("frontLegend", "Dark · baseline   /   Light · additional entropy");
+        const chart = $("promptChart");
+        const max = Math.max(0.01, ...f.policies.map((v) => v.entropy));
+        put("barScale", "0 – " + max.toFixed(2) + " nats");
+        if (chart.children.length !== f.policies.length) {
+          chart.replaceChildren();
+          f.policies.forEach((row, i) => {
+            const button = element(chart, "button");
+            element(button, "i");
+            element(button, "i");
+            button.onclick = () => {
+              prompt = i;
+              render();
+            };
+          });
+        }
+        f.policies.forEach((a, i) => {
+          const button = chart.children[i],
+            h = base.policies[i].entropy;
+          const title = "Prompt " + (i + 1) + " · " + nats(h) + " → " + nats(a.entropy) + " nats";
+          button.title = title;
+          button.setAttribute("aria-label", title);
+          button.setAttribute("aria-pressed", prompt === i);
+          button.children[0].style.height = (100 * a.entropy) / max + "%";
+          button.children[1].style.height = (100 * h) / max + "%";
+        });
+        put("promptTitle", "Prompt " + (prompt + 1) + " · " + modelData.model);
+        put("frontPrompt", context().prompt);
+        const metrics = $("frontMetrics");
+        metrics.replaceChildren();
+        element(metrics, "b", nats(before.entropy) + " → " + nats(after.entropy) + " nats");
+        put(
+          "frontCost",
+          "This prompt uses " +
+            nats(after.kl) +
+            " nats of KL. The budget applies to the mean across prompts.",
+        );
+        $("race").hidden = f.selection_power == null;
+        if (f.selection_power != null) {
+          put("raceMean", pct(base.selection_power) + " → " + pct(f.selection_power));
+          put("racePrompt", pct(before.selection_power) + " → " + pct(after.selection_power));
+        }
+        drawCurve();
+        sync();
+      }
+      function chooseStrongest() {
+        let i = 0;
+        context().trials.forEach((trial, index) => {
+          const trialInfo = registry().observations[trial[arm][0]].surprise;
+          const prev = registry().observations[context().trials[i][arm][0]].surprise;
+          if (trialInfo > prev) i = index;
+        });
+        seed = i + 1;
+        lag = 0;
+        render();
+      }
+      $("strongest").onclick = chooseStrongest;
+      $("strongest").title =
+        "Largest posterior change among recorded seeds for this prompt and method";
+      $("model").onchange = (e) => {
+        model = Number(e.target.value);
+        render();
+      };
+      $("prompt").onchange = (e) => {
+        prompt = Number(e.target.value);
+        render();
+      };
+      $("arm").onchange = (e) => {
+        arm = e.target.value;
+        render();
+      };
+      $("seed").onchange = (e) => {
+        seed = 1 + Number(e.target.value);
+        render();
+      };
+      $("seek").oninput = (e) => showLag(Number(e.target.value));
+      for (const id of ["changes", "signal"])
+        $(id).onclick = (e) => {
+          const p = $(id).getBoundingClientRect();
+          showLag(Math.floor(((e.clientX - p.left) / p.width) * observed()[2].length));
+        };
+      $("budget").oninput = (e) => {
+        budget = Number(e.target.value);
+        showFrontier();
+      };
+      for (const id of modes)
+        $(id).onclick = () => {
+          mode = id;
+          render();
+        };
+      function openBox(title) {
+        const el = $("body");
+        el.replaceChildren();
+        put("title", title);
+        if (!$("dialog").open) $("dialog").showModal();
+        return el;
+      }
+      $("close").onclick = () => $("dialog").close();
+      $("method").onclick = () => {
+        const box = openBox(
+          mode === "frontier" ? "How the frontier is calculated" : "How the evidence is calculated",
+        );
+        const p = (t) => element(box, "p", t);
+        if (mode === "frontier") {
+          p(
+            "Every prompt starts with its unmarked token distribution after temperature, top-k and top-p filtering. All positive-probability tokens remain eligible. No other IDs can enter.",
+          );
+          p(
+            "The solver maximizes mean entropy subject to a cap on mean KL divergence from these distributions. All prompts share one exponent. At θ = 1 the distribution is unchanged. At θ = 0 it is uniform over its allowed tokens.",
+          );
+          p(
+            "This finite-support calculation omits the reward constraint. It makes no prediction about the quality of these hypothetical policies.",
+          );
+          if (frontier().selection_power != null)
+            p(
+              "For each policy, draw a fresh independent uniform U for every token. Pick the largest log probability plus Gumbel noise −log(−log U). For the chosen token, the score −log(1−U) exceeds the 1% null threshold with probability 1−0.99^(1/p) given a winner of mass p. Average this probability over winners. This single-selection calculation adapts TRACE §4.1 and omits action logs and the tally channel.",
+            );
+        } else {
+          p(
+            "Assume the prompt and model are known. Start with a uniform prior over the candidates. Only the first sampled token ID is shown to the observer. Labels, random draws and the actual generating source are withheld.",
+          );
+          p(
+            "Likelihood is the probability of the observed ID under a candidate. Normalize these values across all candidates to obtain the posterior. The colored dot identifies the recorded generator, even when another candidate has greater posterior probability.",
+          );
+          p(
+            "Information gain for a draw is the KL divergence from the posterior to the prior, in bits. Its expectation over the mixture of all possible observations gives the first step’s mutual information. A later step has zero conditional information under the common restored decoder and fresh future noise.",
+          );
+          p(
+            "For each possible first token, predict the most likely source, or list the top candidates. Average the resulting success probabilities over the token mixture. Detection instead tests that mixture against unmarked decoding at a conditional false-positive budget of 1%, allowing randomization at the threshold.",
+          );
+          p(
+            "The replay uses a fixed public key and recorded sampling seeds. It illustrates one outcome. The probabilities use fresh ideal draws over the recorded post-filter laws.",
+          );
+        }
+        if (mode === "keys") {
+          p(
+            "The example always comes from slot 00. The analytic calculation treats the source as unknown, with equal prior weight on each public research slot. Slot numbers do not identify users.",
+          );
+          if (current().key_sha256)
+            element(box, "p", "Key score SHA-256 · " + current().key_sha256, "small");
+        }
+        element(box, "p", "Panel · " + data.panel_id, "small");
+      };
+      function query() {
+        const arg = { id: caseId(), mode, panel_id: data.panel_id };
+        if (mode === "keys" && current().key_sha256) arg.key_sha256 = current().key_sha256;
+        if (mode === "frontier") arg.budget = frontier().budget;
+        return arg;
+      }
+      async function copy(text, button) {
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = button.textContent;
+          button.textContent = "Copied";
+          setTimeout(() => (button.textContent = old), 1500);
+        } catch {
+          const box = openBox("Copy this text");
+          const t = element(box, "textarea");
+          t.value = text;
+          t.rows = 5;
+          t.readOnly = true;
+          t.select();
+        }
+      }
+      $("agent").onclick = () => {
+        const box = openBox("Request this calculation");
+        const command = "wmtrace agent qwen_evidence '" + JSON.stringify(query()) + "'";
+        element(box, "p", "The panel fingerprint pins this query to the recorded data.");
+        element(box, "code", command).id = "command";
+        const b = element(box, "button", "Copy command", "solid");
+        b.onclick = () => copy(command, b);
+      };
+      $("share").onclick = () => {
+        if (location.protocol === "file:") {
+          put("status", "Append this fragment to evidence.html");
+          clearTimeout(timer);
+          timer = setTimeout(() => put("status", ""), 5000);
+        }
+        copy(
+          location.protocol === "file:"
+            ? fragment()
+            : location.origin + location.pathname + fragment(),
+          $("share"),
+        );
+      };
+      $("export").onclick = () => {
+        const item = {
+          query: query(),
+          sources: data.sources,
+          alpha: data.alpha,
+          key_sha256: current().key_sha256,
+          fragment: fragment(),
+          model: current().model,
+          prompt: context().prompt,
+        };
+        if (mode === "frontier")
+          Object.assign(item, {
+            units: "nats",
+            baseline: current().frontier[0],
+            frontier: frontier(),
+          });
+        else {
+          const { observations, ...summary } = registry();
+          Object.assign(item, {
+            summary,
+            observation: event(),
+            token: observed().slice(0, 2),
+            plain: trial().plain,
+            candidates: mode === "keys" ? event().posterior.map((_, i) => keyLabel(i)) : methods,
+            source: mode === "keys" ? keyLabel(0) : arm,
+            lag,
+            mask: observed()[2],
+            units: "nats",
+          });
+        }
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(
+          new Blob([JSON.stringify(item, null, 2) + "\n"], { type: "application/json" }),
+        );
+        link.download = caseId() + "-" + mode + ".json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+      };
+      window.addEventListener("resize", () => {
+        if (mode === "frontier") drawCurve();
+      });
+      window.addEventListener("hashchange", load);
+      load();
+    </script>
+  </body>
+</html>

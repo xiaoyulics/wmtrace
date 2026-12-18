@@ -24,6 +24,8 @@ jobs:
       - run: node --check src/wmtrace/study.js
       - run: node --check tests/study.cjs && node --check tests/qwen.cjs
       - run: wmtrace qwen --verify && wmtrace methods
+      - run: node --check tests/evidence.cjs
+      - run: wmtrace evidence --case qwen-1-4-1-synthid --mode keys
       - run: wmtrace verify-study --html study.html --csv curves.csv --trial 106 --pulse selected.pulse.json
       - run: wmtrace verify-pulse selected.pulse.json --html selected.html
       - name: Check the link from a curve point to its replay
