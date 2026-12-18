@@ -73,7 +73,7 @@ The [Katana study](docs/qwen.md) crosses **Qwen2.5-0.5B** and **Qwen3-1.7B-Base*
 
 On both checkpoints, Gamma changes the first draw more often than KGW under ideal shared sampling. Yet at a 1% false-positive budget, an ideal detector has lower power for Gamma. This [calculation](docs/detection-limits.md) assumes the detector knows the key, prompt, intervention position and both sampling distributions.
 
-[Experimental design](docs/qwen.md) · [Generation code](examples/qwen/run.py) · [Replay checks](docs/qwen-verification.json) · [Per-prompt limits](docs/qwen-limits.json)
+[Run your own watermark on Qwen](docs/qwen.md#run-your-own-watermark) · [Experimental design](docs/qwen.md) · [Generation code](examples/qwen/run.py) · [Replay checks](docs/qwen-verification.json) · [Per-prompt limits](docs/qwen-limits.json)
 
 ## Give an agent a research question
 
@@ -168,7 +168,7 @@ Open `arena.html`. At step 12 of SmolLM2-360M, the five paths select **of**, **s
 
 ![Five synchronized paths on one prompt](docs/arena.png)
 
-Run `wmtrace methods` to see the full registry, defaults and source fingerprints. Use a live Arena to select [SWEET, Delta-Reweight, DiPmark or SynthID-Text](docs/methods.md) for a new prompt. The older SmolLM2 recording preserves the original five paths.
+Use the [Qwen batch runner](docs/qwen.md#run-your-own-watermark) to compare trusted plugins with built-ins and export a custom study for an agent. Run `wmtrace methods` to see the full registry, defaults and source fingerprints. Use a live Arena to select [SWEET, Delta-Reweight, DiPmark or SynthID-Text](docs/methods.md) for a new prompt. The older SmolLM2 recording preserves the original five paths.
 
 ### Plug in a watermark
 

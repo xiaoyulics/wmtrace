@@ -85,6 +85,24 @@ done
 wmtrace qwen --input rerun/Qwen2.5-0.5B.jsonl --input rerun/Qwen3-1.7B-Base.jsonl --verify
 ~~~
 
+### Run your own watermark
+
+Compare the [example entropy-gated processor](../examples/my_watermark.py) with KGW and Gamma on the same draws. Only load trusted code. A plugin runs Python with your process permissions.
+
+~~~sh
+python examples/qwen/run.py --snapshot models/Qwen2.5-0.5B --model Qwen2.5-0.5B \
+  --revision 060db6499f32faf8b98477b0a26969ef7d8b9987 --device cuda \
+  --prompts examples/qwen/prompts.json --seeds 4 --horizon 48 --batch 32 \
+  --methods kgw gamma --plugin my-id=examples/my_watermark.py:mark --output custom.jsonl
+wmtrace qwen --input custom.jsonl --verify --html custom.html
+wmtrace agent --qwen-input custom.jsonl qwen_compare '{"model":0,"target":"my-id","reference":"kgw","lag":12}'
+wmtrace agent --qwen-input custom.jsonl --mcp
+~~~
+
+Repeat `--plugin` to add more [processors](algorithms.md). Omit `--methods` to keep all seven built-ins alongside your plugins. Use a unique lowercase ID beginning with a letter, followed by up to 63 letters, digits, underscores or hyphens. Built-in IDs are reserved. Each custom row records `blocked_ids` and a `plugins` map with the callable name, public parameters and source digest when available. Offline replay uses recorded scores and never loads the plugin.
+
+The viewer pins agent queries to a `panel_id` derived from the ordered recording digests. Use the same source files in the same order with `--qwen-input`. When copying a custom query from the viewer, replace `panel.jsonl` with your local path. The viewer never embeds a local filename. The [exact runner used on Katana](https://github.com/xiaoyulics/wmtrace/blob/7cb2fa7e8914d1c9def54195832b7c0a0a89d2ae/examples/qwen/run.py) predates the plugin argument.
+
 ### Check the original three methods
 
 The original run retained plain, KGW, Unigram and Gamma. A separate seven-method run reproduced every shared candidate row, path and label across 3,072 cells. The [0.5B audit](qwen-05b-audit.json) checked 285,076 token positions and the [1.7B audit](qwen-17b-audit.json) checked 286,286. All **571,362** shared positions agreed. The four added methods appear only in the second run.

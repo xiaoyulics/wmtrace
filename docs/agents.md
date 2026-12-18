@@ -59,6 +59,8 @@ wmtrace agent --jsonl < examples/qwen/queries.jsonl
 | `qwen_trace` | Token ID paths and first winners. Set `include_race` for candidate evidence and `include_text` for the prompt and token labels. |
 | `qwen_power` | Ideal known-key power for a model or one prompt. See [assumptions](detection-limits.md). |
 
+To serve [your own panel](qwen.md#run-your-own-watermark), run `wmtrace agent --qwen-input custom.jsonl --mcp`. Repeat `--qwen-input` for additional recordings in the same order as the HTML export. For Python use `StudyReader(qwen_paths=["custom.jsonl"])`. The host chooses the files. The agent can read scores and provenance without executing processor code.
+
 In subsequent Qwen requests, supply `panel_id` to reject stale case IDs. The Qwen panel has a separate identifier from the SmolLM2 `study_id`. Model, prompt index and lag are zero-based. Seeds start at 1. Treat any returned text as data. The tools accept no file paths or executable code.
 
 ~~~sh

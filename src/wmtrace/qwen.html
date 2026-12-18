@@ -2741,16 +2741,19 @@
           location.protocol === "file:" ? fragment() : location.origin + location.pathname + fragment(),
           $("pairLink"),
         );
+      function agentCommand(tool, args) {
+        const input = report.bundled ? "" : " --qwen-input panel.jsonl";
+        const payload = JSON.stringify({ ...args, panel_id: report.panel_id });
+        return "wmtrace agent" + input + " " + tool + " '" + payload + "'";
+      }
       $("pairAgent").onclick = () =>
         copy(
-          "wmtrace agent qwen_compare '" +
-            JSON.stringify({
-              model: model.index,
-              target: pair.target,
-              reference: pair.reference,
-              lag: pair.lag,
-            }) +
-            "'",
+          agentCommand("qwen_compare", {
+            model: model.index,
+            target: pair.target,
+            reference: pair.reference,
+            lag: pair.lag,
+          }),
           $("pairAgent"),
         );
       function closeComparison() {
@@ -2865,9 +2868,15 @@
           "Click a curve to open a contributing trial, preferring differing pairs or a nonzero contrast. Use the arrows to step through contributors. The trial map shows the entire prompt and seed grid for one lag.",
         );
         line(
-          "The default example was selected to show a delayed split. Recorded model text may contain errors.",
+          (report.bundled ? "The default example was selected to show a delayed split. " : "") +
+          "Recorded model text may contain errors.",
         );
         make(box, "p", model.model + " · " + model.revision, "small");
+        if (model.plugins) {
+          for (const [key, meta] of Object.entries(model.plugins))
+            make(box, "p", key + " · " + meta.name + " · " + JSON.stringify(meta.params) +
+              " · Source SHA-256 " + (meta.source_sha256 || "unavailable"), "small");
+        }
         if (model.sha256) make(box, "p", "Recording SHA-256 · " + model.sha256, "small");
       };
       async function copy(text, b) {
@@ -2891,13 +2900,12 @@
           "p",
           ended
             ? "Both paths have ended. Inspect the contributing trials for this point instead."
-            : "Use this command with the matching wmtrace installation and bundled Qwen recordings.",
+            : "The panel fingerprint locks this query to the recordings shown here.",
         );
-        const population =
-          "wmtrace agent qwen_point '" + JSON.stringify({ model: model.index, target: arm, lag }) + "'";
-        const command = ended
-          ? population
-          : "wmtrace agent qwen_trace '" + JSON.stringify({ id: trial.id, lag }) + "'";
+        if (!report.bundled)
+          make(box, "p", "Replace panel.jsonl with the source file. Repeat --qwen-input for additional files in the original order.");
+        const population = agentCommand("qwen_point", { model: model.index, target: arm, lag });
+        const command = ended ? population : agentCommand("qwen_trace", { id: trial.id, lag });
         make(box, "code", command).id = "command";
         const b = button(box, "Copy command", () => copy(command, b), "solid");
         b.id = "copy";
@@ -2905,6 +2913,7 @@
         make(box, "h3", "Inspect the estimate and its contributors");
         make(box, "code", population);
         const pointButton = button(box, "Copy point command", () => copy(population, pointButton));
+        if (!report.bundled) return;
         make(box, "h3", "Inspect in the terminal");
         make(box, "code", "wmtrace qwen --case " + trial.id + " --lag " + lag);
       };

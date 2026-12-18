@@ -72,7 +72,7 @@ const { chromium } = require("playwright");
     await click("pairAgent");
     assert.equal(
       await page.evaluate(() => window.copied),
-      'wmtrace agent qwen_compare \'{"model":0,"target":"gamma","reference":"kgw","lag":11}\'',
+      'wmtrace agent qwen_compare \'{"model":0,"target":"gamma","reference":"kgw","lag":11,"panel_id":"f91d828ea5f043ab0cfd04094cab853d517d2b69d0abf0f491a9a672e24a8ffa"}\'',
     );
     await click("pairLink");
     assert.equal(

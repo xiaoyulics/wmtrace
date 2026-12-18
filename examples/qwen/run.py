@@ -21,7 +21,7 @@ import torch
 import transformers
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from wmtrace.algorithms import Step, builtins, transform
+from wmtrace.algorithms import Step, builtins, describe, load_plugin, transform
 from wmtrace.race import Policy, race
 from wmtrace.time import DEMO_KEY
 
@@ -45,14 +45,28 @@ def gumbels(seeds, step, tokens):
     return -np.log(-np.log(np.maximum(u, 2.0**-54)))
 
 
-def first_draw(raw, prompt_ids, args):
+def load_plugins(specs):
+    """Validate all recording IDs before importing any trusted local plugin."""
+    sources = {}
+    for spec in specs:
+        name, _, source = spec.partition("=")
+        if not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", name) or not source:
+            raise ValueError("expected --plugin slug=module:object or slug=file.py:object")
+        if name in WATERMARKS or name in sources:
+            raise ValueError(f"duplicate or reserved processor ID: {name}")
+        sources[name] = source
+    return {name: load_plugin(source) for name, source in sources.items()}
+
+
+def first_draw(raw, prompt_ids, args, *, plugins=None):
     """Materialize shared candidate evidence. Only the watermark changes raw logits."""
     context = Step(0, tuple(prompt_ids), (), DEMO_KEY, args.model)
     seeds = list(range(1, args.seeds + 1))
     evidence = {seed: {} for seed in seeds}
     winners = {seed: {} for seed in seeds}
-    for key in ["plain", *args.methods]:
-        algorithm = WATERMARKS[key]
+    processors = {key: WATERMARKS[key] for key in ("plain", *args.methods)}
+    processors.update(plugins or {})
+    for key, algorithm in processors.items():
         scores = transform(algorithm, context, raw)
         ids = scores.argsort(descending=True, stable=True)[: BASE.top_k]
         ids = ids[scores[ids].isfinite()]
@@ -122,7 +136,7 @@ def stop_ids(*values):
 
 
 @torch.inference_mode()
-def run(model, tokenizer, args, prompts, stream):
+def run(model, tokenizer, args, prompts, stream, *, plugins=None):
     vocab = model.config.vocab_size
     if not BASE.top_k <= vocab <= 2**20:
         raise ValueError("vocabulary outside supported address range")
@@ -164,6 +178,9 @@ def run(model, tokenizer, args, prompts, stream):
         transformers=transformers.__version__,
         numpy=np.__version__,
     )
+    if plugins:
+        metadata["plugins"] = {name: describe(plugin) for name, plugin in plugins.items()}
+        metadata["blocked_ids"] = excluded
     for index, prompt in enumerate(prompts):
         prompt_ids = tokenizer.encode(prompt, add_special_tokens=False)
         if not prompt_ids or len(prompt_ids) + args.horizon > model.config.max_position_embeddings:
@@ -175,7 +192,7 @@ def run(model, tokenizer, args, prompts, stream):
         )
         raw = prefill.logits[0, -1].float().cpu()
         raw[excluded] = -torch.inf
-        winners, evidence = first_draw(raw, prompt_ids, args)
+        winners, evidence = first_draw(raw, prompt_ids, args, plugins=plugins)
         paths = {(seed, t): [t] for seed, row in winners.items() for t in row.values()}
         keys = sorted(key for key in paths if key[1] not in eos)
         if args.horizon > 1:
@@ -220,6 +237,13 @@ def main():
         default=methods,
         help="one-step watermark processors (default: all)",
     )
+    parser.add_argument(
+        "--plugin",
+        action="append",
+        default=[],
+        metavar="SLUG=SOURCE:OBJECT",
+        help="add a trusted Python watermark to the selected built-ins (repeatable)",
+    )
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--model", required=True)
     parser.add_argument("--revision")
@@ -241,6 +265,10 @@ def main():
         or not all(isinstance(p, str) and p.strip() for p in prompts)
     ):
         parser.error("expected a nonempty JSON list of nonempty prompts")
+    try:
+        plugins = load_plugins(args.plugin)
+    except (ValueError, ImportError, OSError, AttributeError) as exc:
+        parser.error(str(exc))
     torch.set_num_threads(2)
     offline = dict(local_files_only=True, trust_remote_code=False)
     tokenizer = AutoTokenizer.from_pretrained(args.snapshot, **offline)
@@ -257,7 +285,7 @@ def main():
         .to(args.device)
     )
     with args.output.open("x", encoding="utf-8") as stream:
-        run(model, tokenizer, args, prompts, stream)
+        run(model, tokenizer, args, prompts, stream, plugins=plugins)
 
 
 if __name__ == "__main__":

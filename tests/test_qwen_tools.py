@@ -54,6 +54,24 @@ class QwenTools(unittest.TestCase):
         self.assertEqual(real["first_reappearance"], 11)
         self.assertTrue(real["different"])
 
+    def test_host_selection_and_changed_input(self):
+        host = StudyReader(qwen_paths=[self.path])
+        result = host.call("qwen_overview", {})
+        self.assertFalse(result["bundled"])
+        pin = result["panel_id"]
+        self.assertNotEqual(pin, QwenReader().panel_id)
+        html = render_qwen(self.reader.data)
+        self.assertIn(pin, html)
+        self.assertIn("--qwen-input", html)
+        self.path.write_bytes(self.path.read_bytes().replace(b"bakery", b"coffee"))
+        args = dict(id="qwen-0-0-1-kgw", panel_id=pin)
+        with self.assertRaisesRegex(ValueError, "panel_id"):
+            host.call("qwen_trace", args)
+        with self.assertRaisesRegex(ValueError, "panel_id"):
+            host.call("qwen_overview", {})
+        with self.assertRaisesRegex(ValueError, "panel_id"):
+            StudyReader().call("qwen_trace", args)
+
     def test_find_point_and_limits(self):
         args = dict(model=0, target="gamma")
         first = self.call("qwen_point", dict(args, lag=0, limit=1))

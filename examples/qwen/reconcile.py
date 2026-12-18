@@ -2,7 +2,8 @@ r"""Audit a three-watermark capture against a fresh seven-watermark run.
 
 From a checkout with wmtrace installed, run one model at a time.
 
-    python examples/qwen/reconcile.py src/wmtrace/qwen-05b.jsonl.gz \
+    python examples/import_qwen.py --from-bundle --output reference
+    python examples/qwen/reconcile.py reference/qwen-05b.jsonl.gz \
         Qwen2.5-0.5B.jsonl.gz --audit audit.json --output combined.jsonl.gz
 
 Omit --output for a comparison only. Both inputs must pass wmtrace.qwen.verify.

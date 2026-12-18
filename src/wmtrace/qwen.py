@@ -61,6 +61,11 @@ _META = (
 )
 
 
+def panel_digest(hashes):
+    """Digest the ordered model recordings, independent of directory and compression."""
+    return hashlib.sha256((SCHEMA + ":" + ":".join(hashes)).encode()).hexdigest()
+
+
 def bundled_paths():
     return [Path(__file__).with_name(info[0]) for info in PANELS.values()]
 
@@ -273,6 +278,25 @@ def _load(paths, *, races=None, target=None):
                 i, seed = row["prompt_index"], row["seed"]
                 _check(prompts.setdefault(i, row["prompt"]) == row["prompt"], "different prompts")
                 meta = {k: row[k] for k in _META}
+                if "plugins" in row:
+                    plugins = row["plugins"]
+                    _check(
+                        type(plugins) is dict
+                        and set(plugins) == methods - set(ARMS)
+                        and all(
+                            type(v) is dict
+                            and type(v.get("name")) is str
+                            and type(v.get("params")) is dict
+                            and (
+                                v.get("source_sha256") is None
+                                or re.fullmatch("[0-9a-f]{64}", v["source_sha256"])
+                            )
+                            for v in plugins.values()
+                        ),
+                        "invalid plugin registry",
+                    )
+                    json.dumps(plugins, allow_nan=False)
+                    meta["plugins"] = plugins
                 entry = models.get(row["model"])
                 if entry is None:
                     entry = dict(
@@ -319,7 +343,9 @@ def _load(paths, *, races=None, target=None):
     _check(models and sorted(prompts) == list(range(len(prompts))), "missing prompt index")
     seeds = sorted({s for entry in models.values() for _, s in entry["cells"]})
     _check(seeds == list(range(1, len(seeds) + 1)), "nonconsecutive seed axis")
+    plugins = next(iter(models.values()))["meta"].get("plugins")
     for entry in models.values():
+        _check(entry["meta"].get("plugins") == plugins, "mixed plugins across models")
         _check(
             len(entry["cells"]) == len(prompts) * len(seeds),
             "incomplete model × prompt × seed grid",
@@ -344,7 +370,7 @@ def _load(paths, *, races=None, target=None):
     )
 
 
-def evidence(case_id, paths=None):
+def evidence(case_id, paths=None, *, expected_panel=None):
     """Return original retained candidate rows, normalized laws and exact shared-noise risk."""
     match = re.fullmatch(
         r"qwen-(0|[1-9]\d*)-(0|[1-9]\d*)-([1-9]\d*)-([a-z][a-z0-9_-]{0,63})",
@@ -360,7 +386,10 @@ def evidence(case_id, paths=None):
         _check((row["prompt_index"], row["seed"]) == (i, seed), "incorrect bundled index")
         _, decisions = _check_row(row)
     else:
-        selected = _load(paths, target=(m, i, seed))[-1]
+        models, *_, selected = _load(paths, target=(m, i, seed))
+        if expected_panel is not None:
+            digest = panel_digest(entry["digest"].hexdigest() for entry in models)
+            _check(expected_panel == digest, "panel_id mismatch. Reopen the recording")
         _check(selected is not None, "unknown Qwen cell")
         row, decisions = selected
     _check(arm != "plain" and arm in decisions, "unknown watermark arm")
@@ -409,6 +438,7 @@ def verify(paths=None):
             dict(
                 model=meta["model"],
                 revision=meta["revision"],
+                **({"plugins": meta["plugins"]} if "plugins" in meta else {}),
                 index=model["index"],
                 cells=len(cells),
                 arms={arm: _summary(cells, arm) for arm in names},
@@ -537,6 +567,8 @@ def analyze(paths=None):
     draws = _bootstrap_draws(seeds)
     report = dict(
         schema="wmtrace.qwen-report/1",
+        panel_id=panel_digest(m["digest"].hexdigest() for m in models),
+        bundled=paths is None,
         horizon=horizon,
         prompts=prompts,
         seeds=seeds,

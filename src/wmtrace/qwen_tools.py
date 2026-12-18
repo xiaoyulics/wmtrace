@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
 from functools import cached_property
 from pathlib import Path
@@ -183,10 +182,8 @@ class QwenReader:
     @cached_property
     def panel_id(self):
         if self.paths is None:
-            hashes = [value[1] for value in qwen.PANELS.values()]
-        else:
-            hashes = [m["sha256"] for m in self.data["report"]["models"]]
-        return hashlib.sha256(("wmtrace.qwen/1:" + ":".join(hashes)).encode()).hexdigest()
+            return qwen.panel_digest(value[1] for value in qwen.PANELS.values())
+        return self.data["report"]["panel_id"]
 
     @cached_property
     def _index(self):
@@ -251,9 +248,11 @@ class QwenReader:
             raise ValueError("panel_id mismatch. Refresh qwen_overview")
         if name == "qwen_overview":
             obj = qwen.verify(self.paths)
+            if qwen.panel_digest(obj["sha256"].values()) != self.panel_id:
+                raise ValueError("panel_id mismatch. Reopen the recording")
         elif name == "qwen_trace":
             obj = _trace(
-                qwen.evidence(args["id"], self.paths),
+                qwen.evidence(args["id"], self.paths, expected_panel=self.panel_id),
                 args.get("lag", 0),
                 include_text=args.get("include_text", False),
                 include_race=args.get("include_race", False),
@@ -381,7 +380,7 @@ def run_command(args):
     reader = QwenReader(paths)
     payload = {}
     if args.case_id:
-        pair = qwen.evidence(args.case_id, paths)
+        pair = qwen.evidence(args.case_id, paths, expected_panel=reader.panel_id)
         payload = _trace(pair, 0 if args.lag is None else args.lag, include_text=True)
         payload.update(panel_id=reader.panel_id)
     if args.verify or not args.case_id:

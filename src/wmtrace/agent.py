@@ -131,7 +131,9 @@ def paged(values, args):
 class StudyReader:
     """One pinned recording. Requests never specify paths or executable plugins."""
 
-    def __init__(self, path=None, *, output_dir=None, lab=None, budget=512, bank_path=None):
+    def __init__(
+        self, path=None, *, output_dir=None, lab=None, budget=512, bank_path=None, qwen_paths=None
+    ):
         self.path = Path(path) if path else Path(__file__).with_name("study.json.gz")
         self.output = Path(output_dir).resolve() if output_dir else None
         self.lab = lab
@@ -142,6 +144,7 @@ class StudyReader:
         self.bank_path = bank_path
         self.bank = None
         self._qwen = None
+        self._qwen_paths = qwen_paths
         self.expansions = {}
         if lab is not None and self.output is None:
             raise ValueError("live runs need --output-dir for recordings")
@@ -264,7 +267,7 @@ class StudyReader:
             from .qwen_tools import QwenReader
 
             if self._qwen is None:
-                self._qwen = QwenReader()
+                self._qwen = QwenReader(self._qwen_paths)
             return self._qwen.call(name, arguments)
         validate(arguments, spec["inputSchema"])
         args = dict(arguments)
@@ -586,6 +589,12 @@ def add_command(commands):
     g.add_argument("--schema", action="store_true")
     g.add_argument("--mcp", action="store_true", help="serve MCP over stdio")
     g.add_argument("--jsonl", action="store_true", help="one {id,tool,arguments} per line")
+    p.add_argument(
+        "--qwen-input",
+        action="append",
+        type=Path,
+        help="use a local Qwen panel for qwen_* tools, repeat in the order used for HTML",
+    )
     p.add_argument("--bank", type=Path, help="optional compact conditional path bank")
     p.add_argument("--study", type=Path, help="pinned input, defaults to bundled recording")
     p.add_argument("--output-dir", type=Path, help="enable local artifact creation")
@@ -637,7 +646,12 @@ def run_command(args):
         elif args.snapshot or args.model or args.plugin:
             raise ValueError("model registration needs --live")
         reader = StudyReader(
-            args.study, output_dir=args.output_dir, lab=lab, budget=args.budget, bank_path=args.bank
+            args.study,
+            output_dir=args.output_dir,
+            lab=lab,
+            budget=args.budget,
+            bank_path=args.bank,
+            qwen_paths=args.qwen_input,
         )
         if args.mcp:
             from .agent_stdio import serve
