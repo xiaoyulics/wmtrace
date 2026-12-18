@@ -249,7 +249,9 @@ class StudyReader:
 
         from .qwen_tools import definitions as qwen_tools
 
-        return tools + definitions(self.output, self.lab is not None) + qwen_tools()
+        from .protocol_cli import definitions as provenance_tools
+
+        return tools + definitions(self.output, self.lab is not None) + qwen_tools() + provenance_tools()
 
     def _activate(self):
         raw = self.path.read_bytes()
@@ -270,6 +272,9 @@ class StudyReader:
                 self._qwen = QwenReader(self._qwen_paths)
             return self._qwen.call(name, arguments)
         validate(arguments, spec["inputSchema"])
+        if name == "provenance":
+            from .protocol_cli import query
+            return query(**arguments)
         args = dict(arguments)
         if name in ("preflight", "run"):
             return dict(schema=SCHEMA, tool=name, **self._design(args["plan"], name == "run"))

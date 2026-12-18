@@ -4,8 +4,8 @@ title: "wmtrace"
 authors:
   - name: "wmtrace contributors"
 type: software
-version: 0.8.0
-date-released: 2026-12-18
+version: 0.9.0
+date-released: 2026-12-19
 repository-code: "https://github.com/xiaoyulics/wmtrace"
 url: "https://xiaoyulics.com/wmtrace/"
 license: MIT

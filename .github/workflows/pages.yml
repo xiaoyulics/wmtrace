@@ -16,6 +16,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: proof/go.mod
+          cache-dependency-path: proof/go.sum
+      - run: mkdir -p build && python examples/build_verifier.py build/verifier.js
       - run: PYTHONPATH=src python examples/build_pages.py
       - uses: actions/upload-pages-artifact@v3
         with:

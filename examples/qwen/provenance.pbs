@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -N wm_prov
+#PBS -j oe
+#PBS -l select=1:ncpus=4:mem=32gb:ngpus=1:gpu_model=L40S
+#PBS -l walltime=00:20:00
+set -eo pipefail
+cd "$PBS_O_WORKDIR"
+module load python/3.11.3
+source "${VENV:?Set VENV to a Python environment with the model dependencies}/bin/activate"
+export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/src"
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+set -u
+nvidia-smi --query-gpu=name --format=csv,noheader
+case "$MODEL" in
+    Qwen2.5-0.5B) REV=060db6499f32faf8b98477b0a26969ef7d8b9987 ;;
+    Qwen3-1.7B-Base) REV=ea980cb0a6c2ae4b936e82123acc929f1cec04c1 ;;
+    *) echo "Unrecognized snapshot" >&2; exit 2 ;;
+esac
+python -u examples/qwen/provenance.py --snapshot "$HUB/models--Qwen--$MODEL/snapshots/$REV" \
+  --model "$MODEL" --private "$MODEL.private" --output "$MODEL.raw.gz"

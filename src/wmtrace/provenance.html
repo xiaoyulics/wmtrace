@@ -1,0 +1,1426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Provenance · wmtrace</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      :root {
+        --ink: #252d48;
+        --muted: #606c84;
+        --blue: #425b97;
+        --line: #dfe4ed;
+        --mist: #eff3fa;
+        --sky: #d9e3f5;
+        --teal: #26756f;
+        --rust: #a54d2e;
+        --serif: "Iowan Old Style", Charter, Georgia, serif;
+        --mono: ui-monospace, "SF Mono", Menlo, monospace;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #fefeff;
+        font: 14px/1.55 var(--sans);
+        font-variant-numeric: tabular-nums;
+        -webkit-font-smoothing: antialiased;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: var(--blue);
+        text-underline-offset: 4px;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      p,
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+      }
+      h2 {
+        font: 500 clamp(29px, 3.1vw, 42px)/1.14 var(--serif);
+        letter-spacing: -0.7px;
+        text-wrap: balance;
+      }
+      h3 {
+        font-size: 18px;
+        letter-spacing: -0.4px;
+        line-height: 1.3;
+      }
+      h4 {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      code,
+      .mono {
+        font: 12px/1.6 var(--mono);
+      }
+      small,
+      .note {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        accent-color: var(--blue);
+        max-width: 100%;
+      }
+      button,
+      select {
+        background: transparent;
+        border: 1px solid #cfd6e4;
+        padding: 7px 12px;
+        cursor: pointer;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      button:hover:enabled,
+      select:hover {
+        background: var(--mist);
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 3px;
+        z-index: 2;
+      }
+      .wrap {
+        width: min(92%, 1272px);
+        margin: auto;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .push {
+        margin-left: auto;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      header .row {
+        min-height: 70px;
+      }
+      .logo {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        color: var(--ink);
+        font: 700 27px/1 var(--serif);
+        letter-spacing: -1px;
+        text-decoration: none;
+      }
+      .logo svg {
+        color: var(--blue);
+      }
+      h1 {
+        font: 500 16px/1.25 var(--sans);
+        padding-left: 17px;
+        margin-left: 4px;
+        color: var(--muted);
+        border-left: 1px solid #c6cede;
+      }
+      #share {
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+      }
+      #share:hover {
+        background: var(--blue);
+      }
+      #menu {
+        margin: 20px 0 0;
+        border-bottom: 1px solid var(--line);
+        gap: 26px;
+      }
+      #menu button {
+        padding: 10px 1px 11px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        border-radius: 0;
+        color: var(--muted);
+        font-size: 15px;
+        margin-bottom: -1px;
+      }
+      #menu button[aria-pressed="true"] {
+        font-weight: 620;
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+      #menu button:hover {
+        background: transparent;
+        color: var(--ink);
+      }
+      #model {
+        margin-bottom: 6px;
+      }
+      #intro {
+        margin: 24px 0 26px;
+      }
+      #lead {
+        margin-top: 9px;
+        font-size: 15px;
+        color: var(--muted);
+        max-width: 80ch;
+      }
+      #workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr);
+        gap: clamp(20px, 3.5vw, 56px);
+      }
+      .column {
+        padding-top: 16px;
+        border-top: 2px solid var(--ink);
+      }
+      .head {
+        margin-bottom: 18px;
+      }
+      .head select {
+        padding: 6px 9px;
+        max-width: 60%;
+      }
+      .red {
+        color: var(--rust);
+      }
+      .blue {
+        color: var(--blue);
+      }
+      .teal {
+        color: var(--teal);
+      }
+      .label {
+        color: var(--muted);
+        display: block;
+        font-size: 12px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(83px, 1fr));
+        margin: 16px 0;
+        gap: 12px;
+      }
+      .stats b {
+        display: block;
+        font: 500 24px/1.25 var(--serif);
+        letter-spacing: -0.45px;
+      }
+      .stats b.word {
+        font: 550 16px/30px var(--sans);
+        letter-spacing: -0.15px;
+      }
+      .graphrow {
+        display: grid;
+        grid-template-columns: minmax(85px, 1fr) 1fr 1fr;
+        gap: 14px;
+        align-items: center;
+        text-align: left;
+        padding: 9px 8px;
+        font-size: 13px;
+      }
+      button.graphrow {
+        border: 0;
+        border-radius: 5px;
+        width: 100%;
+      }
+      button.graphrow[aria-pressed="true"],
+      .pair[aria-pressed="true"] {
+        background: var(--mist);
+        color: var(--blue);
+      }
+      .graphrow.key {
+        padding-top: 2px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .measure {
+        display: grid;
+        align-items: center;
+        grid-template-columns: auto 3.6em;
+        gap: 5px;
+        text-align: right;
+        font: 12px var(--mono);
+      }
+      .track {
+        position: relative;
+        height: 7px;
+        background: #e8ecf4;
+        border-radius: 2px;
+      }
+      .track i,
+      .track em {
+        display: block;
+        position: absolute;
+        top: 0;
+        height: 100%;
+        background: currentColor;
+        border-radius: 2px;
+      }
+      .track em {
+        top: -3px;
+        background: #959fb4;
+        height: 13px;
+        width: 1px;
+      }
+      #summary > p {
+        margin-top: 11px;
+      }
+      #summary hr {
+        border: none;
+        border-top: 1px solid var(--line);
+        margin: 16px 0;
+      }
+      #context {
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      #context button,
+      #inspect .note button {
+        border: 0;
+        color: var(--blue);
+        padding: 0 3px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      #replay {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
+        gap: 5px;
+      }
+      #replay button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        line-height: 1.25;
+        border: 1px solid var(--line);
+        padding: 8px 2px;
+        font: 12px/1.3 var(--mono);
+        border-radius: 6px;
+      }
+      #replay button small {
+        font: 11px/1.35 var(--sans);
+        color: inherit;
+      }
+      #replay button.alert {
+        color: var(--rust);
+        border-color: #ddab99;
+        background: #fff4ef;
+      }
+      #replay button[data-step][aria-pressed="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: white;
+      }
+      #replay button:hover:enabled {
+        border-color: var(--blue);
+        box-shadow: inset 0 0 0 1px var(--blue);
+      }
+      #replay button.group,
+      #replay button.terminal,
+      #replay button.ordinary {
+        color: var(--teal);
+        background: #f0f7f6;
+      }
+      #replay.tokens {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px;
+        padding: 10px 0;
+      }
+      #replay.tokens button {
+        display: inline-block;
+        border: 0;
+        border-radius: 3px;
+        font: 16px/1.5 var(--serif);
+        padding: 1px 3px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      #replay.tokens button.previous {
+        background: var(--sky);
+      }
+      #replay.tokens button.duplicate {
+        text-decoration: underline dotted var(--rust);
+        text-underline-offset: 4px;
+      }
+      #controls {
+        gap: 8px;
+        margin: 14px 0;
+      }
+      #controls button {
+        padding: 4px 10px;
+        font-size: 16px;
+      }
+      #range {
+        flex: 1;
+      }
+      #count {
+        min-width: 62px;
+        text-align: right;
+      }
+      #inspect {
+        border-top: 1px solid var(--line);
+        padding-top: 13px;
+      }
+      #inspect h3 {
+        font: 500 24px/1.3 var(--serif);
+        margin: 5px 0 9px;
+      }
+      #inspect p {
+        margin: 7px 0;
+      }
+      #inspect h4 {
+        margin-top: 15px;
+      }
+      pre {
+        font: 12px/1.6 var(--mono);
+        white-space: pre-wrap;
+        word-break: break-word;
+        background: #f4f6fa;
+        padding: 12px 14px;
+        border-radius: 6px;
+        margin: 9px 0;
+      }
+      .candidate {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .candidate .measure {
+        grid-template-columns: 1fr 4.75em;
+      }
+      .candidate[aria-current="true"] {
+        color: var(--blue);
+        font-weight: 600;
+      }
+      .spectrum {
+        margin-top: 17px;
+        display: grid;
+        grid-template-columns: repeat(64, 1fr);
+        align-items: end;
+        height: 116px;
+        gap: 1px;
+        border-bottom: 1px solid #9ba9c1;
+      }
+      .spectrum button {
+        border: 0;
+        padding: 0;
+        height: 100%;
+        border-radius: 0;
+        position: relative;
+      }
+      .spectrum i {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        border-radius: 2px 2px 0 0;
+        background: #a6b6d5;
+      }
+      .spectrum button[aria-pressed="true"] i {
+        background: var(--ink);
+      }
+      .spectrum .claim i {
+        background: var(--teal);
+      }
+      .spectrum button:hover i {
+        background: var(--blue);
+      }
+      .axis {
+        display: flex;
+        justify-content: space-between;
+        font: 11px var(--mono);
+        color: var(--muted);
+        margin: 5px 0 8px;
+      }
+      .owner {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 10px 0;
+      }
+      .pair {
+        display: grid;
+        width: 100%;
+        grid-template-columns: 1fr 1fr 1fr;
+        text-align: left;
+        gap: 8px;
+        padding: 10px 8px;
+        align-items: center;
+      }
+      button.pair {
+        border: 0;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: 7px 16px;
+      }
+      dt {
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      dd {
+        margin: 0;
+        font: 12px/1.6 var(--mono);
+      }
+      details {
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 13px;
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--blue);
+        font-weight: 540;
+      }
+      details p {
+        margin: 9px 0;
+      }
+      #source {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        margin: 32px 0 24px;
+        padding: 17px 0;
+        border-top: 1px solid var(--line);
+      }
+      #source p {
+        margin-top: 4px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 12px 0 24px;
+      }
+      #feedback {
+        flex-basis: 100%;
+        margin-top: -8px;
+        color: var(--blue);
+      }
+      #feedback:empty {
+        display: none;
+      }
+      @media (max-width: 1060px) {
+        #workspace {
+          grid-template-columns: 1fr 1.18fr;
+          gap: 22px;
+        }
+        .graphrow {
+          gap: 7px;
+        }
+      }
+      @media (max-width: 820px) {
+        #workspace,
+        #source {
+          grid-template-columns: 1fr;
+        }
+        .wrap {
+          width: min(92%, 660px);
+        }
+        #source {
+          gap: 16px;
+        }
+        #menu {
+          column-gap: 20px;
+          row-gap: 4px;
+        }
+        #menu select {
+          margin: 0 0 5px auto;
+        }
+        .column {
+          padding-top: 12px;
+        }
+        #intro {
+          margin: 19px 0;
+        }
+        .head {
+          margin-bottom: 12px;
+        }
+      }
+      @media (max-width: 600px) {
+        .logo {
+          font-size: 23px;
+          gap: 5px;
+        }
+        .logo svg {
+          width: 30px;
+        }
+        h1 {
+          display: none;
+        }
+        header .row {
+          min-height: 60px;
+          gap: 7px;
+        }
+        header button {
+          font-size: 12px;
+          padding: 6px 8px;
+        }
+        #menu {
+          margin-top: 13px;
+          gap: 0;
+          justify-content: space-between;
+        }
+        #menu select {
+          order: -1;
+          flex-basis: 100%;
+          margin: 0;
+        }
+        #menu button {
+          font-size: 14px;
+          padding: 13px 4px;
+        }
+        .graphrow {
+          grid-template-columns: minmax(78px, 0.9fr) 1fr 1fr;
+          gap: 6px;
+          padding-inline: 3px;
+          font-size: 12px;
+        }
+        .measure {
+          font-size: 11px;
+        }
+        #lead {
+          font-size: 14px;
+        }
+        .head select {
+          max-width: 54%;
+        }
+        h3 {
+          font-size: 16px;
+        }
+        #replay {
+          grid-template-columns: repeat(auto-fit, minmax(36px, 1fr));
+        }
+        #replay button small {
+          font-size: 10px;
+        }
+        .candidate {
+          grid-template-columns: 1.3fr 1fr;
+          font-size: 12px;
+        }
+        .stats {
+          gap: 8px;
+        }
+        .stats b {
+          font-size: 22px;
+        }
+        #source {
+          margin: 22px 0 14px;
+        }
+      }
+      .web-proof {display:flex; gap:6px; flex-wrap:wrap}
+      #checked {font-size:14px; min-height:2.6em}
+      #checked[data-verdict=accepted], #checked[data-verdict=rejected]:not(.red) {color:#13634e}
+      #nullgrid {display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin:16px 0}
+      #nullgrid button {padding:0;width:100%;min-width:0;aspect-ratio:1;height:auto;min-height:0;
+        border:none;border-radius:2px;background:#dfe8ee}
+      #nullgrid .hit {background:#c4563e}
+      #nullgrid button:hover,#nullgrid [aria-pressed=true] {outline:2px solid #22497b}
+      #nulllabel {font-size:13px;font-variant-numeric:tabular-nums}
+    </style>
+  <!-- offline verifier -->
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="logo" href="https://xiaoyulics.com/wmtrace/">
+          <svg
+            width="39"
+            height="34"
+            viewBox="0 0 44 38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 23 C11 18 10 4 19 4 S27 29 41 14M2 27 C13 22 11 8 19 8 S27 33 41 18M3 31 C15 25 12 12 19 12 S27 37 41 22M8 33 C17 28 14 16 19 16 S26 40 40 27"
+            /></svg
+          >wmtrace</a
+        >
+        <h1>Provenance</h1>
+        <button class="push" id="export">Export JSON</button><button id="share">Copy link</button>
+        <div id="feedback" role="status"></div>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav class="row" id="menu" aria-label="Method">
+        <button id="trace">TRACE</button>
+        <button id="traj">TrajMark</button>
+        <button id="zk">ZK-Bind</button>
+        <select id="model" class="push" aria-label="Model"></select>
+      </nav>
+      <section id="intro">
+        <h2 id="heading"></h2>
+        <p id="lead"></p>
+      </section>
+      <div id="workspace">
+        <section class="column">
+          <div class="row head">
+            <h3 id="headline"></h3>
+            <select id="case" class="push" aria-label="Condition"></select>
+          </div>
+          <div id="summary"></div>
+          <details id="guide">
+            <summary>How to read the evidence</summary>
+            <div id="method"></div>
+          </details>
+        </section>
+        <section class="column" aria-labelledby="replayTitle">
+          <div class="row head">
+            <h3 id="replayTitle"></h3>
+            <select class="push" id="task" aria-label="Task or prompt"></select>
+          </div>
+          <p id="context"></p>
+          <div id="replay" role="group" aria-label="Recorded steps"></div>
+          <div class="row" id="controls">
+            <button id="previous" aria-label="Previous step">←</button
+            ><button id="next" aria-label="Next step">→</button>
+            <input id="range" type="range" min="0" step="1" aria-label="Replay position" />
+            <span class="mono" id="count"></span>
+          </div>
+          <div id="inspect" aria-live="polite"></div>
+        </section>
+      </div>
+      <section id="source" class="note">
+        <div>
+          <h4>Recorded experiment</h4>
+          <p id="origin"></p>
+        </div>
+        <div>
+          <h4>Scope and citation</h4>
+          <p id="limits"></p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <nav class="wrap row note" aria-label="More from wmtrace">
+        <a href="https://xiaoyulics.com/wmtrace/">Propagation</a
+        ><a href="https://xiaoyulics.com/wmtrace/evidence.html">Evidence</a
+        ><a href="https://xiaoyulics.com/wmtrace/qwen.html">Qwen</a
+        ><a class="push" href="https://github.com/xiaoyulics/wmtrace">GitHub ↗</a>
+      </nav>
+    </footer>
+    <script type="application/json" id="data">
+      __PROVENANCE_JSON__
+    </script>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const dataset = JSON.parse($("data").textContent);
+      const esc = (value) =>
+        String(value).replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        );
+      const num = (v) => (Number.isFinite(v) ? v.toFixed(2).replace(/^-0\.00$/, "0.00") : "—");
+      const prob = (v) => (v === 0 ? "< 5e−324" : v < 0.001 ? v.toExponential(2) : v.toFixed(3));
+      const pct = (v) => (100 * v).toFixed(1) + "%";
+      const idx = (v, n) => (Number.isInteger(+v) && +v >= 0 && +v < n ? +v : 0);
+      const labels = {
+        trace: {
+          dual: "Dual channel",
+          plain: "Unmarked",
+          selection: "Selection only",
+          tally: "Tally only",
+          wrong: "Wrong keys",
+          delete: "Drop 25%",
+          rewrite: "Rewrite",
+        },
+        traj: {
+          clean: "Original",
+          edited: "Target edit",
+          status_only: "Status only",
+          plain: "Unmarked",
+          wrong: "Wrong key",
+        },
+        zk: { marked: "Marked", plain: "Unmarked" },
+      };
+      const copy = {
+        trace: {
+          heading: "Which watermark survives an edited tool log?",
+          lead: "TRACE marks the action a model selects and the number of results logged for it. Compare the two signals, then inspect the decisions behind them.",
+          headline: "Pooled evidence",
+          replayTitle: "Decision replay",
+          methods: [
+            "Qwen chooses among numbered tool actions. The selection channel uses a keyed exponential race over their probabilities. Its key depends on the previous group’s action identities, including copies. A redundant result can therefore change the next race.",
+            "The tally channel uses the task ID and position to target one or two observations. A copy is logged only on an eligible step. The model sees one result and the tool runs once. Rewriting actions preserves the count. Deleting observations can also disturb the next selection window.",
+            "Across tasks we retain the first effective occurrence of each evaluation point per channel. The chart shows standardized scores. The test uses upper Gamma and binomial tails, then doubles the smaller p-value, capped at one. A high z indicates more evidence. Zero marks the null mean.",
+          ],
+          scope:
+            "Public demonstration keys. Statistical calibration assumes a prespecified pool independent of secret keys under the null. The displayed p-values illustrate that calculation.",
+          paper: "https://arxiv.org/abs/2607.08400",
+          cite: "Gao et al., TRACE",
+          doc: "trace-agent",
+        },
+        traj: {
+          heading: "Can a run keep its owner and still show tampering?",
+          lead: "TrajMark embeds a six-bit owner label in read choices. Separate check actions seal the execution history. Compare the batch claim with the alarms in one run.",
+          headline: "Owner attribution",
+          replayTitle: "Integrity replay",
+          methods: [
+            "Read subtypes encode keyed binary equations over six owner bits. Repeated votes are pooled and tied votes discarded. Each bar counts retained equations satisfied by one of the 64 possible deployment labels.",
+            "Attribution requires rank six, a unique winner and a winning z at or above the cutoff. A fixed-claim probability bound concerns one predeclared owner. It does not cover a search across all labels.",
+            "The verifier replays scheduled read actions from a twelve-symbol alphabet and compares each expected seal with the recorded action. Changing a patch target can affect multiple downstream seals. Changing the status of a natural action leaves its protected fields intact. An alarm identifies an inconsistent segment and may have several explanations.",
+          ],
+          scope:
+            "The coding tasks use a controlled executor and a public test key. Seals cover canonical action fields. They cannot authenticate hidden reasoning or arbitrary observation text.",
+          paper: "https://arxiv.org/abs/2609.10416",
+          cite: "Zeng et al., TrajMark",
+          doc: "trajmark",
+        },
+        zk: {
+          heading: "What can one public bit establish?",
+          lead: "ZK-Bind keeps the detector’s scores private. Compare two continuations of the same prompt and inspect the public inputs bound to each proof.",
+          headline: "Proof comparison",
+          replayTitle: "Response replay",
+          methods: [
+            "Both arms mask repeated response bigrams before choosing the top 128 candidates. This holds length at 65 tokens and gives each proof 64 distinct pairs. The marked sampler uses a private key and fresh request randomness. The prompt boundary is excluded from the detector.",
+            "The verifier must recompute the ordered first-occurrence bigrams from the token IDs, check their digest and the agreed threshold, and authenticate the key commitment and circuit verification key independently.",
+            "The Groth16 proof attests that private witness values satisfy the circuit for the public commitment, digest, threshold and decision bit. Verification can succeed for either decision. A proof binds the ordered unique bigrams through their digest. Different token sequences may share those bigrams. The proof gives no guarantee of a particular author or model.",
+          ],
+          scope:
+            "The table shows the checks recorded on Katana. A trusted circuit setup and independently authenticated public inputs are required. The profile is experimental.",
+          paper: "https://arxiv.org/abs/2612.28856",
+          cite: "ZK-Bind",
+          doc: "zkbind",
+        },
+      };
+      const state = { lab: "trace", model: 0, case: "dual", task: 0, step: 0 };
+      let model, runs, run, steps, current, rows, seals, windows;
+      function choices(el, pairs, selected) {
+        el.replaceChildren(...pairs.map(([v, label]) => new Option(label, String(v))));
+        el.value = String(selected);
+      }
+      function stats(items) {
+        return (
+          '<div class="stats">' +
+          items
+            .map(
+              ([label, value, style = ""]) =>
+                `<div><span class="label">${esc(label)}</span><b class="${style}">${esc(value)}</b></div>`,
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function fields(items) {
+        return (
+          "<dl>" +
+          items.map(([label, value]) => `<dt>${esc(label)}</dt><dd>${esc(value ?? "—")}</dd>`).join("") +
+          "</dl>"
+        );
+      }
+      function meter(value, low, high, kind, display) {
+        const v = Number.isFinite(value) ? value : 0;
+        const scale = (x) => ((x - low) * 100) / (high - low);
+        return `<span class="measure ${kind}"><span class="track"><i style="left:${scale(Math.min(v, 0))}%;width:${(100 * Math.abs(v)) / (high - low)}%"></i>${low < 0 ? `<em style="left:${scale(0)}%"></em>` : ""}</span><span>${esc(display)}</span></span>`;
+      }
+      function stepButton(i, label, title, kind = "", caption = "") {
+        const button = document.createElement("button");
+        button.dataset.step = i;
+        button.className = kind;
+        button.title = title;
+        button.setAttribute("aria-label", `${i + 1}. ${title}`);
+        button.textContent = label;
+        if (caption) {
+          const s = document.createElement("small");
+          s.textContent = caption;
+          button.append(s);
+        }
+        $("replay").append(button);
+      }
+      function setFocus(i) {
+        state.step = idx(i, steps.length);
+        $("range").value = state.step;
+        $("count").textContent = `${state.step + 1} / ${steps.length}`;
+        $("previous").disabled = state.step === 0;
+        $("next").disabled = state.step === steps.length - 1;
+        Array.from($("replay").children).forEach((el, j) => {
+          el.setAttribute("aria-pressed", String(j === state.step));
+          el.classList.toggle("previous", state.lab === "zk" && j === state.step - 1);
+        });
+        ({ trace: traceDetail, traj: trajDetail, zk: zkDetail })[state.lab](state.step);
+        const hash = "#" + new URLSearchParams(state).toString();
+        if (location.hash !== hash) history.replaceState(null, "", hash);
+      }
+      function nullControls() {
+        const panel = model.trace.controls;
+        const ids = panel.rows.filter(x => x.reject).map(x => x.index);
+        const selected = panel.rows[state.key ?? ids[0] ?? 0];
+        const low = panel.wilson95.map(n => (n * 100).toFixed(2) + "%").join("–");
+        const grid = panel.rows.map(row =>
+          `<button data-nullkey="${row.index}" aria-label="Key ${row.index}, p = ${prob(row.p)}" title="Key ${row.index} · p = ${prob(row.p)}" class="${row.reject ? "hit":""}" aria-pressed="${row.index === selected.index}"></button>`).join("");
+        return `<h4>Change the keys. Keep every action.</h4>
+          <p>${panel.hits} of ${panel.count} additional key pairs raised a false alarm on this unmarked log. 95% Wilson interval across keys: ${low}.</p>
+          <div id="nullgrid">${grid}</div>
+          <p id="nulllabel"></p>
+          <p class="note">Red marks a false alarm. Click any key for its pooled result. The chart and step inspector retain the primary key. This exploratory check holds the tasks fixed.</p>`;
+      }
+      function focusKey(k) {
+        const row = model.trace.controls.rows[k];
+        const grid = $("nullgrid");
+        grid.querySelectorAll('[aria-pressed=true]').forEach(b=>b.setAttribute("aria-pressed","false"));
+        grid.children[k].setAttribute("aria-pressed","true");
+        $("nulllabel").textContent = `Key ${k} · selection p = ${prob(row.selection)} · tally p = ${prob(row.tally)} · combined p = ${prob(row.p)}`;
+      }
+      function showTrace() {
+        const key = state.case,
+          cases = model.trace.cases;
+        current = cases[key];
+        steps = run.groups;
+        rows = current.rows.filter((r) => r.qid === run.qid);
+        const values = Object.values(cases)
+          .flatMap((c) => [c.selection.z, c.tally.z])
+          .filter(Number.isFinite);
+        const lo = Math.min(0, ...values),
+          hi = Math.max(1, ...values);
+        const explanations = {
+          dual: "Both channels operated during selection and logging.",
+          selection: "Only the action race was marked. Each group has a single observation.",
+          tally: "Only the observation counts were marked. Selection used the baseline sampler.",
+          plain: "The baseline sampled without either watermark.",
+          wrong: "The dual-channel logs were scored with a different pair of keys.",
+          delete: "Each observation had a 25% chance of deletion. All decisions remain.",
+          rewrite:
+            "Every third effective action was replaced in the log. Group boundaries and observation counts were preserved.",
+        };
+        const s = current.selection,
+          t = current.tally;
+        const chart = Object.entries(labels.trace)
+          .map(([name, label]) => {
+            const c = cases[name];
+            return `<button class="graphrow" data-case="${name}" aria-pressed="${key === name}"><span>${label}</span>${meter(c.selection.z, lo, hi, "blue", num(c.selection.z))}${meter(c.tally.z, lo, hi, "teal", num(c.tally.z))}</button>`;
+          })
+          .join("");
+        $("summary").innerHTML =
+          `<div class="graphrow key"><span>Condition</span><span class="blue">Selection z</span><span class="teal">Tally z</span></div>${chart}
+ <p class="note">${runs.length} tasks · ${esc(current.effective)} eligible decisions · common z scale</p><hr>
+ <h4>${labels.trace[key]}</h4><p>${explanations[key]}</p>
+ ${stats([
+   ["Unique draws", s.n, "blue"],
+   ["Tally hits", t.x + " / " + t.n, "teal"],
+   ["Combined p", prob(current.p), "word"],
+ ])}
+ <p class="note">Selection p = ${esc(prob(s.p))} · Tally p = ${esc(prob(t.p))}<br>${current.reject ? "Reject" : "Do not reject"} the key-independent null at α = ${esc(current.alpha)}.</p>`;
+        if (key === "plain") {
+          $("summary").insertAdjacentHTML("beforeend",
+            (current.reject ? '<p class="red">The primary key raised a false alarm on the unmarked baseline.</p>' : "") + nullControls());
+          focusKey(state.key ?? model.trace.controls.rows.find(r => r.reject)?.index ?? 0);
+        } else if (key === "dual" && cases.plain.reject) {
+          $("summary").insertAdjacentHTML("beforeend",
+             '<button data-case="plain">Investigate the unmarked false alarm →</button>');
+        }
+        const differences = rows.map(
+          (r, i) => r.action !== steps[i].action || r.k !== steps[i].observations.length,
+        );
+        $("context").textContent =
+          "Each number marks a decision. The label gives the observed record count. Forced tests set the next context but contribute no score.";
+        if (differences.some(Boolean))
+          $("context").innerHTML +=
+            ' <button data-jump="' + differences.indexOf(true) + '">First edit →</button>';
+        rows.forEach((r, i) =>
+          stepButton(
+            i,
+            String(i + 1),
+            `${r.action} · ${r.k} observations`,
+            differences[i] ? "alert" : "",
+            r.effective ? `${r.k} obs` : "Test",
+          ),
+        );
+        return Math.max(0, differences.indexOf(true));
+      }
+      function pairedView(i) {
+        if (!model.paired || (state.lab === "trace" && !["plain", "tally"].includes(state.case))) return "";
+        const paired = model.paired.cases.find((r) => r.qid === run.qid);
+        const marked = model.traj.runs.find((r) => r.qid === run.qid);
+        const baseline = model.trace.runs.plain.find((r) => r.qid === run.qid);
+        const stage = state.lab === "trace" ? i : marked.clean.natural.indexOf(i);
+        if (stage < 0 || !paired || !marked.proposals || !baseline.effective[stage]) return "";
+        const event = marked.clean.natural[stage];
+        const mark = marked.events[event];
+        const executed = [mark.class, mark.subtype, mark.target].filter(Boolean).join(" ");
+        const difference = pct(paired.tv[stage]);
+        const button =
+          state.lab === "trace" ? `TrajMark event ${event + 1}` : `Unmarked decision ${stage + 1}`;
+        const step = state.lab === "trace" ? event : stage;
+        return `<details><summary>Matched draw · ${paired.changed[stage] ? "proposal changed" : "same proposal"}</summary>
+ ${fields([
+   ["Unmarked", baseline.groups[stage].action],
+   ["TrajMark proposal", marked.proposals[stage]],
+   ["Executed", executed],
+   ["Menu distance", difference],
+ ])}
+ <p>The same random draw acts on the two recorded histories. Menu distance is total variation between the two proposal distributions. It combines the effects of past read changes and seal calls.</p>
+ <button data-paired="${idx(step, marked.events.length)}">Open ${esc(button)} →</button></details>`;
+      }
+      function contrast(i) {
+        if (!["delete", "rewrite", "wrong"].includes(state.case)) return "";
+        const base = model.trace.cases.dual.rows.filter((r) => r.qid === run.qid);
+        const original = base[i],
+          now = rows[i];
+        const differs = (j) => base[j].action !== rows[j].action || base[j].k !== rows[j].k;
+        const shifts = i + 1 < rows.length && differs(i) && base[i + 1].phi !== rows[i + 1].phi;
+        const prior = i > 0 && differs(i - 1);
+        const phi = now.phi === original.phi ? "unchanged" : `${num(original.phi)} → ${num(now.phi)}`;
+        const hits = now.hit === original.hit ? "unchanged" : now.hit ? "miss → hit" : "hit → miss";
+        return `<p class="note">Compared with the original · φ ${phi} · Tally ${hits}</p>
+   ${prior ? `<p class="note">Decision ${i} changed this window. <button data-jump="${i - 1}">← Previous edit</button></p>` : ""}
+   ${shifts ? `<p class="note">This edit also changes the next selection score. <button data-jump="${i + 1}">Next window →</button></p>` : ""}`;
+      }
+      function traceDetail(i) {
+        const r = rows[i],
+          g = steps[i],
+          weights = run.weights[i];
+        const edited = g.action !== r.action;
+        const prev =
+          i === 0
+            ? "Bootstrap"
+            : rows[i - 1].k
+              ? rows[i - 1].action + " × " + rows[i - 1].k
+              : "No surviving observations";
+        const choices = Object.entries(weights)
+          .sort((a, b) => b[1] - a[1])
+          .map(
+            ([a, v]) =>
+              `<div class="candidate" aria-current="${a === g.action}"><span>${a === g.action ? "✓ " : ""}${esc(a)}</span>${meter(v, 0, 1, a === g.action ? "blue" : "", pct(v))}</div>`,
+          )
+          .join("");
+        $("inspect").innerHTML =
+          `<span class="label">Decision ${i + 1} · ${r.effective ? "Eligible" : "Forced"}</span>
+ <h3>${esc(g.action)}</h3>
+ ${edited ? `<p class="red">Rewritten as ${esc(r.action)}</p>` : ""}
+ <p class="note">Previous window · ${esc(prev)}</p>
+ ${stats([
+   ["Selection φ", num(r.phi), "blue"],
+   ["Target count", r.target, "teal"],
+   ["Observed", r.k, r.hit ? "teal" : "red"],
+ ])}
+ <p class="note">${r.effective ? `Selection ${r.selection_used ? "counted" : "duplicate"} · Tally ${r.tally_used ? (r.hit ? "hit" : "miss") : "duplicate"}` : "Both scores excluded. This step had one available action."}</p>
+ ${contrast(i)}<h4>Action probabilities at execution</h4>${choices}
+ <h4>Original tool result</h4><pre>${esc(g.observations[0])}</pre>
+ <p class="note">${g.observations.length === 2 ? "One extra copy was logged. " : ""}${r.k < g.observations.length ? `${g.observations.length - r.k} removed from the log. ` : ""}One tool call.</p>${pairedView(i)}`;
+      }
+      function chooseOwner(index) {
+        const i = idx(index, current.scores.length);
+        $("owner").value = String(i);
+        $("hits").textContent =
+          `${current.scores[i]} of ${current.retained} hits${i === current.claim ? " · claim" : ""}`;
+        document
+          .querySelectorAll("[data-owner]")
+          .forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.owner === i)));
+      }
+      function showTraj() {
+        const key = state.case;
+        current = model.traj.cases[key];
+        steps = run.events;
+        const edited = key === "edited" || key === "status_only",
+          replay = edited ? run[key] : run.clean;
+        seals = new Map(replay.roles.map((role) => [role.index, role]));
+        const bars = current.scores
+          .map(
+            (n, i) =>
+              `<button data-owner="${i}" class="${i === current.claim ? "claim" : ""}" title="Label ${i} · ${esc(n)} hits" aria-label="Label ${i}, ${esc(n)} hits"><i style="height:${(100 * n) / Math.max(current.retained, 1)}%"></i></button>`,
+          )
+          .join("");
+        const winner = current.owner === null ? "No owner assigned" : `Owner ${current.owner}`;
+        const notes = {
+          clean: "Pooled read votes from the recorded agent runs.",
+          edited: "One patch target per log was replaced with return x + 999. The tool was never rerun.",
+          status_only: "Only the patch status was flipped. The same read votes determine attribution.",
+          wrong: "The original records were evaluated under a different key.",
+          plain: "The unmarked baseline has no scheduled seals.",
+        };
+        $("summary").innerHTML =
+          `<h4>${esc(winner)} · ${esc(current.decision.toLowerCase())} claim ${esc(current.claim)}</h4>
+ <p>${notes[key]}</p>${stats([
+   ["Rank", current.rank + " / 6"],
+   ["Lead", current.margin + " hits"],
+   ["Winning z", num(current.z), "blue"],
+ ])}
+ <h4>Equations satisfied by label</h4>
+ <div class="spectrum" role="group" aria-label="Scores by label">${bars}</div>
+ <div class="axis"><span>0</span><span>16</span><span>32</span><span>48</span><span>63</span></div>
+ <div class="owner"><select id="owner" aria-label="Inspect label"></select><output id="hits" class="mono"></output></div>
+ <p class="note">${esc(current.basenames)} basenames · ${esc(current.retained)} votes retained · ${esc(current.ties)} ties<br>Required rank 6, unique winner and z ≥ ${esc(current.threshold)}.</p><hr>
+ <h4>Seals across ${runs.length} marked runs</h4>
+ ${stats([
+   ["Original alarms", runs.filter((r) => r.clean.alarms.length).length + " / " + runs.length],
+   ["Target edit", runs.filter((r) => r.edited.alarms.length).length + " / " + runs.length, "red"],
+   ["Status only", runs.filter((r) => r.status_only.alarms.length).length + " / " + runs.length],
+ ])}
+ <p class="note">Counts show runs with at least one alarm. Seals omit the status of natural actions. A status change alone can go undetected.</p>`;
+        choices(
+          $("owner"),
+          current.scores.map((_, i) => [i, "Label " + i]),
+          current.claim,
+        );
+        $("owner").onchange = () => chooseOwner($("owner").value);
+        chooseOwner(current.claim);
+        const toggle = edited ? "clean" : "edited";
+        const comparison =
+          key === "plain" || key === "wrong" ? "Showing the original marked run for reference. " : "";
+        const alarm = replay.alarms[0];
+        $("context").innerHTML =
+          `${comparison}${edited ? labels.traj[key] : "Original"} · ${replay.alarms.length} seal alarms.
+ <button data-case="${toggle}">${edited ? "Restore log" : "Edit target"} →</button> ${key === "status_only" ? "" : `<button data-case="status_only">Flip status only →</button>`}
+ ${alarm ? `<button data-jump="${idx(alarm.index, steps.length)}">First alarm →</button>` : ""}`;
+        steps.forEach((e, i) => {
+          const seal = seals.get(i);
+          const flipped = edited && i === run.edit_index;
+          const kind = flipped || seal?.issues.length ? "alert" : seal?.role || "";
+          const caption = flipped
+            ? "Edit"
+            : seal?.issues.length
+              ? "Alert"
+              : { ordinary: "Seal", group: "Pair", terminal: "End" }[seal?.role] || "Act";
+          stepButton(i, String(i + 1), `${caption} · ${e.class} ${e.subtype || ""}`, kind, caption);
+        });
+        return run.edit_index;
+      }
+      function trajDetail(i) {
+        const e = steps[i],
+          seal = seals.get(i);
+        const targetEdit = state.case === "edited" && i === run.edit_index;
+        const changed = state.case === "status_only" && i === run.edit_index;
+        const status = changed ? (e.status === "failed" ? "success" : "failed") : e.status;
+        const title = [e.class, e.subtype, e.target].filter(Boolean).join(" ");
+        const next = Array.from(seals.values()).find((s) => s.index > i);
+        const proposal = run.proposals?.[run.clean.natural.indexOf(i)];
+        $("inspect").innerHTML =
+          `<span class="label">Event ${i + 1} · ${seal ? esc(seal.role) + " seal" : "Agent action"}</span>
+ <h3>${esc(title)}</h3> ${targetEdit ? `<p class="red">Logged target changed to <code>return x + 999</code>.</p>` : ""}
+ <p class="${changed ? "red" : ""}">${changed ? `Status changed from ${esc(e.status)} to ${status}.` : `Recorded status · ${esc(e.status)}`}</p>
+ ${proposal && proposal !== title ? `<p class="note">Proposed before marking · ${esc(proposal)}</p>` : ""}
+ ${
+   seal
+     ? fields([
+         ["Expected", seal.expected],
+         ["Observed", seal.observed],
+         ["Checked span", `${seal.start + 1}–${seal.end + 1}`],
+         ["Result", seal.issues.length ? seal.issues.join(", ") : "Match"],
+       ])
+     : ""
+ }
+ <h4>Original tool output</h4>
+ <pre>${esc(run.observations[i])}</pre>
+ ${next ? `<button data-jump="${idx(next.index, steps.length)}">Next seal · ${esc(next.index + 1)} →</button>` : ""}
+ <p class="note">Act marks an agent action. Seal, Pair and End are verification reads. Highlighted events identify the deliberate edit or an alarm.</p>${pairedView(i)}`;
+      }
+      let verifier;
+      async function verifyInBrowser() {
+        if (!verifier) {
+          verifier = (async () => {
+            const bytes = Uint8Array.from(atob(window.wmtraceWasm), c => c.charCodeAt(0));
+            const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+            const go = new Go();
+            const module = await WebAssembly.instantiate(await new Response(stream).arrayBuffer(), go.importObject);
+            go.run(module.instance);
+            if (!window.wmtraceVerify) throw Error("Wasm initialization failed");
+            return window.wmtraceVerify;
+          })();
+        }
+        return verifier;
+      }
+      async function checkProof(button, kind) {
+        const result = $("checked");
+        const anchors = window.wmtraceAnchors;
+        const payload = {
+          tokens: [...run.tokens], commitment: run.commitment, digest: run.digest,
+          threshold: run.threshold, verdict: run.verdict, proof: run.proof,
+          vk: anchors.vk, pinned_vk_sha256: anchors.pinned_vk_sha256,
+          pinned_commitment: anchors.commitments[model.model],
+        };
+        const untouched = JSON.stringify(payload);
+        const label = kind === "original" ? "Original" :
+          kind === "flip" ? "Reversed verdict" : "Changed token " + (state.step + 1);
+        if (kind === "flip") payload.verdict = 1 - payload.verdict;
+        if (kind === "token") payload.tokens[state.step] += 1;
+        const actions = button.parentElement.querySelectorAll("button");
+        actions.forEach(b => b.disabled = true);
+        result.textContent = "Loading the local verifier…";
+        try {
+          const verify = await verifyInBrowser();
+          const original = verify(untouched);
+          const valid = kind === "original" ? original : verify(JSON.stringify(payload));
+          result.dataset.verdict = !original ? "error" : valid ? "accepted" : "rejected";
+          result.className = valid === (kind === "original") && original ? "" : "red";
+          result.textContent = !original ? "Original failed verification. Check the recording and key." :
+            label + (valid ? " accepted by the local verifier." : " rejected by the local verifier.") +
+            (kind === "original" ? " Detector verdict " + payload.verdict + "." : " Original accepted.");
+        } catch (error) {
+          result.textContent = "Browser verifier unavailable. Use wmtrace provenance --verify-proofs with a trusted wmprove binary.";
+          result.dataset.verdict = "unavailable";
+        } finally {
+          actions.forEach(b => b.disabled = false);
+        }
+      }
+      function showZk() {
+        current = run;
+        steps = run.tokens;
+        const paired = model.zk.filter((r) => r.prompt === run.prompt);
+        const lines = paired
+          .map(
+            (r) =>
+              `<button data-case="${esc(r.arm)}" class="pair" aria-pressed="${r.arm === state.case}"><span>${esc(labels.zk[r.arm])}</span><span>${esc(r.verdict)} · ${r.verdict ? "Positive" : "Negative"}</span><span class="${r.verified ? "teal" : "red"}">${r.verified ? "Verified" : "Failed"}</span></button>`,
+          )
+          .join("");
+        $("summary").innerHTML =
+          `<div class="pair note"><span>Sampling</span><span>Verdict bit</span><span>Proof check</span></div>${lines}
+ <p>A verified proof can carry a negative verdict. It certifies the detector calculation under the agreed setup.</p><p class="note">Both arms use the same repeat mask to give 65 tokens and 64 distinct bigrams.</p>
+ <hr><h4>${labels.zk[state.case]} response · public inputs</h4>
+ ${stats([
+   ["Distinct pairs", current.n],
+   ["Proof size", current.bytes + " B"],
+   ["Threshold", current.threshold],
+ ])}
+ ${fields([
+   ["Commitment", current.commitment],
+   ["Digest", current.digest],
+   ["Verdict", current.verdict],
+ ])}
+ <details><summary>Proof and verification key fingerprint</summary>
+ ${fields([
+   ["VK · SHA-256", current.vk_sha256],
+   ["Constraints", model.constraints],
+   ["Base64 proof", current.proof],
+ ])}
+ </details>
+ ${window.wmtraceWasm ? `
+ <h4>Verify on this device</h4>
+ <div class="web-proof">
+   <button data-check="original">Verify proof</button>
+   <button data-check="token">Change selected ID</button>
+   <button data-check="flip">Flip verdict</button>
+ </div>
+ <p id="checked" role="status">Recompute the digest and check the pairing offline. Edits affect a copy.</p>
+ <p class="note">Trust starts with this study’s embedded key and commitment. The proof covers ordered unique token pairs and a detector verdict. It cannot certify the model or author.</p>` :
+ '<p class="note">Groth16 · BN254 · Verification recorded outside this viewer. Authenticate the setup and commitment separately.</p>'}`;
+        $("context").textContent = run.prompt;
+        $("replay").classList.add("tokens");
+        const seen = new Map();
+        windows = steps.map((t, i) => {
+          const pair = steps[i - 1] + " / " + t;
+          const repeated = i > 0 && seen.has(pair);
+          if (i && !repeated) seen.set(pair, { order: seen.size + 1, index: i });
+          const token = run.pieces[i];
+          stepButton(
+            i,
+            token.trim() ? token : JSON.stringify(token).slice(1, -1).replaceAll(" ", "·") || "∅",
+            `Token ${t} · ${JSON.stringify(token)}`,
+            repeated ? "duplicate" : "",
+          );
+          return { pair, repeated, ...seen.get(pair) };
+        });
+        return 1;
+      }
+      function zkDetail(i) {
+        const w = windows[i];
+        const label =
+          i === 0
+            ? "The first response token has no predecessor in the response."
+            : w.repeated
+              ? `First seen at token ${w.index + 1}. This recurrence adds no new detector window.`
+              : `First occurrence. This is pair ${w.order} in the public digest order.`;
+        $("inspect").innerHTML = `<span class="label">Token ${i + 1} · ID ${esc(steps[i])}</span>
+ <h3>${esc(i ? JSON.stringify(run.pieces[i - 1]) + " → " : "")}${esc(JSON.stringify(run.pieces[i]))}</h3>
+ <p>${label}</p>
+ ${i ? `<p class="mono">Token IDs · ${esc(w.pair)}</p>` : ""}
+ ${w.repeated ? `<button data-jump="${w.index}">First occurrence →</button>` : ""}
+ <p class="note">Dark blue marks the current token, pale blue its predecessor. Both arms forbid repeated response bigrams. Separately decoded pieces can differ from the full text.</p>
+ <details><summary>Decoded response</summary><pre>${esc(run.text)}</pre></details>`;
+      }
+      function render(preferredStep) {
+        if (state.lab !== "trace" || state.case !== "plain") delete state.key;
+        const lab = state.lab,
+          meta = copy[lab];
+        model = dataset.models[state.model];
+        document.title = `${$(lab).textContent} · Provenance · wmtrace`;
+        $("model").value = String(state.model);
+        Object.keys(labels).forEach((name) => $(name).setAttribute("aria-pressed", String(lab === name)));
+        for (const id of ["heading", "lead", "headline", "replayTitle"]) $(id).textContent = meta[id];
+        $("method").innerHTML = meta.methods.map((p) => `<p>${p}</p>`).join("");
+        $("limits").innerHTML =
+          `${meta.scope} <a href="${meta.paper}">${meta.cite}</a> · <a href="https://github.com/xiaoyulics/wmtrace/blob/main/docs/${meta.doc}.md">wmtrace profile</a>`;
+        choices($("case"), Object.entries(labels[lab]), state.case);
+        if (lab === "trace") runs = model.trace.runs[state.case] || model.trace.runs.dual;
+        if (lab === "traj") runs = model.traj.runs;
+        if (lab === "zk") runs = model.zk.filter((r) => r.arm === state.case);
+        state.task = idx(state.task, runs.length);
+        run = runs[state.task];
+        choices(
+          $("task"),
+          runs.map((r, i) => [i, r.qid || `${i + 1} · ${r.prompt.slice(0, 29)}…`]),
+          state.task,
+        );
+        const origin =
+          lab === "zk"
+            ? `${runs.length} prompt pairs with separate sampling randomness. Both arms mask repeated response bigrams for a fixed 65-token sample.${model.proof_job ? " Proof job " + model.proof_job + "." : ""}`
+            : `${runs.length} controlled coding tasks. Qwen scores numbered menu choices in a small executable environment.`;
+        $("origin").textContent =
+          `${origin} ${model.model} · revision ${model.revision} · ${model.gpu} · ${String(model.job) === "local" ? "Local run" : "Katana job " + model.job}.`;
+        $("replay").className = "";
+        $("replay").replaceChildren();
+        const fallback = { trace: showTrace, traj: showTraj, zk: showZk }[lab]();
+        if (lab !== "zk" && model.paired) {
+          const paired = model.paired,
+            t = paired.tally,
+            m = paired.traj;
+          const text =
+            lab === "trace"
+              ? `Tally-only logging added ${t.extra_observations} records. Actions matched the unmarked run in ${t.matches.actions} of ${paired.tasks} tasks and probabilities matched in ${t.matches.weights}.`
+              : `Compared with the unmarked run, ${m.patch_changed} of ${paired.tasks} proposed patches changed. Of the final tests, ${m.gained} switched to passing and ${m.lost} to failing. These comparisons include both read rewrites and extra seal calls.`;
+          $("summary").insertAdjacentHTML(
+            "beforeend",
+            `<details><summary>What changed with the same random draws?</summary><p>${esc(text)}</p></details>`,
+          );
+        }
+        $("range").max = steps.length - 1;
+        setFocus(preferredStep ?? fallback);
+      }
+      function readURL() {
+        const params = new URLSearchParams(location.hash.slice(1));
+        const lab = params.get("lab"),
+          key = params.get("case");
+        if (params.has("key")) state.key = idx(params.get("key"),512);
+        else delete state.key;
+        state.lab = Object.keys(labels).includes(lab) ? lab : "trace";
+        const cases = Object.keys(labels[state.lab]);
+        state.case = cases.includes(key) ? key : cases[0];
+        state.model = idx(params.get("model"), dataset.models.length);
+        state.task = Number(params.get("task"));
+        render(params.get("step"));
+      }
+      function changeCase(key) {
+        if (!Object.keys(labels[state.lab]).includes(key)) return;
+        state.case = key;
+        render(state.lab === "zk" ? state.step : undefined);
+      }
+      choices(
+        $("model"),
+        dataset.models.map((m, i) => [i, m.model]),
+        0,
+      );
+      $("model").onchange = (e) => {
+        state.model = idx(e.target.value, dataset.models.length);
+        render(state.step);
+      };
+      $("case").onchange = (e) => changeCase(e.target.value);
+      $("task").onchange = (e) => {
+        state.task = idx(e.target.value, runs.length);
+        render();
+      };
+      $("previous").onclick = () => setFocus(Math.max(state.step - 1, 0));
+      $("next").onclick = () => setFocus(Math.min(state.step + 1, steps.length - 1));
+      $("range").oninput = (e) => setFocus(e.target.value);
+      $("workspace").onclick = (e) => {
+        const button = e.target.closest("button");
+        if (!button) return;
+        const d = button.dataset;
+        if (d.nullkey != null) {
+          state.key = Number(d.nullkey);
+          focusKey(state.key);
+          setFocus(state.step);
+          return;
+        }
+        if (d.check) return checkProof(button, d.check);
+        if (d.step != null) setFocus(d.step);
+        if (d.jump != null) setFocus(d.jump);
+        if (d.owner != null) chooseOwner(d.owner);
+        if (d.paired != null) {
+          const towardsTraj = state.lab === "trace";
+          const targetRuns = towardsTraj ? model.traj.runs : model.trace.runs.plain;
+          state.task = targetRuns.findIndex((r) => r.qid === run.qid);
+          state.lab = towardsTraj ? "traj" : "trace";
+          state.case = towardsTraj ? "clean" : "plain";
+          render(d.paired);
+          $("replay").children[state.step].focus();
+          $("replay").scrollIntoView({ block: "nearest" });
+        }
+        if (d.case != null) {
+          changeCase(d.case);
+          const target = $("summary").querySelector('[data-case][aria-pressed="true"]') || $("case");
+          target.focus({ preventScroll: true });
+        }
+      };
+      $("replay").onkeydown = (e) => {
+        if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+        e.preventDefault();
+        setFocus(Math.max(0, Math.min(steps.length - 1, state.step + (e.key === "ArrowRight" ? 1 : -1))));
+        $("replay").children[state.step].focus();
+      };
+      for (const lab of Object.keys(labels)) {
+        $(lab).onclick = () => {
+          if (lab === state.lab) return;
+          state.lab = lab;
+          state.case = Object.keys(labels[lab])[0];
+          $("guide").open = false;
+          render();
+        };
+      }
+      $("export").onclick = () => {
+        const artifact = { ...dataset, models: [model] };
+        const url = URL.createObjectURL(
+          new Blob([JSON.stringify(artifact, null, 2)], { type: "application/json" }),
+        );
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `wmtrace-provenance-${state.model + 1}.json`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+      };
+      $("share").onclick = async () => {
+        const url = location.href;
+        try {
+          await navigator.clipboard.writeText(url);
+          $("feedback").textContent =
+            location.protocol === "file:"
+              ? "Local link copied. It opens on this device."
+              : "Replay link copied.";
+          setTimeout(() => {
+            $("feedback").textContent = "";
+          }, 4500);
+        } catch {
+          const field = document.createElement("input");
+          field.type = "text";
+          field.readOnly = true;
+          field.setAttribute("aria-label", "Replay link");
+          field.value = url;
+          $("feedback").replaceChildren(field);
+          field.focus();
+          field.select();
+        }
+      };
+      window.addEventListener("hashchange", readURL);
+      readURL();
+    </script>
+  </body>
+</html>

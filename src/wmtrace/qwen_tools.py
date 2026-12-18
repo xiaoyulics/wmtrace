@@ -19,7 +19,12 @@ def methods():
             dict(id=slug, title=qwen.DISPLAY_NAMES.get(slug, "Unmarked"), **describe(alg))
             for slug, alg in builtins().items()
         ],
-        scope="Generation processors. Additional plugins may be registered at runtime.",
+        protocols=[
+            dict(id="trace-dual", input="agent decisions and observations"),
+            dict(id="trajmark", input="coding-agent actions"),
+            dict(id="zk-bind", input="sampled token IDs and proofs"),
+        ],
+        scope="Generation processors accept plugins. The provenance tool handles separate protocols.",
     )
 
 

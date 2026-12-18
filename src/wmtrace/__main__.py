@@ -236,7 +236,7 @@ def main(argv=None):
     from .arena_web import add_commands, run_command
     from . import pulse_cli, study_cli, agent
 
-    from . import atlas_cli, qwen_tools, evidence
+    from . import atlas_cli, qwen_tools, evidence, protocol_cli
 
     check = commands.add_parser(
         "verify-brief", help="Rebuild a research brief from its pinned study and verify all claims"
@@ -247,6 +247,7 @@ def main(argv=None):
     check.add_argument("--bank", type=Path)
     qwen_tools.add_commands(commands)
     evidence.add_commands(commands)
+    protocol_cli.add_commands(commands)
     agent.add_command(commands)
     atlas_cli.add_command(commands)
 
@@ -281,6 +282,11 @@ def main(argv=None):
         "--require-target", action="store_true", help="exit 1 for insufficient evidence"
     )
     args = root.parse_args(argv)
+    if args.command in ("provenance", "protocol", "dispute"):
+        try:
+            return protocol_cli.run(args)
+        except (ValueError, OSError, TypeError, KeyError, IndexError, EOFError, RuntimeError) as exc:
+            root.error(str(exc))
     if args.command in ("evidence", "frontier"):
         try:
             return evidence.run_command(args)

@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://xiaoyulics.com/wmtrace/qwen.html#case=qwen-0-1-47-gamma&amp;lag=11"><b>Explore Qwen</b></a> ·
+  <a href="https://xiaoyulics.com/wmtrace/provenance.html">Provenance</a> ·
   <a href="https://xiaoyulics.com/wmtrace/evidence.html#case=qwen-1-4-1-synthid&amp;mode=methods">Evidence</a> ·
   <a href="https://xiaoyulics.com/wmtrace/">Propagation</a> ·
   <a href="https://xiaoyulics.com/wmtrace/arena.html">Arena</a> ·
@@ -25,6 +26,8 @@ In a SmolLM2 recording, Gamma turns *As the sun rises* into *As the sun rose*. *
 
 | Research question | Start here |
 | --- | --- |
+| Can a watermark survive an edited agent log? | [TRACE and TrajMark](https://xiaoyulics.com/wmtrace/provenance.html#lab=trace&model=0&case=rewrite&task=0&step=3) · [Use your own logs](docs/provenance.md#use-your-own-logs) |
+| Can I verify a watermark verdict without the private key? | [Run the ZK-Bind verifier in your browser](https://xiaoyulics.com/wmtrace/provenance.html#lab=zk&model=1&case=plain&task=0&step=4) · [Prove a new verdict](docs/dispute.md) |
 | Does a long divergence give a detector more evidence? | [Evidence](https://xiaoyulics.com/wmtrace/evidence.html#case=qwen-1-4-1-synthid&mode=methods&lag=47) · [Theory and scope](docs/evidence.md) |
 | Can two watermarks have similar effects on average yet choose different tokens? | [Compare Gamma and KGW](https://xiaoyulics.com/wmtrace/qwen.html#case=qwen-0-0-4-gamma&lag=12&against=kgw) · [Qwen data](docs/qwen.md) |
 | How much can one token tell an ideal detector? | [Detection limits](docs/detection-limits.md) |
@@ -36,7 +39,7 @@ In a SmolLM2 recording, Gamma turns *As the sun rises* into *As the sun rose*. *
 
 ## Quickstart
 
-Python 3.9+ · Standard library replay · Optional CPU inference · Research preview 0.8.0
+Python 3.9+ · Standard library replay · Optional CPU inference · Research preview 0.9.0
 
 ~~~sh
 git clone https://github.com/xiaoyulics/wmtrace.git
@@ -44,10 +47,32 @@ cd wmtrace
 python -m pip install .
 wmtrace qwen --verify --html qwen.html --csv qwen.csv
 wmtrace evidence --html evidence.html --csv evidence.csv
+wmtrace provenance --html provenance.html
 wmtrace verify-study --html study.html --csv curves.csv
 ~~~
 
-Open `qwen.html`, `evidence.html` or `study.html` locally. No weights or API key are needed for the recorded examples. To run a new prompt, see [local model setup](docs/models.md). To cite the software, use [CITATION.cff](CITATION.cff).
+Open `qwen.html`, `evidence.html`, `provenance.html` or `study.html` locally. No weights or API key are needed for the recorded examples. To run a new prompt, see [local model setup](docs/models.md). To cite the software, use [CITATION.cff](CITATION.cff).
+
+## Follow a claim from a tool call to a proof
+
+What does a watermark protect when a model starts using tools? We ran **240 agent trajectories** and **16 text continuations** on Katana with Qwen2.5-0.5B and Qwen3-1.7B-Base. Start with the experiment that surprised us.
+
+[![Replay an edited TRACE action and inspect both evidence channels](docs/provenance.png)](https://xiaoyulics.com/wmtrace/provenance.html#lab=trace&model=0&case=rewrite&task=0&step=3)
+
+**1. Investigate a false alarm.** [TRACE](docs/trace-agent.md) tracks the actions an agent chooses and the number of logged observations. The unmarked Qwen2.5 batch raised an alarm at the 1% threshold. [Hold those actions fixed and inspect 512 additional key pairs](https://xiaoyulics.com/wmtrace/provenance.html#lab=trace&model=0&case=plain&task=0&step=0&key=64). Seven flagged the same unmarked batch.
+
+**2. Find the boundary of an integrity check.** [TrajMark](docs/trajmark.md) recovered deployment label 63 on both batches. [Change one patch target, then flip only its status](https://xiaoyulics.com/wmtrace/provenance.html#lab=traj&model=0&case=edited&task=11&step=6). The protected target triggered an alarm. The status-only edit left the protected record unchanged. With shared random draws, the extra reads and changed read types also altered 3 of 24 proposed patches on Qwen2.5.
+
+**3. Verify a negative.** [ZK-Bind](docs/zkbind.md) lets a verifier check a detector decision without learning its secret key. [Check a real 128-byte Groth16 proof](https://xiaoyulics.com/wmtrace/provenance.html#lab=zk&model=1&case=plain&task=0&step=4) in your browser. Change a token ID and check it again. The proof covers a committed detector and a digest of the distinct token pairs. It cannot establish authorship.
+
+~~~sh
+wmtrace agent provenance '{"lab":"traj","model":0,"case":"edited","task":11}'
+wmtrace provenance --lab trace --case plain --key-index 64
+(cd proof && go build -o wmprove .)
+wmtrace provenance --verify-proofs ./proof/wmprove
+~~~
+
+The default Python replay runs from packaged records. Fresh proof checks use Go or the browser build. The study uses a constrained coding environment, a shared repeated-bigram mask for both text arms and a single-party research setup. [Read the full protocol, failed pilots and limitations](docs/provenance.md) · [Try the public ZK-Bind Arena plugin](docs/bind-demo.md).
 
 ## Seven watermarks, one draw
 

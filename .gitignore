@@ -23,3 +23,11 @@ study-cache/
 strength-cache/
 
 /site/
+
+*.private
+*.pk
+*.raw.gz
+/proof/wmprove
+
+/wmprove-linux
+/proof-keys/

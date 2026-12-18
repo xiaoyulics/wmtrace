@@ -9,6 +9,7 @@ ROOT = Path("site")
 PAGES = {
     "index.html": ("Propagation", "verify-study --html"),
     "qwen.html": ("Qwen", "qwen --html"),
+    "provenance.html": ("Provenance", "provenance --html"),
     "evidence.html": ("Evidence", "evidence --html"),
     "arena.html": ("Arena", "arena -o"),
     "time-machine.html": ("Time Machine", "debug -o"),
@@ -31,7 +32,10 @@ STYLE = """
 
 def publish(page, command):
     path = ROOT / page
-    subprocess.run([sys.executable, "-m", "wmtrace", *command.split(), str(path)], check=True)
+    options = []
+    if page == "provenance.html" and Path("build/verifier.js").is_file():
+        options = ["--embed-verifier", "build/verifier.js"]
+    subprocess.run([sys.executable, "-m", "wmtrace", *command.split(), str(path), *options], check=True)
     links = [
         f'<strong aria-current="page">{title}</strong>'
         if file == page

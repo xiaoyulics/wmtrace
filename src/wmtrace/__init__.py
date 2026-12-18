@@ -38,6 +38,11 @@ from .detection import detection_limit, attribution_limit
 from .forensics import information_profile, update_registry
 from .frontier import solve_frontier, bellman_frontier
 from .evidence import selection_race, selection_power, render_evidence
+from .dual import DualTrace
+from .trajmark import TrajMark
+from . import zkbind, dispute
+from .provenance import load_provenance, render_provenance
+from .paired_agents import paired_agents
 from .qwen_web import render_qwen
 from .qwen_tools import QwenReader
 from .sensitivity import sensitivity
@@ -50,8 +55,15 @@ from .extra import SWEET, Delta, DiPmark, SynthID, registry as _extra_methods
 # Arena recordings. Register the new classes from their own fingerprinted module.
 _BUILTINS.update({slug: type(impl) for slug, impl in _extra_methods().items()})
 
-__version__ = "0.8.0"
+__version__ = "0.9.0"
 __all__ = [
+    "DualTrace",
+    "TrajMark",
+    "zkbind",
+    "dispute",
+    "load_provenance",
+    "render_provenance",
+    "paired_agents",
     "atlas_curve",
     "expand_atlas",
     "load_atlas",

@@ -60,3 +60,26 @@ jobs:
       - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install '.[hf]'
       - run: python -m unittest discover -s tests -v
+  proof:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: proof/go.mod
+          cache-dependency-path: proof/go.sum
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: |
+          cd proof
+          go mod verify
+          go test ./...
+          go build -o wmprove .
+          go run ./params | cmp - ../src/wmtrace/poseidon.json
+      - name: Check both verdicts and the public Katana recordings
+        run: |
+          export WMTRACE_WMPROVE="$PWD/proof/wmprove" PYTHONPATH=src
+          python -m unittest discover -s tests -p test_dispute.py -v
+          python -m unittest discover -s tests -p test_provenance.py -v
+          python -m wmtrace provenance --verify-proofs "$WMTRACE_WMPROVE" --html provenance.html

@@ -1,5 +1,6 @@
-include NOTICE.md CONTRIBUTING.md
+include LICENSE-gnark-crypto NOTICE.md CONTRIBUTING.md
 recursive-include examples *.py *.json *.jsonl *.pbs
 recursive-include tests *.py *.cjs
 recursive-include docs *.md *.svg *.png *.json
 include CITATION.cff
+recursive-include proof *.go go.mod go.sum

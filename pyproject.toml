@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wmtrace"
-version = "0.8.0"
+version = "0.9.0"
 description = "Branch and replay real language model generation, inspect watermarks and audit detector policies"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -23,11 +23,11 @@ hf = ["torch>=2.3", "transformers>=4.50,<6"]
 wmtrace = "wmtrace.__main__:main"
 
 [tool.setuptools]
-license-files = ["LICENSE", "NOTICE.md"]
+license-files = ["LICENSE", "NOTICE.md", "LICENSE-gnark-crypto"]
 package-dir = {"" = "src"}
 
 [tool.setuptools.package-data]
-wmtrace = ["keys-*.json.gz","evidence.html","qwen-*.jsonl.gz","qwen.html","bank.json","panel.json","viewer.html","viewer.js","studio.html","studio.css","studio.js","astronomer.json.gz","arena.json.gz","arena.html","arena.css","arena.js","pulse.html","pulse.css","pulse.js","smol-*.json.gz","study.json.gz","study.html","study.css","study.js","brief.html","brief.js","brief.css","atlas.js","atlas.html","atlas.css","paths.json.gz","atlas-view.html.gz"]
+wmtrace = ["*.public.gz","64.vk","provenance.html","poseidon.json","keys-*.json.gz","evidence.html","qwen-*.jsonl.gz","qwen.html","bank.json","panel.json","viewer.html","viewer.js","studio.html","studio.css","studio.js","astronomer.json.gz","arena.json.gz","arena.html","arena.css","arena.js","pulse.html","pulse.css","pulse.js","smol-*.json.gz","study.json.gz","study.html","study.css","study.js","brief.html","brief.js","brief.css","atlas.js","atlas.html","atlas.css","paths.json.gz","atlas-view.html.gz"]
 
 [tool.ruff]
 line-length = 100
