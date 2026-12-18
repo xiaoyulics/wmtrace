@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://github.com/xiaoyulics/elsewhen/releases/download/v0.1.0/elsewhen.html">Download the Observatory</a></b> ·
+  <b><a href="https://xiaoyulics.com/elsewhen/">Open the Observatory</a></b> ·
   <a href="#run-an-experiment">Quickstart</a> ·
   <a href="docs/protocol.md">Agent protocol</a> ·
   <a href="docs/watermark.md">Watermark Lab</a> ·
@@ -19,13 +19,13 @@ At the twelfth step, one bakery smells of **pastries**. The other smells of **ro
 
 Elsewhen is an open-source toolkit for running that experiment. Save a decision, intervene briefly, restore the original policy and replay both continuations with the same random draws. A researcher can follow the split in a browser. An agent can find it, test the claim and hand back the exact step.
 
-[![Elsewhen Observatory showing two real SmolLM2 continuations at the second split, with eleven matching tokens between the differences.](docs/observatory.png)](https://github.com/xiaoyulics/elsewhen/releases/download/v0.1.0/elsewhen.html)
+[![Elsewhen Observatory showing two real SmolLM2 continuations at the second split, with eleven matching tokens between the differences.](docs/observatory.png)](https://xiaoyulics.com/elsewhen/#case=bakery&lag=12)
 
 <p align="center"><em>Trial 106 · SmolLM2-135M-Instruct · seed 8149478 · one Gamma step · original decoding resumes at +1</em></p>
 
 ## Run an experiment
 
-**No installation.** Download the [13-case Observatory](https://github.com/xiaoyulics/elsewhen/releases/download/v0.1.0/elsewhen.html) or the [complete replay panel](https://github.com/xiaoyulics/elsewhen/releases/download/v0.1.0/elsewhen-panel.html) and open the HTML file locally. Use the arrow keys to move one step. Switch to **Temperature 1.5** without moving the playhead. Look at what stays the same.
+**No installation.** [Start at the second split](https://xiaoyulics.com/elsewhen/panel.html#case=trial-106&lag=12) or download the [13-case Observatory](https://github.com/xiaoyulics/elsewhen/releases/download/v0.1.0/elsewhen.html) or the [complete replay panel](https://github.com/xiaoyulics/elsewhen/releases/download/v0.1.0/elsewhen-panel.html) and open the HTML file locally. Use the arrow keys to move one step. Switch to **Temperature 1.5** without moving the playhead. Look at what stays the same.
 
 **Python 3.9+** · Use a fresh environment. Replay works with the standard library, offline, without weights or an API key.
 
@@ -59,11 +59,11 @@ What if the one recorded draw was unusual? Integrating over the shared Gumbel no
 
 ## From one fork to thousands
 
-The [field study](https://github.com/xiaoyulics/elsewhen/releases/download/v0.1.0/field-study.html) compares three watermark interventions and four decoding changes across two SmolLM2 checkpoints, 24 completion prompts and 16 shared seeds. Each of the **5,376 paired trajectories** runs for up to 48 tokens. Click a curve to inspect the pairs that contributed at that lag.
+The [field study](https://xiaoyulics.com/elsewhen/field.html#case=scale-0-1-4-kgw&lag=12) compares three watermark interventions and four decoding changes across two SmolLM2 checkpoints, 24 completion prompts and 16 shared seeds. Each of the **5,376 paired trajectories** runs for up to 48 tokens. Click a curve to inspect the pairs that contributed at that lag.
 
 Of the [1,792 pairs that changed at the switch](docs/field-summary.json), **1,133** later agreed at a position and then split again. Stopping the replay at the first matching token would miss each of those later differences.
 
-[![Field study with a propagation curve and a linked pair of continuations](docs/field-study.png)](https://github.com/xiaoyulics/elsewhen/releases/download/v0.1.0/field-study.html)
+[![Field study with a propagation curve and a linked pair of continuations](docs/field-study.png)](https://xiaoyulics.com/elsewhen/field.html#case=scale-0-1-4-kgw&lag=12)
 
 ~~~sh
 elsewhen scale --html field.html --csv curves.csv

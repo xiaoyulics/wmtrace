@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/elsewhen.svg" width="100%" alt="Elsewhen"></p>
 
-[English](README.md) · [下载交互回放](https://github.com/xiaoyulics/elsewhen/releases/download/v0.1.0/elsewhen.html) · [5,376 对分叉实验](https://github.com/xiaoyulics/elsewhen/releases/download/v0.1.0/field-study.html) · [Agent 协议](docs/protocol.md)
+[English](README.md) · [在线回放](https://xiaoyulics.com/elsewhen/panel.html#case=trial-106&lag=12) · [5,376 对分叉实验](https://xiaoyulics.com/elsewhen/field.html) · [Agent 协议](docs/protocol.md)
 
 如果模型在某一步做了另一个选择，接下来会发生什么？
 

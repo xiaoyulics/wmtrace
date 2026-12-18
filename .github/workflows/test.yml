@@ -4,8 +4,9 @@ permissions:
   contents: read
 jobs:
   core:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.9", "3.11", "3.13"]
     steps:
@@ -50,7 +51,7 @@ jobs:
       - run: node --check src/wmtrace/studio.js
       - run: node --check src/wmtrace/viewer.js
   adapter:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
