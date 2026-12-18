@@ -141,6 +141,7 @@ class StudyReader:
         self.cache = {}
         self.bank_path = bank_path
         self.bank = None
+        self._qwen = None
         self.expansions = {}
         if lab is not None and self.output is None:
             raise ValueError("live runs need --output-dir for recordings")
@@ -243,7 +244,9 @@ class StudyReader:
             )
         from .agent_atlas import definitions
 
-        return tools + definitions(self.output, self.lab is not None)
+        from .qwen_tools import definitions as qwen_tools
+
+        return tools + definitions(self.output, self.lab is not None) + qwen_tools()
 
     def _activate(self):
         raw = self.path.read_bytes()
@@ -257,6 +260,12 @@ class StudyReader:
         spec = next((t for t in self.tools() if t["name"] == name), None)
         if not spec:
             raise ValueError("unknown or disabled tool. Inspect --schema for enabled tools")
+        if name == "methods" or name.startswith("qwen_"):
+            from .qwen_tools import QwenReader
+
+            if self._qwen is None:
+                self._qwen = QwenReader()
+            return self._qwen.call(name, arguments)
         validate(arguments, spec["inputSchema"])
         args = dict(arguments)
         if name in ("preflight", "run"):

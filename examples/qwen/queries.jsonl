@@ -1,0 +1,8 @@
+{"id":"registry","tool":"methods","arguments":{}}
+{"id":"panel","tool":"qwen_overview","arguments":{}}
+{"id":"versus-plain","tool":"qwen_point","arguments":{"model":0,"target":"gamma","lag":12,"limit":1}}
+{"id":"versus-kgw","tool":"qwen_compare","arguments":{"model":0,"target":"gamma","reference":"kgw","lag":12,"filter":"all_different","limit":1}}
+{"id":"first-draw","tool":"qwen_trace","arguments":{"id":"qwen-0-0-4-gamma","lag":12,"include_race":true}}
+{"id":"other-draw","tool":"qwen_trace","arguments":{"id":"qwen-0-0-4-kgw","lag":12}}
+{"id":"late-split","tool":"qwen_find","arguments":{"model":0,"prompt_index":1,"seed":47,"target":"gamma","event":"resplit"}}
+{"id":"detection","tool":"qwen_power","arguments":{"model":0}}

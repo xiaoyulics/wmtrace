@@ -8,6 +8,7 @@ import sys
 ROOT = Path("site")
 PAGES = {
     "index.html": ("Propagation", "verify-study --html"),
+    "qwen.html": ("Qwen", "qwen --html"),
     "arena.html": ("Arena", "arena -o"),
     "time-machine.html": ("Time Machine", "debug -o"),
     "forks.html": ("One-step Fork", "arena --fork -o"),

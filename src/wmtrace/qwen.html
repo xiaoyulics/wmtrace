@@ -1,0 +1,3056 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Qwen watermark study · wmtrace</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :root {
+        --ink: #252d48;
+        --muted: #646e86;
+        --blue: #425b97;
+        --line: #e0e5ef;
+        --mist: #eff2f9;
+        --paper: #fefeff;
+        --serif: "Iowan Old Style", Charter, Georgia, serif;
+        --mono: ui-monospace, "SF Mono", Menlo, monospace;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        font: 14px/1.55 var(--sans);
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+        accent-color: var(--blue);
+        min-width: 0;
+      }
+      button,
+      select {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        background: transparent;
+        cursor: pointer;
+        border: 1px solid #d0d6e4;
+        padding: 7px 13px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 510;
+        transition:
+          background-color 0.13s,
+          color 0.13s;
+      }
+      button:enabled:hover,
+      select:hover {
+        background: var(--mist);
+      }
+      button:disabled {
+        cursor: default;
+      }
+      .solid {
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+      }
+      .solid:enabled:hover {
+        background: #41568e;
+      }
+      .link,
+      a {
+        color: var(--muted);
+        text-decoration: none;
+        border: 0;
+        background: transparent;
+        padding: 4px 0;
+        font-weight: 490;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .link:enabled:hover,
+      a:hover {
+        background: transparent;
+        color: var(--blue);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      :focus-visible {
+        outline: 2px solid #6b84bf;
+        outline-offset: 2px;
+      }
+      p,
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.55px;
+      }
+      h3 {
+        font-size: 15px;
+        margin-top: 18px;
+      }
+      .wrap {
+        max-width: 1320px;
+        width: 91%;
+        margin: 0 auto;
+      }
+      .flex {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        flex-wrap: wrap;
+      }
+      .push {
+        margin-left: auto;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      header > .flex {
+        min-height: 71px;
+        gap: 21px;
+      }
+      .logo {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font: 700 27px/1 var(--serif);
+        letter-spacing: -1px;
+      }
+      .logo svg {
+        color: var(--blue);
+      }
+      h1 {
+        font-size: 16px;
+        line-height: 1.2;
+        font-weight: 490;
+        color: #545f7d;
+        padding-left: 21px;
+        border-left: 1px solid #c6cede;
+        letter-spacing: -0.3px;
+      }
+      nav .link,
+      nav a {
+        margin-right: 8px;
+      }
+
+      :root {
+        --red: #b44934;
+        --fog: #f1f4fa;
+      }
+      *,
+      *::before,
+      *::after {
+        min-width: 0;
+      }
+      .mono {
+        font: 12px var(--mono);
+        white-space: nowrap;
+      }
+      .small {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      h2 {
+        font-size: 18px;
+        line-height: 1.25;
+        letter-spacing: -0.5px;
+        font-weight: 620;
+      }
+      button:disabled {
+        opacity: 0.42;
+      }
+      .link {
+        color: var(--blue);
+      }
+      #overview {
+        margin: 24px 0 19px;
+      }
+      #heading {
+        font: 500 32px/1.28 var(--serif);
+        letter-spacing: -0.7px;
+      }
+      #description {
+        margin-top: 4px;
+        font-size: 13px;
+        color: #546684;
+      }
+      #counts {
+        gap: 0;
+      }
+      #counts > div {
+        padding: 0 23px;
+        line-height: 1.2;
+        border-left: 1px solid var(--line);
+      }
+      #counts > div:first-child {
+        border: none;
+        padding-left: 0;
+      }
+      #counts > div:last-child {
+        padding-right: 2px;
+      }
+      #counts span {
+        color: var(--muted);
+        font-size: 12px;
+        margin-left: 6px;
+      }
+      #counts strong {
+        font: 500 25px/1.1 var(--serif);
+        letter-spacing: -0.4px;
+      }
+      #filters {
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      select {
+        padding: 6px 9px;
+        height: 34px;
+        max-width: 180px;
+      }
+      #filters label,
+      #plotPanel label {
+        gap: 6px;
+        font-size: 13px;
+        color: #52617c;
+      }
+      input[type="checkbox"] {
+        margin: 0;
+        width: 14px;
+        height: 14px;
+      }
+      #plotPanel {
+        background: var(--fog);
+        border-radius: 18px;
+        padding: 20px 25px 17px;
+        display: flex;
+        flex-direction: column;
+      }
+      #metric {
+        font-size: 19px;
+        letter-spacing: -0.55px;
+        max-width: 100%;
+        font-weight: 615;
+        border: none;
+        padding: 0 3px 0 0;
+      }
+      .plotHead {
+        gap: 8px 12px;
+      }
+      #key {
+        gap: 6px 23px;
+        margin: 12px 0 9px;
+      }
+      #key button {
+        border: 0;
+        padding: 3px 0;
+        color: var(--tone);
+        font-weight: 570;
+        letter-spacing: -0.1px;
+        overflow-wrap: anywhere;
+      }
+      #key i {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--tone);
+      }
+      #key button[aria-pressed="true"] i {
+        box-shadow:
+          0 0 0 2px white,
+          0 0 0 3px var(--tone);
+      }
+      #key strong {
+        font: 11.7px var(--mono);
+      }
+      #key button:hover span {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      #plot {
+        position: relative;
+        flex: 1;
+        min-height: 250px;
+      }
+      #chart {
+        font-family: var(--mono);
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        cursor: crosshair;
+        touch-action: pan-y;
+      }
+      #axis {
+        color: #65708a;
+        text-align: center;
+        margin: 0 0 12px 34px;
+        font-size: 12px;
+      }
+      .point {
+        padding-top: 13px;
+        border-top: 1px solid #d7deed;
+        gap: 6px 12px;
+      }
+      #estimate {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 3px 13px;
+      }
+      #estimate b {
+        font-size: 14px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      #estimate strong {
+        font-weight: 600;
+        font-size: 18px;
+        letter-spacing: -0.4px;
+      }
+      #estimate span,
+      #sample,
+      #note {
+        font-size: 12.5px;
+        color: #59657f;
+      }
+      #note {
+        margin-top: 4px;
+        font-size: 12px;
+      }
+      #replay {
+        display: flex;
+        flex-direction: column;
+        padding: 6px 0 4px;
+        scroll-margin-top: 10px;
+      }
+      .arrows {
+        gap: 10px;
+      }
+      .arrows button {
+        width: 27px;
+        height: 27px;
+        border-radius: 50%;
+        font: 18px/1 var(--sans);
+        padding: 0 0 2px;
+      }
+      .arrows .mono {
+        color: #50607d;
+      }
+      #evidence {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      #prefix {
+        padding: 7px 0 9px;
+        font: 17px/1.35 var(--serif);
+        color: #566381;
+        border-bottom: 1px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      #replay article {
+        margin-top: 10px;
+        flex: 1;
+      }
+      #replay .a {
+        --tone: var(--blue);
+        --u: #a7b9e0;
+      }
+      #replay .b {
+        --tone: var(--red);
+        --u: #e4a795;
+      }
+      #replay article > .flex {
+        color: var(--tone);
+        font-size: 12.5px;
+        white-space: pre-wrap;
+        gap: 5px;
+      }
+      #replay b {
+        font-weight: 610;
+        overflow-wrap: anywhere;
+      }
+      .words {
+        position: relative;
+        font: 17px/1.48 var(--serif);
+        letter-spacing: 0.02px;
+        max-height: 84px;
+        overflow: auto;
+        scrollbar-width: thin;
+        padding: 4px 2px;
+        margin: 0 -2px;
+        overflow-wrap: anywhere;
+      }
+      .words button {
+        display: inline;
+        font: inherit;
+        line-height: 1.25;
+        max-width: 100%;
+        border: 0;
+        border-radius: 2px;
+        padding: 0;
+        vertical-align: baseline;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .words button.diff {
+        text-decoration: underline;
+        text-decoration-color: var(--u);
+        text-underline-offset: 3px;
+      }
+      .words button[aria-current] {
+        color: white;
+        background: var(--tone);
+        box-shadow: 0 0 0 1.5px var(--tone);
+        text-decoration: none;
+      }
+      .words .ended {
+        color: var(--muted);
+      }
+      .stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(360px, 34%);
+        gap: 30px;
+      }
+      #model {
+        max-width: 260px;
+      }
+      #mode {
+        gap: 3px;
+        background: var(--fog);
+        padding: 3px;
+        border-radius: 9px;
+      }
+      #mode button {
+        padding: 4px 13px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        color: var(--muted);
+      }
+      #mode button[aria-pressed="true"] {
+        color: var(--ink);
+        background: white;
+        border-color: #d9dfeb;
+        box-shadow: 0 1px 2px #252d480a;
+      }
+      #plotPanel.show-limits > :not(#limits) {
+        display: none;
+      }
+      #limits .sub {
+        font-size: 13px;
+        margin: 6px 0 14px;
+        color: #50607d;
+      }
+      #limits th,
+      #limits td {
+        padding: 6px 10px;
+      }
+      #limits th {
+        background: transparent;
+      }
+      #limits thead tr:first-child th {
+        text-align: center;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      #limits td {
+        background: #fafbfe;
+        border-color: #e2e6f0;
+      }
+      #limits td:nth-child(2),
+      #limits td:nth-child(4),
+      #limits th:nth-child(2),
+      #limits tr:nth-child(2) th:nth-child(4) {
+        border-left: 1px solid #d8dfeb;
+      }
+      #limits td:first-child {
+        font-weight: 600;
+      }
+      #limits tr[data-active="true"] td {
+        background: white;
+        font-weight: 650;
+      }
+      #limits td button {
+        color: var(--tone);
+        font-weight: 590;
+        text-align: left;
+        justify-content: flex-start;
+        width: 100%;
+      }
+      #limits tr[data-active="true"] button {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      #limits td i {
+        display: block;
+        background: #e6eaf2;
+        height: 4px;
+        border-radius: 2px;
+        margin-top: 4px;
+      }
+      #limits td i::before {
+        content: "";
+        display: block;
+        width: var(--value);
+        height: 100%;
+        border-radius: 2px;
+        background: var(--tone);
+      }
+      #limits td:nth-child(even) i::before {
+        background: #8495b5;
+      }
+      #limitNote {
+        font-size: 14px;
+        margin: 16px 0 9px;
+      }
+      #observed {
+        font-size: 13px;
+        color: #455375;
+      }
+      #attribution {
+        font-size: 13px;
+        margin: 8px 0;
+        color: #51617c;
+      }
+      #limitFoot {
+        font-size: 12.5px;
+        margin-top: 10px;
+        color: #596783;
+        line-height: 1.55;
+      }
+      #key {
+        gap: 5px 21px;
+      }
+      #key button {
+        gap: 7px;
+      }
+      #key button[aria-pressed="true"] {
+        font-weight: 680;
+      }
+      @media (min-width: 1240px) {
+        #key:has(button:nth-child(6)) {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 3px 12px;
+        }
+        #key:has(button:nth-child(6)) button {
+          justify-content: flex-start;
+        }
+      }
+      #plot {
+        min-height: 256px;
+      }
+      #grid {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: crosshair;
+      }
+      #tip {
+        position: absolute;
+        z-index: 1;
+        pointer-events: none;
+        background: var(--ink);
+        color: white;
+        border-radius: 6px;
+        padding: 6px 10px;
+        font: 12px/1.5 var(--mono);
+      }
+      #recurrence {
+        gap: 4px 11px;
+        font-size: 13px;
+        color: #536180;
+        margin-top: 3px;
+      }
+      #choices {
+        gap: 6px;
+        margin-top: 9px;
+      }
+      #choices select {
+        font-size: 12px;
+        flex: auto;
+        padding: 3px 7px;
+        height: 30px;
+      }
+      #prefix {
+        max-height: 62px;
+        overflow: auto;
+        margin-top: 3px;
+        color: #465676;
+      }
+      #replay .mono {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #replay article .mono {
+        max-width: 63%;
+      }
+      #replay article {
+        flex: 0 0 auto;
+      }
+      .words {
+        min-height: 84px;
+        white-space: pre-wrap;
+      }
+      .words button {
+        cursor: pointer;
+      }
+      .timeline {
+        margin: 7px 0 0;
+        position: relative;
+      }
+      #track {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        margin: 0;
+        height: 39px;
+      }
+      #track i {
+        flex: 1;
+        background: #a2b3d9;
+        height: 7px;
+        border-radius: 2px;
+        position: relative;
+      }
+      #track i.diff {
+        background: #d6765a;
+        height: 17px;
+      }
+      #track i.ended {
+        background: #e0e5ef;
+      }
+      #track i[aria-current]::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 2px;
+        height: 30px;
+        transform: translate(-50%, -50%);
+        background: var(--ink);
+      }
+      #seek {
+        position: absolute;
+        left: -6px;
+        top: 0;
+        width: calc(100% + 12px);
+        height: 100%;
+        appearance: none;
+        padding: 0;
+        margin: 0;
+        opacity: 0;
+        cursor: ew-resize;
+      }
+      #seek::-webkit-slider-thumb {
+        appearance: none;
+        width: 18px;
+        height: 18px;
+      }
+      #seek::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border: none;
+      }
+      .timeline:focus-within {
+        outline: 2px solid #6b84bf;
+        outline-offset: 2px;
+      }
+      #splitNote {
+        color: var(--muted);
+        font-size: 12.5px;
+        line-height: 1.35;
+      }
+      .controls {
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .controls button:not(.link) {
+        width: 30px;
+        height: 30px;
+        padding: 6px;
+        border: 0;
+      }
+      .controls svg {
+        stroke: currentColor;
+        stroke-width: 1.65;
+        fill: none;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      #play {
+        color: white;
+        background: var(--ink);
+        border-radius: 50%;
+      }
+      #play:hover {
+        background: var(--blue);
+      }
+      #clock {
+        margin-left: 6px;
+      }
+      #evidenceLab {
+        margin-top: 23px;
+        padding: 19px 0;
+        border-top: 1px solid var(--line);
+      }
+      .lab {
+        display: grid;
+        grid-template-columns: minmax(315px, 33%) minmax(0, 1fr);
+        gap: 35px;
+        margin-top: 8px;
+      }
+      #swap {
+        display: grid;
+        gap: 2px;
+        margin-top: 8px;
+      }
+      #swap button {
+        display: grid;
+        grid-template-columns: minmax(70px, 1fr) minmax(70px, 1.3fr) 94px;
+        gap: 7px;
+        padding: 6px 10px;
+        text-align: left;
+        color: var(--ink);
+        border-color: transparent;
+      }
+      #swap button[aria-pressed="true"] {
+        background: var(--fog);
+        border-color: var(--line);
+      }
+      #swap strong {
+        font-weight: 620;
+      }
+      #swap .token {
+        font: 12px var(--mono);
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      #swap .tag {
+        text-align: right;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      #swap [data-same="true"] .tag {
+        font-weight: 600;
+        color: var(--blue);
+      }
+      #twins {
+        font-size: 13px;
+        margin-top: 8px;
+        color: #4e6083;
+      }
+      .scroll {
+        overflow: auto;
+        max-width: 100%;
+        scrollbar-width: thin;
+      }
+      table {
+        border-collapse: collapse;
+        margin-top: 8px;
+        width: 100%;
+        text-align: right;
+        white-space: nowrap;
+      }
+      th,
+      td {
+        padding: 8px 9px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 550;
+        background: #f7f9fc;
+      }
+      td {
+        font: 12px/1.65 var(--mono);
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      td:first-child {
+        font: 550 13px var(--sans);
+      }
+      #race td:nth-child(2) {
+        font: 17px var(--serif);
+        text-align: left;
+      }
+      #race th:nth-child(2) {
+        text-align: left;
+      }
+      #race td:last-child {
+        font-weight: 600;
+      }
+      #race tr:nth-child(1) td {
+        color: var(--blue);
+      }
+      #race tr:nth-child(2) td {
+        color: var(--red);
+      }
+      #raceFoot {
+        margin-top: 11px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 17px 0 27px;
+        overflow-wrap: anywhere;
+      }
+      dialog {
+        width: min(590px, 94vw);
+        max-height: 90vh;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        color: var(--ink);
+        padding: 23px 26px;
+        box-shadow: 0 14px 50px #1b284725;
+      }
+      dialog::backdrop {
+        background: #1923405c;
+      }
+      dialog.wide {
+        width: min(1030px, 95vw);
+      }
+      dialog p {
+        margin: 12px 0 0;
+        overflow-wrap: anywhere;
+      }
+      dialog code {
+        display: block;
+        background: var(--fog);
+        font: 13px/1.6 var(--mono);
+        padding: 12px;
+        margin: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      dialog h3 {
+        margin-top: 20px;
+      }
+      dialog .highlight {
+        background: var(--fog);
+        font-weight: 600;
+        color: var(--blue);
+      }
+      dialog .scroll {
+        max-height: 55vh;
+        margin-top: 9px;
+      }
+      dialog th {
+        position: sticky;
+        top: 0;
+      }
+      #status {
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 9px 18px;
+        background: var(--ink);
+        color: white;
+        border-radius: 9px;
+        max-width: 94vw;
+        z-index: 2;
+      }
+      @media (max-width: 1050px) {
+        .wrap {
+          width: 93%;
+        }
+        .stage {
+          gap: 20px;
+        }
+        .lab {
+          gap: 22px;
+        }
+        #plotPanel {
+          padding: 16px 18px;
+        }
+        #key {
+          gap: 4px 16px;
+        }
+        #counts > div {
+          padding: 0 12px;
+        }
+      }
+      @media (max-width: 870px) {
+        .stage,
+        .lab {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #counts {
+          margin-left: 0;
+        }
+        #replay {
+          padding: 0;
+        }
+        #choices select {
+          flex: 0 1 auto;
+        }
+        #prefix {
+          max-height: 86px;
+        }
+        .words {
+          min-height: 0;
+          max-height: 107px;
+        }
+        .lab {
+          gap: 14px;
+        }
+        #population {
+          order: 3;
+          width: 100%;
+        }
+        nav .link {
+          margin: 0;
+        }
+        header > .flex {
+          gap: 12px;
+        }
+        h1 {
+          font-size: 14px;
+          padding-left: 12px;
+        }
+      }
+      @media (max-width: 680px) {
+        .logo {
+          font-size: 24px;
+          gap: 7px;
+        }
+        .logo svg {
+          width: 33px;
+        }
+        header > .flex {
+          padding: 12px 0;
+          gap: 10px;
+          min-height: 63px;
+        }
+        nav.flex {
+          gap: 12px;
+        }
+        nav button {
+          padding: 6px 10px;
+        }
+        h1 {
+          display: none;
+        }
+        #heading {
+          font-size: 28px;
+        }
+        #description {
+          font-size: 13px;
+        }
+        #overview {
+          margin: 19px 0 13px;
+        }
+        #counts strong {
+          font-size: 20px;
+        }
+        #counts span {
+          font-size: 11px;
+          margin-left: 4px;
+        }
+        #counts > div {
+          padding: 0 10px;
+        }
+        #filters {
+          gap: 8px;
+          margin-bottom: 11px;
+        }
+        #model {
+          max-width: 47%;
+          padding: 4px;
+          font-size: 12px;
+        }
+        #mode button {
+          padding: 4px 8px;
+          font-size: 12px;
+        }
+        #metric {
+          font-size: 16px;
+        }
+        #mode:has(#detect:not([hidden])) {
+          margin-left: 0;
+        }
+        #limits td,
+        #limits th {
+          font-size: 11.5px;
+          padding: 6px 4px;
+        }
+        #limits td button {
+          font-size: 12px;
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+        #limits thead {
+          white-space: normal;
+        }
+        #limits table {
+          table-layout: fixed;
+          width: 100%;
+        }
+        #limits th:first-child {
+          width: 27%;
+        }
+        #plotPanel {
+          padding: 13px 12px 10px;
+          border-radius: 13px;
+        }
+        #key {
+          gap: 4px 12px;
+          margin-left: 2px;
+        }
+        #plot {
+          min-height: 219px;
+        }
+        #axis {
+          margin: 0 auto 10px;
+          text-align: center;
+        }
+        #sample {
+          margin-left: 0;
+        }
+        #estimate {
+          gap: 3px 9px;
+        }
+        #estimate strong {
+          font-size: 16px;
+        }
+        #recurrence {
+          gap: 3px 8px;
+        }
+        #recurrence,
+        #resplit {
+          font-size: 12px;
+        }
+        #key button {
+          font-size: 12px;
+          gap: 5px;
+        }
+        #key strong {
+          font-size: 11px;
+        }
+        .point {
+          padding-top: 9px;
+        }
+        #evidenceLab {
+          margin-top: 18px;
+        }
+        #swap button {
+          grid-template-columns: minmax(74px, 1fr) minmax(62px, 1.1fr) 84px;
+          padding: 5px;
+        }
+        #swap strong {
+          font-size: 12px;
+        }
+        #swap .tag {
+          font-size: 11.5px;
+        }
+        #race table,
+        #race tbody {
+          display: block;
+        }
+        #race thead {
+          display: none;
+        }
+        #race tr {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          margin: 6px 0 9px;
+          border-bottom: 1px solid var(--line);
+          gap: 7px 12px;
+          padding: 4px 0 9px;
+        }
+        #race td {
+          padding: 0;
+          border: 0;
+          text-align: left;
+          overflow-wrap: anywhere;
+          white-space: normal;
+        }
+        #race td:first-child {
+          grid-column: 1/-1;
+          font-weight: 650;
+        }
+        #race td::before {
+          content: attr(data-header);
+          display: block;
+          font: 12px var(--sans);
+          color: var(--muted);
+          margin-bottom: 3px;
+        }
+        #race td:first-child::before {
+          display: none;
+        }
+        dialog {
+          padding: 16px;
+        }
+      }
+      @media (max-width: 490px) {
+        header > .flex {
+          justify-content: space-between;
+        }
+        h1 {
+          display: block;
+          flex: 1;
+        }
+        nav.flex {
+          width: 100%;
+          margin-left: 0;
+        }
+        #export {
+          margin-left: auto;
+        }
+        #counts {
+          gap: 8px 0;
+        }
+        #counts > div {
+          padding: 0 6px;
+        }
+        #counts > div:first-child {
+          padding-left: 0;
+        }
+        #counts > div:last-child {
+          padding-right: 0;
+        }
+        #counts strong {
+          font-size: 18px;
+        }
+        #population {
+          font-size: 12px;
+        }
+        #choices {
+          gap: 5px;
+        }
+        #choices select {
+          flex: auto;
+          padding: 3px 4px;
+        }
+        #jump {
+          font-size: 12px;
+        }
+        #clock {
+          margin: 0;
+        }
+        .controls {
+          gap: 4px;
+        }
+        #replayTitle {
+          font-size: 17px;
+        }
+        #model {
+          max-width: 44%;
+        }
+        #mode button {
+          padding: 4px 6px;
+        }
+        #tip {
+          max-width: 100%;
+          font-size: 10px;
+        }
+      }
+      @media (max-width: 372px) {
+        #counts span {
+          display: block;
+          margin-left: 0;
+        }
+        #model {
+          max-width: 100%;
+        }
+        #mode {
+          margin-left: 0;
+        }
+        .plotHead {
+          gap: 4px;
+        }
+        #metric {
+          font-size: 15px;
+        }
+      }
+      #compareDialog {
+        width: min(895px, 96vw);
+        max-height: 93vh;
+        padding: 22px 27px;
+      }
+      #compareDialog .pairOptions {
+        margin: 15px 0;
+        gap: 11px;
+      }
+      #compareDialog label {
+        font-size: 13px;
+        gap: 8px;
+        color: var(--muted);
+      }
+      #compareDialog select {
+        color: var(--ink);
+        font-weight: 550;
+      }
+      #compareSwap {
+        font-size: 20px;
+        font-weight: 400;
+      }
+      #pairStats {
+        display: grid;
+        grid-template-columns: 145px minmax(0, 1fr) 145px;
+        gap: 20px;
+        align-items: center;
+        padding: 15px 20px;
+        background: var(--fog);
+        border-radius: 13px;
+      }
+      #pairStats > div:last-child {
+        text-align: right;
+      }
+      #pairStats strong {
+        display: block;
+        font: 500 28px/1.25 var(--serif);
+        letter-spacing: -0.6px;
+      }
+      #pairStats b {
+        font-size: 12px;
+        font-weight: 540;
+      }
+      #pairStats span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      #pairChart {
+        position: relative;
+      }
+      #pairBars {
+        display: flex;
+        height: 62px;
+        gap: 2px;
+        align-items: flex-end;
+        border-top: 1px solid #d7dfef;
+        border-bottom: 1px solid #c7d0e3;
+        background: linear-gradient(transparent 49%, #d7dfef 49%, #d7dfef 50%, transparent 50%);
+      }
+      #pairBars i {
+        flex: 1;
+        background: #92a6ce;
+        border-radius: 2px 2px 0 0;
+      }
+      #pairBars i[aria-current] {
+        background: var(--ink);
+        box-shadow: 0 -3px var(--ink);
+      }
+      #pairChart > div.flex {
+        justify-content: space-between;
+        gap: 3px;
+        font: 11px var(--mono);
+        margin-top: 4px;
+      }
+      #pairSeek {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: ew-resize;
+        appearance: none;
+      }
+      #pairSeek::-webkit-slider-thumb {
+        appearance: none;
+        width: 8px;
+        height: 12px;
+      }
+      #pairSeek::-moz-range-thumb {
+        width: 8px;
+        height: 12px;
+        border: none;
+      }
+      #pairChart:focus-within {
+        outline: 2px solid var(--blue);
+        outline-offset: 4px;
+      }
+      #compareDialog .small {
+        margin-top: 6px;
+        font-size: 12.5px;
+      }
+      #compareDialog .examples {
+        margin: 13px 0;
+        gap: 5px 22px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      #pairMeta {
+        color: #52617c;
+      }
+      #compareDialog #pairPrefix {
+        font: 18px/1.4 var(--serif);
+        margin: 9px 0 11px;
+        max-height: 3em;
+        overflow: auto;
+        overflow-wrap: anywhere;
+      }
+      #pairPaths {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px 30px;
+      }
+      #pairPaths article {
+        --u: var(--tone);
+      }
+      #pairPaths article > .flex {
+        color: var(--tone);
+        font-size: 13px;
+        gap: 6px;
+      }
+      #pairPaths .mono {
+        max-width: 64%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #pairPaths .words {
+        margin-top: 3px;
+        max-height: 108px;
+        min-height: 107px;
+      }
+      #pairPaths .words .diff {
+        text-decoration-thickness: 1px;
+      }
+      #pairEvent {
+        margin: 12px 0 3px;
+        font-weight: 550;
+      }
+      #pairFirst {
+        overflow-wrap: anywhere;
+      }
+      #compareDialog .pairFooter {
+        margin-top: 16px;
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+      @media (max-width: 700px) {
+        #compareDialog {
+          padding: 17px;
+        }
+        #compareDialog label {
+          display: grid;
+          flex: 1;
+          gap: 3px;
+        }
+        #compareDialog select {
+          max-width: 100%;
+          font-size: 12px;
+        }
+        #compareDialog .pairOptions {
+          gap: 7px;
+          margin: 10px 0;
+        }
+        #pairModel {
+          width: 100%;
+        }
+        #pairStats {
+          grid-template-columns: 1fr 1fr;
+          padding: 11px;
+          gap: 8px 4px;
+        }
+        #pairStats strong {
+          font-size: 23px;
+        }
+        #pairChart {
+          grid-area: 2 / 1 / 3 / 3;
+        }
+        #pairBars {
+          height: 44px;
+          gap: 1px;
+        }
+        #compareDialog .examples {
+          gap: 0 14px;
+          padding-bottom: 7px;
+          margin: 9px 0;
+        }
+        #compareDialog .examples button {
+          font-size: 12px;
+        }
+        #pairPaths {
+          gap: 14px;
+        }
+        #pairPaths .words {
+          font-size: 16px;
+          max-height: 125px;
+          min-height: 0;
+        }
+        #pairPaths .mono {
+          width: 100%;
+          max-width: 100%;
+        }
+        #compareDialog .pairFooter {
+          gap: 6px 14px;
+        }
+        #compareDialog .pairFooter button {
+          font-size: 12px;
+        }
+        #compareDialog #pairPrefix {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap flex">
+        <div class="logo">
+          <svg
+            width="39"
+            height="34"
+            viewBox="0 0 44 38"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 23 C11 18 10 4 19 4 S27 29 41 14M2 27 C13 22 11 8 19 8 S27 33 41 18M3 31 C15 25 12 12 19 12 S27 37 41 22M8 33 C17 28 14 16 19 16 S26 40 40 27"
+            /></svg
+          >wmtrace
+        </div>
+        <h1>Qwen watermark study</h1>
+        <nav class="flex push">
+          <button class="link" id="methods">Method</button>
+          <button class="link" id="agent">Agent</button>
+          <button id="export">Export</button>
+          <button class="solid" id="share">Copy link</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="overview" class="flex">
+        <div>
+          <h2 id="heading">One token of watermarking</h2>
+          <p id="description">
+            Apply a watermark at +0. Restore unmarked decoding at +1. Keep the random draws fixed.
+          </p>
+        </div>
+        <div class="flex push" id="counts"></div>
+      </section>
+      <div id="filters" class="flex">
+        <select id="model" aria-label="Model"></select>
+        <button id="compare" class="link" aria-haspopup="dialog">Compare two ↗</button>
+        <p class="small" id="population"></p>
+        <div class="flex push" role="group" aria-label="Study view" id="mode">
+          <button id="curves" aria-pressed="true">Propagation</button>
+          <button id="map" aria-pressed="false">Trial map</button>
+          <button id="detect" aria-pressed="false" hidden>Detection limits</button>
+        </div>
+      </div>
+      <div class="stage">
+        <section id="plotPanel" aria-label="Propagation estimates">
+          <div class="flex plotHead">
+            <select id="metric" aria-label="Measurement">
+              <option value="rate">Token mismatch rate</option>
+              <option value="delta">Paired effect vs KGW</option>
+            </select>
+            <label class="flex push" id="ciControl"
+              ><input id="ci" type="checkbox" checked />95% CI</label
+            >
+            <strong id="mapLag" class="push" hidden></strong>
+          </div>
+          <div id="key" class="flex" role="group" aria-label="Watermark algorithm"></div>
+          <div id="plot">
+            <svg id="chart" role="slider" tabindex="0" aria-label="Token lag" aria-valuemin="0"></svg>
+            <canvas
+              id="grid"
+              role="application"
+              tabindex="0"
+              aria-label="Prompt and seed grid. Use arrow keys to move across trials."
+              hidden
+            ></canvas>
+            <div id="tip" hidden></div>
+          </div>
+          <div id="axis">Tokens after the intervention</div>
+          <div class="flex point">
+            <span id="estimate"
+              ><b id="label"></b><strong id="rate"></strong><span id="interval"></span
+            ></span>
+            <span class="push" id="sample"></span>
+          </div>
+          <div id="note"></div>
+          <div id="recurrence" class="flex">
+            <span id="first"></span
+            ><button
+              id="resplit"
+              class="link"
+              title="Inspect the next trial that differs, matches, then differs again"
+            ></button>
+          </div>
+          <section id="limits" hidden aria-labelledby="limitsTitle">
+            <div class="flex">
+              <h2 id="limitsTitle">Ideal one-token detection</h2>
+              <button id="limitHelp" class="link push">Assumptions ↗</button>
+            </div>
+            <p class="sub" id="level"></p>
+            <table>
+              <thead>
+                <tr>
+                  <th></th>
+                  <th colspan="2" id="promptTitle"></th>
+                  <th colspan="2" id="meanTitle"></th>
+                </tr>
+                <tr>
+                  <th>Watermark</th>
+                  <th>Switch</th>
+                  <th>Power</th>
+                  <th>Switch</th>
+                  <th>Power</th>
+                </tr>
+              </thead>
+              <tbody id="limitRows"></tbody>
+            </table>
+            <p id="limitNote"></p>
+            <p id="observed"></p>
+            <p id="attribution"></p>
+            <p id="limitFoot">
+              Switch is the probability that shared noise yields different first tokens. Power is the
+              probability of flagging a marked draw with the optimal randomized test. These are
+              conditional calculations under known token laws. They do not measure text detector
+              performance.
+            </p>
+          </section>
+        </section>
+        <section id="replay" aria-labelledby="replayTitle">
+          <div class="flex">
+            <h2 id="replayTitle">Trial replay</h2>
+            <div class="flex push arrows">
+              <button id="older" aria-label="Previous contributing trial">‹</button>
+              <span id="ordinal" class="mono"></span>
+              <button id="newer" aria-label="Next contributing trial">›</button>
+            </div>
+          </div>
+          <div class="flex" id="choices">
+            <select id="prompt" aria-label="Prompt"></select>
+            <select id="seed" aria-label="Seed"></select>
+            <select id="arm" aria-label="Watermark for the same trial"></select>
+          </div>
+          <p id="prefix" tabindex="0" aria-label="Shared prompt"></p>
+          <article class="a">
+            <div class="flex"><b>Unmarked</b><span class="push mono" id="tokenA"></span></div>
+            <div class="words" id="wordsA" tabindex="0" aria-label="Unmarked completion"></div>
+          </article>
+          <article class="b">
+            <div class="flex"><b id="nameB"></b><span class="push mono" id="tokenB"></span></div>
+            <div class="words" id="wordsB" tabindex="0" aria-label="Watermarked for one step"></div>
+          </article>
+          <div class="timeline">
+            <div id="track" aria-hidden="true"></div>
+            <input id="seek" type="range" min="0" step="1" aria-label="Replay lag" />
+          </div>
+          <div id="splitNote" aria-live="polite"></div>
+          <div class="flex controls">
+            <button aria-label="Previous step" id="prev">
+              <svg viewBox="0 0 20 20"><path d="M5 4v12M16 4 7 10l9 6Z" /></svg>
+            </button>
+            <button aria-label="Play" id="play">
+              <svg viewBox="0 0 20 20"><path id="icon" d="M6 4 16 10 6 16Z" /></svg>
+            </button>
+            <button aria-label="Next step" id="next">
+              <svg viewBox="0 0 20 20"><path d="M15 4v12M4 4l9 6-9 6Z" /></svg>
+            </button>
+            <span class="mono" id="clock"></span>
+            <button class="link push" id="jump">Next difference →</button>
+          </div>
+        </section>
+      </div>
+      <section id="evidenceLab">
+        <div class="flex">
+          <h2>First-token race</h2>
+          <button id="zero" class="link">Replay +0</button>
+          <button id="all" class="link push">All candidates ↗</button>
+        </div>
+        <div class="lab">
+          <div>
+            <p class="small">Switch watermark at the same prompt, seed and lag.</p>
+            <div id="swap" role="group" aria-label="Compare first winners"></div>
+            <p id="twins"></p>
+          </div>
+          <div id="race">
+            <p id="raceNote" class="small"></p>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Winner</th>
+                    <th>Token</th>
+                    <th>Raw logit</th>
+                    <th>Shift</th>
+                    <th>Probability</th>
+                    <th>Noise</th>
+                    <th>Race score</th>
+                  </tr>
+                </thead>
+                <tbody id="raceRows"></tbody>
+              </table>
+            </div>
+            <p class="small" id="raceFoot">
+              Race score = log(probability) + shared Gumbel noise. Highest score wins.
+            </p>
+          </div>
+        </div>
+      </section>
+      <footer class="flex small"><span id="foot"></span><span class="push">wmtrace</span></footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="title">
+      <div class="flex">
+        <h2 id="title"></h2>
+        <button id="close" class="link push">Close ×</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <dialog id="compareDialog" aria-labelledby="compareTitle">
+      <div class="flex">
+        <h2 id="compareTitle">Compare two watermarks</h2>
+        <button id="pairClose" class="link push">Close ×</button>
+      </div>
+      <div class="flex pairOptions">
+        <label class="flex"
+          >Target
+          <select id="compareTarget"></select
+        ></label>
+        <button id="compareSwap" class="link" aria-label="Swap watermarks">⇄</button>
+        <label class="flex"
+          >Reference
+          <select id="compareReference"></select
+        ></label>
+        <span class="push small" id="pairModel"></span>
+      </div>
+      <div id="pairStats">
+        <div><b>Different at +0</b><strong id="pairZeroRate"></strong><span id="pairZero"></span></div>
+        <div id="pairChart">
+          <div id="pairBars" aria-hidden="true"></div>
+          <div class="flex">
+            <span>+0</span><span>Mismatch rate · 0–100%</span><span id="pairEnd"></span>
+          </div>
+          <input type="range" min="0" step="1" id="pairSeek" aria-label="Compare at lag" />
+        </div>
+        <div><b id="pairAt"></b><strong id="pairRate"></strong><span id="pairCount"></span></div>
+      </div>
+      <p class="small" id="pairScope"></p>
+      <div class="flex examples">
+        <button
+          class="link"
+          id="pairShared"
+          title="Jump to the next trial with the same first winner"
+        ></button>
+        <button
+          class="link"
+          id="pairTriple"
+          title="Find three distinct first tokens across the two watermarks and unmarked path"
+        ></button>
+        <button class="link" id="pairDifferent"></button>
+      </div>
+      <div class="flex">
+        <b id="pairMeta"></b>
+        <div class="flex arrows push">
+          <button id="pairPrev" aria-label="Previous compared token">‹</button>
+          <span class="mono" id="pairLag"></span>
+          <button id="pairNext" aria-label="Next compared token">›</button>
+        </div>
+      </div>
+      <p id="pairPrefix" tabindex="0"></p>
+      <div id="pairPaths">
+        <article>
+          <div class="flex"><b id="pairNameA"></b><span id="pairTokenA" class="mono push"></span></div>
+          <div id="pairA" class="words" tabindex="0" aria-label="Target completion"></div>
+        </article>
+        <article>
+          <div class="flex"><b id="pairNameB"></b><span id="pairTokenB" class="mono push"></span></div>
+          <div id="pairB" class="words" tabindex="0" aria-label="Reference completion"></div>
+        </article>
+      </div>
+      <p id="pairEvent" aria-live="polite"></p>
+      <p id="pairFirst" class="small"></p>
+      <div class="flex pairFooter">
+        <button id="pairLink" class="link">Copy link</button>
+        <button
+          id="pairAgent"
+          class="link"
+          title="Copy the direct mismatch command with a seed-block interval"
+        >
+          Copy agent command
+        </button>
+        <button id="pairOpen" class="solid push">Open target trial</button>
+      </div>
+    </dialog>
+    <div id="status" role="status" hidden></div>
+    <script>
+      "use strict";
+      const data=__WMTRACE_QWEN__;
+      const { report, views } = data;
+      const $ = (id) => document.getElementById(id),
+        put = (id, value) => {
+          $(id).textContent = value;
+        };
+      const fmt = (n) => n.toLocaleString("en");
+      const percent = (x) => (x == null ? "—" : (100 * x).toFixed(1) + "%");
+      const signed = (n, k = 1) => (n > 0 ? "+" : "") + n.toFixed(k);
+      const pp = (x) => (x == null ? "—" : signed(x * 100) + " pp");
+      const digits = (x) => (x == null ? "—" : x.toFixed(3));
+      const glyph = (t) =>
+        t == null
+          ? "—"
+          : t.trim() ||
+            (t || "∅").replace(/ /g, "␣").replace(/\n/g, "↵").replace(/\t/g, "⇥").replace(/\r/g, "␍");
+      const colors = [
+        "#3c62ac",
+        "#c66547",
+        "#258271",
+        "#915aa2",
+        "#ae7c19",
+        "#277b97",
+        "#b64572",
+        "#5d6477",
+      ];
+      const byId = new Map(),
+        names = new Map(),
+        buttons = new Map(),
+        horizon = report.horizon;
+      const arms = Object.keys(report.models[0].arms);
+      const keyOf = (v) => v.id.split("-").slice(4).join("-");
+      const promptOf = (v) => Number(v.id.split("-")[2]);
+      const idFor = (m, p, s, k) => ["qwen", m.index, p, s, k].join("-");
+      const color = (k) => colors[arms.indexOf(k) % colors.length];
+      const differs = (v, i) =>
+        i >= Math.min(v.a.length, v.b.length) ? null : v.a_ids[i] !== v.b_ids[i];
+      for (const v of views) {
+        byId.set(v.id, v);
+        names.set(keyOf(v), v.intervention);
+      }
+      let model,
+        arm,
+        lag,
+        trial,
+        deltas,
+        ids,
+        point,
+        timer,
+        drag,
+        geometry,
+        matrix,
+        mapMode = false,
+        limitMode = false,
+        notice;
+      const paired = () => $("metric").value === "delta";
+      const peer = (k) => byId.get(idFor(model, promptOf(trial), trial.seed, k));
+      const active = (d) => (paired() ? d.vs_kgw : d);
+      const value = (d) => (paired() ? d.vs_kgw?.delta : d.rate);
+      const rate = (x) => (paired() ? pp(x) : percent(x));
+      function make(parent, tag, text, cls) {
+        const el = document.createElement(tag);
+        if (text != null) el.textContent = text;
+        if (cls) el.className = cls;
+        parent.append(el);
+        return el;
+      }
+      function button(parent, title, handler, cls) {
+        const b = make(parent, "button", title, cls);
+        b.type = "button";
+        b.onclick = handler;
+        return b;
+      }
+      for (const [n, name] of [
+        [report.models.length, "models"],
+        [report.prompts.length, "prompts"],
+        [report.seeds.length, "seeds"],
+        [views.length, "pairs"],
+      ]) {
+        const row = make($("counts"), "div");
+        make(row, "strong", fmt(n));
+        make(row, "span", n === 1 ? name.slice(0, -1) : name);
+      }
+      for (const m of report.models) $("model").append(new Option(m.model, m.index));
+      report.prompts.forEach((p, i) => $("prompt").append(new Option("Prompt " + (i + 1), i)));
+      report.seeds.forEach((s) => $("seed").append(new Option("Seed " + s, s)));
+      for (const k of arms) {
+        $("arm").append(new Option(names.get(k), k));
+        const b = button($("key"), null, () => switchTo(model, k));
+        b.dataset.arm = k;
+        b.style.setProperty("--tone", color(k));
+        make(b, "i");
+        make(b, "span", names.get(k));
+        make(b, "strong");
+        buttons.set(k, b);
+      }
+      $("seek").max = horizon - 1;
+      $("chart").setAttribute("aria-valuemax", horizon - 1);
+      function switchTo(m, k, p = promptOf(trial), s = trial.seed) {
+        stop();
+        show(m, k, lag, idFor(m, p, s, k));
+      }
+      $("model").onchange = (e) =>
+        switchTo(
+          report.models.find((m) => m.index === +e.target.value),
+          arm,
+        );
+      $("arm").onchange = (e) => switchTo(model, e.target.value);
+      $("prompt").onchange = (e) => switchTo(model, arm, e.target.value);
+      $("seed").onchange = (e) => switchTo(model, arm, promptOf(trial), e.target.value);
+      $("metric").onchange = () => seek(lag);
+      $("ci").onchange = () => seek(lag);
+      $("detect").hidden = !data.limits;
+      $("map").onclick = () => setMode("map");
+      $("curves").onclick = () => setMode("curves");
+      $("detect").onclick = () => setMode("limits");
+      function setMode(name) {
+        const on = name === "map";
+        mapMode = on;
+        limitMode = name === "limits" && !!data.limits;
+        $("map").setAttribute("aria-pressed", on);
+        $("curves").setAttribute("aria-pressed", !on && !limitMode);
+        $("detect").setAttribute("aria-pressed", limitMode);
+        $("limits").hidden = !limitMode;
+        $("plotPanel").classList.toggle("show-limits", limitMode);
+        $("chart").toggleAttribute("hidden", on);
+        $("ciControl").hidden = on;
+        $("grid").hidden = $("mapLag").hidden = !on;
+        $("tip").hidden = true;
+        seek(lag);
+      }
+      function browse(step) {
+        const i = ids.indexOf(trial.id);
+        const j = i < 0 ? (step < 0 ? ids.length - 1 : 0) : (i + step + ids.length) % ids.length;
+        stop();
+        show(model, arm, lag, ids[j]);
+      }
+      $("older").onclick = () => browse(-1);
+      $("newer").onclick = () => browse(1);
+      $("resplit").onclick = () => {
+        stop();
+        const all = model.arms[arm].curve[0].ids,
+          start = all.indexOf(trial.id);
+        for (let j = 1; j <= all.length; j++) {
+          const v = byId.get(all[(start + j) % all.length]);
+          if (!differs(v, 0)) continue;
+          let matched = false;
+          for (let i = 1; i < Math.min(v.a.length, v.b.length); i++) {
+            if (!differs(v, i)) matched = true;
+            else if (matched) {
+              show(model, arm, i, v.id);
+              return;
+            }
+          }
+        }
+      };
+      function buildTrial(v) {
+        $("prompt").value = promptOf(v);
+        $("seed").value = v.seed;
+        put("prefix", v.prefix);
+        $("prefix").scrollTop = $("prefix").scrollHeight;
+        put("nameB", v.intervention + " at +0");
+        deltas = Array.from({ length: horizon }, (_, i) => differs(v, i));
+        for (const side of ["a", "b"]) {
+          const row = side === "a" ? $("wordsA") : $("wordsB");
+          row.replaceChildren();
+          v[side].forEach((t, i) => {
+            const ws = t.match(/^\s+/);
+            if (ws && t.trim()) row.append(ws[0]);
+            const b = button(
+              row,
+              t.trimStart() || glyph(t),
+              () => seek(i),
+              deltas[i] === null ? "ended" : deltas[i] ? "diff" : "",
+            );
+            b.tabIndex = -1;
+            b.dataset.lag = i;
+            b.title = "+" + i + " · ID " + v[side + "_ids"][i];
+          });
+        }
+        $("track").replaceChildren();
+        for (const d of deltas) make($("track"), "i", null, d === null ? "ended" : d ? "diff" : "");
+        winners();
+      }
+      function show(m, k, i, wanted) {
+        model = m;
+        arm = k;
+        lag = Math.min(horizon - 1, Math.max(0, i));
+        const series = m.arms[k];
+        point = series.curve[lag];
+        $("metric").options[1].disabled = !point.vs_kgw;
+        if (!point.vs_kgw) $("metric").value = "rate";
+        ids = paired()
+          ? point.ids.filter((id) => {
+              const t = byId.get(id);
+              return differs(byId.get(idFor(m, promptOf(t), t.seed, "kgw")), lag) !== null;
+            })
+          : point.ids;
+        const focus = () => {
+          if (paired())
+            return ids.find((id) => {
+              const t = byId.get(id);
+              return differs(t, lag) !== differs(byId.get(idFor(m, promptOf(t), t.seed, "kgw")), lag);
+            });
+          return ids.find((id) => differs(byId.get(id), lag));
+        };
+        const v =
+          byId.get(wanted) || byId.get(focus() || ids[0] || point.ids[0] || series.curve[0].ids[0]);
+        if (v !== trial) {
+          trial = v;
+          buildTrial(v);
+        }
+        $("model").value = m.index;
+        $("arm").value = k;
+        put(
+          "population",
+          fmt(m.cells) + " prompt–seed pairs per algorithm · " + horizon + " positions",
+        );
+        for (const [key, b] of buttons) {
+          b.setAttribute("aria-pressed", key === k);
+          b.lastChild.textContent = rate(value(m.arms[key].curve[lag]));
+        }
+        put("label", names.get(k) + " · +" + lag);
+        put("rate", rate(value(point)));
+        const interval = (p, format) =>
+          p?.lo == null || p?.hi == null
+            ? "CI unavailable"
+            : "95% CI " + format(p.lo) + " to " + format(p.hi);
+        put("interval", interval(active(point), rate));
+        put(
+          "sample",
+          paired()
+            ? fmt(point.vs_kgw.n) + " matched trials"
+            : fmt(point.changed) + " of " + fmt(point.n) + " paired IDs differ",
+        );
+        const delta = point.vs_kgw;
+        put(
+          "note",
+          paired()
+            ? "Difference in mismatch rates on common survivors. Positive values mean more mismatches than KGW."
+            : delta && k !== "kgw"
+              ? "vs KGW · " +
+                pp(delta.delta) +
+                " · " +
+                interval(delta, pp) +
+                " · " +
+                fmt(delta.n) +
+                " matched"
+              : "Pointwise intervals resample whole seeds. Only pairs with both tokens contribute.",
+        );
+        put("first", fmt(series.first_changed) + " changed at +0");
+        put(
+          "resplit",
+          fmt(series.resplit) + " matched then split again" + (series.resplit ? " →" : ""),
+        );
+        $("resplit").disabled = !series.resplit;
+        const idx = ids.indexOf(v.id);
+        put("ordinal", idx < 0 ? "Excluded" : fmt(idx + 1) + " / " + fmt(ids.length));
+        $("older").disabled = $("newer").disabled = !ids.length || (ids.length === 1 && idx >= 0);
+        put("clock", "+" + lag + " / +" + (horizon - 1));
+        $("seek").value = lag;
+        $("prev").disabled = !lag;
+        $("next").disabled = lag === horizon - 1;
+        $("jump").disabled = !deltas.some((d, j) => d && j !== lag);
+        for (const id of ["wordsA", "wordsB", "track"]) {
+          const row = $(id),
+            selected = row.children[lag];
+          row.querySelector("[aria-current]")?.removeAttribute("aria-current");
+          if (!selected) {
+            row.scrollTop = row.scrollHeight;
+            continue;
+          }
+          selected.setAttribute("aria-current", "true");
+          if (id === "track") continue;
+          const r = row.getBoundingClientRect(),
+            s = selected.getBoundingClientRect();
+          if (s.top < r.top || s.bottom > r.bottom) row.scrollTop += s.top - r.top - 30;
+          if (!lag) row.scrollTop = 0;
+        }
+        for (const side of ["a", "b"]) {
+          const text =
+            v[side][lag] === undefined ? "Ended" : glyph(v[side][lag]) + " · " + v[side + "_ids"][lag];
+          put(side === "a" ? "tokenA" : "tokenB", text);
+        }
+        const mismatch = deltas[lag];
+        let previous = lag - 1;
+        while (previous >= 0 && deltas[previous] === false) previous--;
+        const count = lag - 1 - previous;
+        const event =
+          lag >= Math.max(v.a.length, v.b.length)
+            ? "Both paths ended"
+            : mismatch === null
+              ? "Unpaired position"
+              : mismatch && count
+                ? "Split after " + count + " matching " + (count === 1 ? "token" : "tokens")
+                : mismatch
+                  ? "Different token IDs"
+                  : "Same token ID";
+        put(
+          "splitNote",
+          event +
+            (idx < 0
+              ? " · Excluded at this lag"
+              : " · " +
+                deltas.filter(Boolean).length +
+                " differences in " +
+                Math.min(v.a.length, v.b.length) +
+                " paired positions"),
+        );
+        $("seek").setAttribute("aria-valuetext", "Lag " + lag + ". " + event);
+        $("chart").setAttribute("aria-valuenow", lag);
+        $("chart").setAttribute(
+          "aria-valuetext",
+          names.get(k) + ", lag " + lag + ", " + rate(value(point)),
+        );
+        put("mapLag", "Lag +" + lag);
+        put(
+          "axis",
+          !mapMode
+            ? "Tokens after the intervention"
+            : paired()
+              ? "Rows are prompts, columns are seeds · Red +1 · Blue −1 · Pale 0 · White excluded"
+              : "Rows are prompts, columns are seeds · Dark cells differ · White cells excluded",
+        );
+        put("foot", v.id + " · " + m.model + " · " + m.revision.slice(0, 10));
+        draw();
+        updateLocation();
+      }
+      function stop() {
+        clearInterval(timer);
+        timer = null;
+        $("play").setAttribute("aria-label", "Play");
+        $("icon").setAttribute("d", "M6 4 16 10 6 16Z");
+      }
+      function seek(i) {
+        stop();
+        show(model, arm, i, trial.id);
+      }
+      $("prev").onclick = () => seek(lag - 1);
+      $("next").onclick = () => seek(lag + 1);
+      $("zero").onclick = () => seek(0);
+      $("seek").oninput = (e) => seek(+e.target.value);
+      $("jump").onclick = () => {
+        const i = deltas.indexOf(true, lag + 1);
+        seek(i < 0 ? deltas.indexOf(true) : i);
+      };
+      $("play").onclick = () => {
+        if (timer) {
+          stop();
+          return;
+        }
+        if (lag === horizon - 1) seek(0);
+        $("play").setAttribute("aria-label", "Pause");
+        $("icon").setAttribute("d", "M7 4v12M13 4v12");
+        timer = setInterval(() => {
+          show(model, arm, lag + 1, trial.id);
+          if (lag === horizon - 1) stop();
+        }, 500);
+      };
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stop();
+      });
+
+      function winners() {
+        const a = trial.a_ids[0],
+          b = trial.b_ids[0],
+          shared = [];
+        const box = $("swap");
+        box.replaceChildren();
+        for (const k of arms) {
+          const v = peer(k),
+            same = v.b_ids[0] === b;
+          const btn = button(box, null, () => switchTo(model, k));
+          btn.dataset.arm = k;
+          btn.dataset.same = String(same);
+          btn.setAttribute("aria-pressed", k === arm);
+          const name = make(btn, "strong", names.get(k));
+          name.style.color = color(k);
+          const text = make(btn, "span", glyph(v.b[0]) + " · " + v.b_ids[0], "token");
+          text.title = text.textContent;
+          const exact =
+            same &&
+            trial.b_ids.length === v.b_ids.length &&
+            trial.b_ids.every((id, i) => id === v.b_ids[i]);
+          make(btn, "span", k === arm ? "Selected" : same ? "Same winner" : "Other winner", "tag");
+          if (k !== arm && same) shared.push({ name: names.get(k), exact });
+        }
+        const matched = shared.filter((x) => x.exact).map((x) => x.name);
+        const note = matched.length
+          ? new Intl.ListFormat("en").format(matched) +
+            (matched.length === 1 ? " reproduces" : " reproduce") +
+            " all " +
+            trial.b_ids.length +
+            " observed IDs."
+          : shared.length
+            ? "A shared first winner leads to different recorded continuations."
+            : "No other listed watermark chose this first token.";
+        put("twins", note);
+        const race = data.races?.[trial.id];
+        $("race").hidden = $("all").hidden = !race;
+        if (!race) return;
+        put(
+          "raceNote",
+          a === b
+            ? "Both policies pick the same token. Compare its probability and score."
+            : "Different winners under shared noise. Open all candidates to compare each token’s scores.",
+        );
+        const rows = $("raceRows");
+        rows.replaceChildren();
+        for (const side of ["a", "b"]) {
+          const candidate = race[side].find((x) => x.id === trial[side + "_ids"][0]);
+          if (!candidate) continue;
+          const tr = make(rows, "tr");
+          for (const text of [
+            side === "a" ? "Unmarked" : names.get(arm),
+            glyph(trial[side][0]),
+            digits(candidate.raw),
+            signed(candidate.score - candidate.raw, 3),
+            percent(candidate.prob),
+            digits(candidate.gumbel),
+            digits(candidate.race),
+          ]) {
+            const cell = make(tr, "td", text);
+            cell.dataset.header = $("race").querySelectorAll("th")[cell.cellIndex].textContent;
+          }
+        }
+      }
+      function drawLimits() {
+        const m = data.limits.models.find((row) => row.index === model.index);
+        const p = m.prompts.find((row) => row.prompt_index === promptOf(trial));
+        const selected = p.arms[arm];
+        put(
+          "level",
+          "Known prompt, key and position · False-positive rate ≤ " +
+            percent(data.limits.alpha) +
+            " per prompt",
+        );
+        put("promptTitle", "Prompt " + (p.prompt_index + 1));
+        put("meanTitle", "Mean of " + m.prompts.length + " prompts");
+        const signature = [m.index, p.prompt_index, arm].join("/");
+        if ($("limitRows").dataset.signature === signature) return;
+        const focused = $("limitRows").contains(document.activeElement);
+        $("limitRows").dataset.signature = signature;
+        $("limitRows").replaceChildren();
+        for (const k of arms) {
+          const tr = make($("limitRows"), "tr");
+          tr.style.setProperty("--tone", color(k));
+          tr.dataset.active = String(k === arm);
+          const btn = button(make(tr, "td"), names.get(k), () => switchTo(model, k), "link");
+          btn.dataset.arm = k;
+          btn.setAttribute("aria-pressed", k === arm);
+          if (focused && k === arm) btn.focus({ preventScroll: true });
+          for (const d of [p.arms[k], m.arms[k]]) {
+            for (const v of [d.shared_switch, d.power]) {
+              const td = make(tr, "td", percent(v));
+              make(td, "i").style.setProperty("--value", 100 * v + "%");
+            }
+          }
+        }
+        put(
+          "limitNote",
+          "For " +
+            names.get(arm) +
+            " on this prompt, the ideal test detects " +
+            percent(selected.power) +
+            " of marked draws at a " +
+            percent(selected.fpr) +
+            " false-positive rate. The shared winner changes with probability " +
+            percent(selected.shared_switch) +
+            ".",
+        );
+        const count = report.seeds.filter((seed) =>
+          differs(byId.get(idFor(model, p.prompt_index, seed, arm)), 0),
+        ).length;
+        put(
+          "observed",
+          "Recorded switches at +0 · " +
+            count +
+            " of " +
+            report.seeds.length +
+            " seeds on this prompt · " +
+            fmt(model.arms[arm].first_changed) +
+            " of " +
+            fmt(model.cells) +
+            " trials overall.",
+        );
+        put(
+          "attribution",
+          "Best attribution accuracy among " +
+            arms.length +
+            " equally likely watermarks · " +
+            percent(p.attribution) +
+            " on this prompt · " +
+            percent(m.attribution) +
+            " on average · " +
+            percent(m.chance) +
+            " by chance.",
+        );
+      }
+      function draw() {
+        if (limitMode) {
+          drawLimits();
+          return;
+        }
+        if (mapMode) {
+          drawMap();
+          return;
+        }
+        const svg = $("chart"),
+          w = svg.clientWidth,
+          h = svg.clientHeight;
+        if (w < 90 || h < 90) return;
+        const L = paired() ? 51 : 42,
+          R = w - 18,
+          T = 16,
+          B = h - 30,
+          last = horizon - 1;
+        let low = 0,
+          high = 0.01;
+        for (const k of arms)
+          for (const d of model.arms[k].curve) {
+            if (value(d) == null) continue;
+            low = Math.min(low, value(d), active(d)?.lo ?? 0);
+            high = Math.max(high, value(d), active(d)?.hi ?? 0);
+          }
+        const step = paired()
+          ? Math.max(0.01, Math.ceil((high - low) * 20) / 100)
+          : Math.ceil(high * 4) / 20;
+        low = Math.floor(low / step) * step;
+        high = Math.ceil(high / step) * step;
+        const x = (i) => L + (R - L) * (last ? i / last : 0.5),
+          y = (v) => B - ((B - T) * (v - low)) / (high - low);
+        geometry = { L, R, x, y };
+        svg.replaceChildren();
+        function mark(tag, attrs) {
+          const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+          for (const [key, val] of Object.entries(attrs)) el.setAttribute(key, val);
+          svg.append(el);
+          return el;
+        }
+        function text(tx, ty, label, anchor = "middle", fill = "#64708a") {
+          mark("text", { x: tx, y: ty, fill, "font-size": 11.6, "text-anchor": anchor }).textContent =
+            label;
+        }
+        for (let i = 0; i <= Math.round((high - low) / step); i++) {
+          const v = low + step * i;
+          mark("line", {
+            x1: L,
+            x2: R,
+            y1: y(v),
+            y2: y(v),
+            stroke: Math.abs(v) < 1e-7 ? "#b3bfd6" : "#d7deeb",
+            "stroke-dasharray": Math.abs(v) < 1e-7 ? "none" : "3 4",
+          });
+          text(L - 8, y(v) + 4, Math.round(100 * v) + (paired() ? " pp" : "%"), "end");
+        }
+        const tick = Math.max(1, Math.ceil((last * 43) / (R - L)));
+        for (let i = 0; i <= last; i++)
+          if (
+            (i === last || (i % tick === 0 && (i === 0 || x(last) - x(i) > 35))) &&
+            Math.abs(x(i) - x(lag)) > 32
+          ) {
+            text(x(i), B + 20, "+" + i);
+          }
+        const band = model.arms[arm].curve.filter(
+          (d) => active(d)?.lo != null && active(d)?.hi != null,
+        );
+        if ($("ci").checked && band.length) {
+          const points = band
+            .map((d) => [x(d.lag), y(active(d).hi)])
+            .concat(
+              band
+                .slice()
+                .reverse()
+                .map((d) => [x(d.lag), y(active(d).lo)]),
+            );
+          mark("polygon", { points: points.join(" "), fill: color(arm), opacity: 0.15 });
+        }
+        const order = [...arms.filter((k) => k !== arm), arm];
+        for (const k of order) {
+          const curve = model.arms[k].curve.filter((d) => value(d) != null);
+          if (!curve.length) continue;
+          mark("polyline", {
+            points: curve.map((d) => [x(d.lag), y(value(d))]).join(" "),
+            stroke: color(k),
+            fill: "none",
+            "stroke-width": k === arm ? 2.45 : 1.65,
+            "stroke-linejoin": "round",
+            "stroke-linecap": "round",
+            opacity: k === arm ? 1 : 0.72,
+            "data-arm": k,
+          });
+          for (const d of curve)
+            mark("circle", {
+              cx: x(d.lag),
+              cy: y(value(d)),
+              r: d.lag === lag ? (k === arm ? 5.5 : 3.8) : k === arm ? 2.4 : 1.7,
+              fill: color(k),
+              stroke: d.lag === lag ? "white" : "none",
+              "stroke-width": 1.7,
+              "data-target": k,
+              "data-lag": d.lag,
+            });
+        }
+        mark("line", {
+          x1: x(lag),
+          x2: x(lag),
+          y1: T - 6,
+          y2: B + 5,
+          stroke: "#657695",
+          "stroke-dasharray": "3 3",
+          "pointer-events": "none",
+        });
+        mark("rect", { x: x(lag) - 17, y: B + 5, width: 34, height: 22, rx: 5, fill: "#252d48" });
+        text(x(lag), B + 20, "+" + lag, "middle", "#fff");
+      }
+      function chartHit(e) {
+        if (!geometry) return;
+        const { L, R, y } = geometry,
+          rect = $("chart").getBoundingClientRect();
+        const i = Math.min(
+          horizon - 1,
+          Math.max(0, Math.round(((e.clientX - rect.left - L) * (horizon - 1)) / (R - L))),
+        );
+        let nearest = 12,
+          k = arm;
+        for (const key of [arm, ...arms]) {
+          const v = value(model.arms[key].curve[i]);
+          if (v == null) continue;
+          const dist = Math.abs(e.clientY - rect.top - y(v));
+          if (dist < nearest) {
+            k = key;
+            nearest = dist;
+          }
+        }
+        return [k, i];
+      }
+      function tip(e, text) {
+        const t = $("tip"),
+          box = $("plot").getBoundingClientRect();
+        t.textContent = text;
+        t.hidden = false;
+        t.style.left =
+          Math.max(0, Math.min(box.width - t.offsetWidth, e.clientX - box.left + 12)) + "px";
+        t.style.top = Math.max(0, e.clientY - box.top - t.offsetHeight - 12) + "px";
+      }
+      $("chart").onpointerdown = (e) => {
+        if (e.button !== 0) return;
+        stop();
+        $("tip").hidden = true;
+        const [k, i] = chartHit(e);
+        drag = k;
+        $("chart").setPointerCapture(e.pointerId);
+        show(model, k, i);
+      };
+      $("chart").onpointermove = (e) => {
+        const [k, i] = chartHit(e),
+          d = model.arms[k].curve[i];
+        if (drag && $("chart").hasPointerCapture(e.pointerId)) {
+          if (i !== lag) show(model, drag, i);
+        } else if (e.pointerType === "mouse") {
+          tip(e, names.get(k) + " · +" + i + " · " + rate(value(d)) + " · n = " + fmt(active(d).n));
+        }
+      };
+      $("chart").onlostpointercapture = () => {
+        drag = null;
+      };
+      $("chart").onpointerleave = $("grid").onpointerleave = () => {
+        $("tip").hidden = true;
+      };
+      function drawMap() {
+        const c = $("grid"),
+          w = c.clientWidth,
+          h = c.clientHeight,
+          dpr = window.devicePixelRatio || 1;
+        if (!w || !h) return;
+        c.width = Math.round(w * dpr);
+        c.height = Math.round(h * dpr);
+        const ctx = c.getContext("2d");
+        ctx.scale(dpr, dpr);
+        const L = 29,
+          T = 19,
+          dx = (w - L - 8) / report.seeds.length,
+          dy = (h - T - 8) / report.prompts.length;
+        matrix = { L, T, dx, dy };
+        ctx.fillStyle = "#64708a";
+        ctx.font = "11px Menlo,monospace";
+        ctx.textAlign = "center";
+        const tick = Math.max(1, Math.ceil(34 / dx));
+        for (let j = 0; j < report.seeds.length; j++) {
+          if (j === 0 || (j + 1) % tick === 0) ctx.fillText(report.seeds[j], L + (j + 0.5) * dx, 11);
+        }
+        ctx.textAlign = "right";
+        let cursor;
+        for (let p = 0; p < report.prompts.length; p++) {
+          const y = T + p * dy;
+          if (p === 0 || (p + 1) % Math.max(1, Math.ceil(16 / dy)) === 0) {
+            ctx.fillStyle = "#64708a";
+            ctx.fillText(p + 1, L - 6, y + dy / 2 + 3);
+          }
+          report.seeds.forEach((seed, j) => {
+            const v = byId.get(idFor(model, p, seed, arm)),
+              d = differs(v, lag),
+              x = L + j * dx;
+            const ref = paired() ? differs(byId.get(idFor(model, p, seed, "kgw")), lag) : false;
+            ctx.fillStyle =
+              d === null || ref === null
+                ? "#fff"
+                : d === ref
+                  ? "#d8dfef"
+                  : paired()
+                    ? d
+                      ? "#be553b"
+                      : "#3c62ac"
+                    : color(arm);
+            ctx.fillRect(x, y, Math.max(0.6, dx - 1), Math.max(0.6, dy - 1));
+            if (v === trial) cursor = [x, y];
+          });
+        }
+        if (cursor) {
+          ctx.strokeStyle = "#17243d";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(cursor[0] - 1, cursor[1] - 1, dx + 1, dy + 1);
+        }
+        c.setAttribute(
+          "aria-label",
+          "Prompt " +
+            (promptOf(trial) + 1) +
+            ", seed " +
+            trial.seed +
+            ". Use arrow keys to browse trials.",
+        );
+      }
+      function mapHit(e) {
+        const rect = $("grid").getBoundingClientRect(),
+          { L, T, dx, dy } = matrix;
+        const p = Math.floor((e.clientY - rect.top - T) / dy),
+          s = report.seeds[Math.floor((e.clientX - rect.left - L) / dx)];
+        return byId.get(idFor(model, p, s, arm));
+      }
+      $("grid").onpointermove = (e) => {
+        const v = mapHit(e);
+        if (!v) {
+          $("tip").hidden = true;
+          return;
+        }
+        const changed = differs(v, lag);
+        const ref = paired() ? differs(byId.get(idFor(model, promptOf(v), v.seed, "kgw")), lag) : false;
+        const outcome =
+          changed === null || ref === null
+            ? "Excluded"
+            : paired()
+              ? "Δ " + signed(Number(changed) - Number(ref), 0)
+              : changed
+                ? "Different"
+                : "Same";
+        tip(e, "Prompt " + (promptOf(v) + 1) + " · Seed " + v.seed + " · " + outcome);
+      };
+      $("grid").onclick = (e) => {
+        const v = mapHit(e);
+        if (v) {
+          stop();
+          $("tip").hidden = true;
+          show(model, arm, lag, v.id);
+        }
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest("select,input,dialog,textarea"))
+          return;
+        if (e.target === $("grid") && e.key.startsWith("Arrow")) {
+          const p = promptOf(trial) + (e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0);
+          const j =
+            report.seeds.indexOf(trial.seed) +
+            (e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0);
+          if (p >= 0 && p < report.prompts.length && j >= 0 && j < report.seeds.length)
+            switchTo(model, arm, p, report.seeds[j]);
+        } else if (e.key === "ArrowRight") seek(lag + 1);
+        else if (e.key === "ArrowLeft") seek(lag - 1);
+        else if (e.code === "Space" && !e.target.closest("button")) $("play").click();
+        else return;
+        e.preventDefault();
+      });
+
+      // A direct comparison has its own cursor. Closing it preserves the main replay.
+      let pair = null;
+      const pairId = (p) => p.rows[p.index].target.id;
+      const pairDiff = (row, i) =>
+        i < row.length ? row.target.b_ids[i] !== row.reference.b_ids[i] : null;
+      $("compare").hidden = arms.length < 2;
+      $("pairSeek").max = horizon - 1;
+      put("pairEnd", "+" + (horizon - 1));
+      for (const k of arms) {
+        $("compareTarget").append(new Option(names.get(k), k));
+        $("compareReference").append(new Option(names.get(k), k));
+      }
+      function openComparison(target, reference, selected, position) {
+        stop();
+        const rows = [];
+        const curve = Array.from({ length: horizon }, () => ({ n: 0, changed: 0, extra: 0 }));
+        const shared = [],
+          triple = [];
+        // Start from the prompt × seed grid. A plain-vs-marked curve would exclude
+        // valid pairs where the plain branch ended before both watermarked ones.
+        for (let p = 0; p < report.prompts.length; p++) {
+          for (const seed of report.seeds) {
+            const t = byId.get(idFor(model, p, seed, target));
+            const r = byId.get(idFor(model, p, seed, reference));
+            const length = Math.min(t.b_ids.length, r.b_ids.length);
+            const row = { target: t, reference: r, length };
+            if (t.b_ids[0] === r.b_ids[0]) shared.push(rows.length);
+            else if (t.b_ids[0] !== t.a_ids[0] && r.b_ids[0] !== t.a_ids[0]) triple.push(rows.length);
+            rows.push(row);
+            for (let i = 0; i < length; i++) {
+              curve[i].n++;
+              if (pairDiff(row, i)) curve[i].changed++;
+              if (i >= t.a_ids.length) curve[i].extra++;
+            }
+          }
+        }
+        const index = rows.findIndex(
+          (row) => row.target.seed === selected.seed && promptOf(row.target) === promptOf(selected),
+        );
+        pair = { target, reference, rows, curve, index, lag: position, shared, triple };
+        $("compareTarget").value = target;
+        $("compareReference").value = reference;
+        put("pairModel", model.model);
+        put("pairZeroRate", percent(curve[0].changed / curve[0].n));
+        put("pairZero", fmt(curve[0].changed) + " of " + fmt(curve[0].n) + " pairs");
+        put("pairShared", fmt(shared.length) + " matching first tokens →");
+        put("pairTriple", fmt(triple.length) + " three-way splits at +0 →");
+        $("pairShared").disabled = !shared.length;
+        $("pairTriple").disabled = !triple.length;
+        $("pairBars").replaceChildren();
+        for (const d of curve) {
+          const bar = make($("pairBars"), "i");
+          bar.style.height = d.n ? (100 * d.changed) / d.n + "%" : "0";
+        }
+        if (!$("compareDialog").open) $("compareDialog").showModal();
+        renderComparisonTrial();
+      }
+      function renderComparisonTrial() {
+        const row = pair.rows[pair.index];
+        const t = row.target,
+          r = row.reference;
+        put("pairMeta", "Prompt " + (promptOf(t) + 1) + " · Seed " + t.seed);
+        put("pairPrefix", t.prefix);
+        const winner = (name, text, id) => name + " “" + glyph(text) + "” [" + id + "]";
+        put(
+          "pairFirst",
+          "At +0 · " +
+            [
+              winner("Unmarked", t.a[0], t.a_ids[0]),
+              winner(t.intervention, t.b[0], t.b_ids[0]),
+              winner(r.intervention, r.b[0], r.b_ids[0]),
+            ].join(" · "),
+        );
+        for (const [side, v] of [
+          ["A", t],
+          ["B", r],
+        ]) {
+          put("pairName" + side, v.intervention);
+          const path = $("pair" + side);
+          path.parentElement.style.setProperty("--tone", color(keyOf(v)));
+          path.replaceChildren();
+          v.b.forEach((token, i) => {
+            const ws = token.match(/^\s+/);
+            if (ws && token.trim()) path.append(ws[0]);
+            const d = pairDiff(row, i);
+            const el = button(
+              path,
+              token.trimStart() || glyph(token),
+              () => compareAt(i),
+              d === null ? "ended" : d ? "diff" : "",
+            );
+            el.dataset.lag = i;
+            el.tabIndex = -1;
+            el.title = "+" + i + " · ID " + v.b_ids[i];
+          });
+        }
+        compareAt(pair.lag);
+      }
+      // Match the Python bootstrap, including its seed blocks and linear percentiles.
+      // A shared table of draws avoids baking every possible contrast into the page.
+      function pairInterval(i) {
+        const d = pair.curve[i];
+        if (d.interval !== undefined) return d.interval;
+        const totals = report.seeds.map(() => 0), changes = totals.slice();
+        for (const row of pair.rows) {
+          if (i >= row.length) continue;
+          const block = row.target.seed - 1;
+          totals[block]++;
+          if (pairDiff(row, i)) changes[block]++;
+        }
+        if (totals.filter(Boolean).length < 2) return (d.interval = "");
+        const rates = [];
+        for (const draw of data.draws) {
+          let x = 0, n = 0;
+          for (const block of draw) {
+            x += changes[block];
+            n += totals[block];
+          }
+          if (n) rates.push(x / n);
+        }
+        if (!rates.length) return (d.interval = "");
+        rates.sort((x, y) => x - y);
+        const quantile = (p) => {
+          const index = p * (rates.length - 1), j = Math.floor(index);
+          return percent(rates[j] + (index - j) * (rates[Math.ceil(index)] - rates[j]));
+        };
+        return (d.interval = "Pointwise 95% CI " + quantile(0.025) + " to " + quantile(0.975) + ". ");
+      }
+      function compareAt(i) {
+        i = Math.max(0, Math.min(i, horizon - 1));
+        pair.lag = i;
+        const d = pair.curve[i],
+          row = pair.rows[pair.index];
+        const t = row.target,
+          r = row.reference;
+        $("pairSeek").value = i;
+        $("pairBars").querySelector("[aria-current]")?.removeAttribute("aria-current");
+        $("pairBars").children[i].setAttribute("aria-current", "true");
+        put("pairAt", "Different at +" + i);
+        put("pairRate", d.n ? percent(d.changed / d.n) : "—");
+        put("pairCount", fmt(d.changed) + " of " + fmt(d.n) + " pairs");
+        put(
+          "pairScope",
+          pairInterval(i) + "Both watermarked paths must reach +" +
+            i +
+            "." +
+            (d.extra
+              ? " " +
+                fmt(d.extra) +
+                (d.extra === 1 ? " pair remains" : " pairs remain") +
+                " after the unmarked path ends."
+              : ""),
+        );
+        put("pairLag", "+" + i);
+        put("pairDifferent", "Next differing pair at +" + i + " →");
+        $("pairDifferent").disabled = d.changed === 0 || (d.changed === 1 && pairDiff(row, i));
+        $("pairPrev").disabled = i === 0;
+        $("pairNext").disabled = i === horizon - 1;
+        for (const [side, v] of [
+          ["A", t],
+          ["B", r],
+        ]) {
+          put("pairToken" + side, i < v.b.length ? glyph(v.b[i]) + " · " + v.b_ids[i] : "Ended");
+          const path = $("pair" + side);
+          const el = path.children[i];
+          path.querySelector("[aria-current]")?.removeAttribute("aria-current");
+          if (!el) {
+            path.scrollTop = path.scrollHeight;
+            continue;
+          }
+          el.setAttribute("aria-current", "true");
+          const p = path.getBoundingClientRect(),
+            a = el.getBoundingClientRect();
+          if (a.top < p.top || a.bottom > p.bottom) path.scrollTop += a.top - p.top - 29;
+          if (!i) path.scrollTop = 0;
+        }
+        const same = t.b_ids[0] === r.b_ids[0];
+        const identical =
+          same && t.b_ids.length === r.b_ids.length && t.b_ids.every((id, j) => id === r.b_ids[j]);
+        const three = !same && t.b_ids[0] !== t.a_ids[0] && r.b_ids[0] !== t.a_ids[0];
+        const event = identical
+          ? "Same first winner. All " + t.b_ids.length + " recorded IDs match."
+          : three
+            ? "Both watermarks changed the first token and chose different winners."
+            : same
+              ? "The first token matches."
+              : "Only one watermark changed the first token.";
+        const here = pairDiff(row, i);
+        put(
+          "pairEvent",
+          event +
+            (here === null
+              ? " This trial is excluded at +" + i + "."
+              : !identical && i > 0
+                ? " At +" + i + " the IDs " + (here ? "differ." : "match.")
+                : ""),
+        );
+        $("pairSeek").setAttribute(
+          "aria-valuetext",
+          "Lag " + i + ", " + $("pairCount").textContent + " differ",
+        );
+        updateLocation();
+      }
+      function nextPair(which) {
+        const found = which
+          ? pair[which]
+          : pair.rows.flatMap((row, j) => (pairDiff(row, pair.lag) ? [j] : []));
+        if (!found.length) return;
+        pair.index = found.find((j) => j > pair.index) ?? found[0];
+        if (which) pair.lag = 0;
+        renderComparisonTrial();
+      }
+      $("compare").onclick = () =>
+        openComparison(
+          arm,
+          arm !== "kgw" && arms.includes("kgw") ? "kgw" : arms.find((k) => k !== arm),
+          trial,
+          lag,
+        );
+      $("compareTarget").onchange = (e) =>
+        openComparison(
+          e.target.value,
+          e.target.value === pair.reference ? pair.target : pair.reference,
+          pair.rows[pair.index].target,
+          pair.lag,
+        );
+      $("compareReference").onchange = (e) =>
+        openComparison(
+          e.target.value === pair.target ? pair.reference : pair.target,
+          e.target.value,
+          pair.rows[pair.index].target,
+          pair.lag,
+        );
+      $("compareSwap").onclick = () =>
+        openComparison(pair.reference, pair.target, pair.rows[pair.index].target, pair.lag);
+      $("pairShared").onclick = () => nextPair("shared");
+      $("pairTriple").onclick = () => nextPair("triple");
+      $("pairDifferent").onclick = () => nextPair();
+      $("pairSeek").oninput = (e) => compareAt(+e.target.value);
+      $("pairPrev").onclick = () => compareAt(pair.lag - 1);
+      $("pairNext").onclick = () => compareAt(pair.lag + 1);
+      $("compareDialog").onkeydown = (e) => {
+        if (e.target.closest("select,input") || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === "ArrowRight") compareAt(pair.lag + 1);
+        else if (e.key === "ArrowLeft") compareAt(pair.lag - 1);
+        else return;
+        e.preventDefault();
+      };
+      $("pairLink").onclick = () =>
+        copy(
+          location.protocol === "file:" ? fragment() : location.origin + location.pathname + fragment(),
+          $("pairLink"),
+        );
+      $("pairAgent").onclick = () =>
+        copy(
+          "wmtrace agent qwen_compare '" +
+            JSON.stringify({
+              model: model.index,
+              target: pair.target,
+              reference: pair.reference,
+              lag: pair.lag,
+            }) +
+            "'",
+          $("pairAgent"),
+        );
+      function closeComparison() {
+        pair = null;
+        if ($("compareDialog").open) $("compareDialog").close();
+        updateLocation();
+      }
+      $("pairClose").onclick = closeComparison;
+      $("compareDialog").oncancel = (e) => {
+        e.preventDefault();
+        closeComparison();
+      };
+      $("pairOpen").onclick = () => {
+        const selection = pair;
+        closeComparison();
+        show(model, selection.target, selection.lag, pairId(selection));
+      };
+      function updateLocation() {
+        if (location.hash !== fragment()) {
+          try {
+            history.replaceState(null, "", fragment());
+          } catch {}
+        }
+      }
+      function fragment() {
+        const q = new URLSearchParams(
+          pair
+            ? { case: pairId(pair), lag: pair.lag, against: pair.reference }
+            : { case: trial.id, lag },
+        );
+        if (paired()) q.set("metric", "delta");
+        if (mapMode) q.set("view", "map");
+        if (limitMode) q.set("view", "limits");
+        return "#" + q.toString();
+      }
+      function load() {
+        stop();
+        const q = new URLSearchParams(location.hash.slice(1));
+        if (pair) closeComparison();
+        const demo = byId.get("qwen-0-1-47-gamma");
+        const v = byId.get(q.get("case")) || demo || views[0];
+        const i = q.get("lag"),
+          k = keyOf(v),
+          m = report.models.find((m) => m.index === Number(v.id.split("-")[1]));
+        $("metric").value = q.get("metric") === "delta" ? "delta" : "rate";
+        show(m, k, i && /^\d+$/.test(i) ? Number(i) : v === demo ? 11 : 0, v.id);
+        setMode(q.get("view"));
+        const against = q.get("against");
+        if (against && against !== arm && arms.includes(against))
+          openComparison(arm, against, trial, lag);
+      }
+      function dialog(title, wide = false) {
+        stop();
+        put("title", title);
+        $("body").replaceChildren();
+        $("dialog").classList.toggle("wide", wide);
+        $("dialog").showModal();
+        return $("body");
+      }
+      $("close").onclick = () => $("dialog").close();
+      $("limitHelp").onclick = () => {
+        const box = dialog("What the detection limit assumes");
+        make(
+          box,
+          "p",
+          "Suppose the evaluator knows the prompt, watermark key, marked position and both conditional token distributions. The only observation is a first token, drawn from either the unmarked or the marked law.",
+        );
+        make(
+          box,
+          "p",
+          "The optimal test ranks tokens by their marked-to-unmarked probability ratio. It can randomize at the cutoff to meet a false-positive budget of " +
+            percent(data.limits.alpha) +
+            " separately for each prompt. Model averages weight each prompt equally.",
+        );
+        make(
+          box,
+          "p",
+          "Shared-switch probability asks a different question. It compares two winners driven by the same field of Gumbel noise. A switch can be common even when a single observed token gives little evidence of marking.",
+        );
+        make(
+          box,
+          "p",
+          "Under fresh independent future draws, the continuation conditional on the winner has the same law in both branches. Later tokens add no likelihood information under these assumptions. The calculations give no empirical guarantee for a real text detector.",
+        );
+        make(
+          box,
+          "p",
+          "Attribution assumes a watermark was used and each listed watermark is equally likely. Its optimal decision picks the method assigning highest probability to the observed token.",
+        );
+      };
+      $("methods").onclick = () => {
+        const box = dialog("Study method");
+        const line = (s) => make(box, "p", s);
+        line(
+          "For each prompt and seed, compare an unmarked completion to each watermark applied only to the first completion token. Subsequent steps use the original decoder. Random noise is shared by position and vocabulary ID.",
+        );
+        line(
+          "A curve shows the fraction of token IDs that differ at each lag. Only trials where both paths reach that position count. A match at one position can precede another split.",
+        );
+        if (point.vs_kgw)
+          line(
+            "The paired effect subtracts KGW’s mismatch indicator from the selected algorithm’s indicator on each trial. It averages over trials where the unmarked and both marked paths survive, in percentage points.",
+          );
+        line(
+          "The 95% intervals are pointwise percentile intervals across " +
+            fmt(report.bootstrap.replicates) +
+            " seed-block bootstrap resamples. Each resampled seed keeps all its prompts together. Bootstrap seed " +
+            report.bootstrap.seed +
+            ".",
+        );
+        line(
+          "Click a curve to open a contributing trial, preferring differing pairs or a nonzero contrast. Use the arrows to step through contributors. The trial map shows the entire prompt and seed grid for one lag.",
+        );
+        line(
+          "The default example was selected to show a delayed split. Recorded model text may contain errors.",
+        );
+        make(box, "p", model.model + " · " + model.revision, "small");
+        if (model.sha256) make(box, "p", "Recording SHA-256 · " + model.sha256, "small");
+      };
+      async function copy(text, b) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          window.prompt("Copy this text", text);
+          return;
+        }
+        const old = b.textContent;
+        b.textContent = "Copied";
+        setTimeout(() => {
+          b.textContent = old;
+        }, 1800);
+      }
+      $("agent").onclick = () => {
+        const box = dialog("Open this trial with an agent");
+        const ended = lag >= Math.max(trial.a.length, trial.b.length);
+        make(
+          box,
+          "p",
+          ended
+            ? "Both paths have ended. Inspect the contributing trials for this point instead."
+            : "Use this command with the matching wmtrace installation and bundled Qwen recordings.",
+        );
+        const population =
+          "wmtrace agent qwen_point '" + JSON.stringify({ model: model.index, target: arm, lag }) + "'";
+        const command = ended
+          ? population
+          : "wmtrace agent qwen_trace '" + JSON.stringify({ id: trial.id, lag }) + "'";
+        make(box, "code", command).id = "command";
+        const b = button(box, "Copy command", () => copy(command, b), "solid");
+        b.id = "copy";
+        if (ended) return;
+        make(box, "h3", "Inspect the estimate and its contributors");
+        make(box, "code", population);
+        const pointButton = button(box, "Copy point command", () => copy(population, pointButton));
+        make(box, "h3", "Inspect in the terminal");
+        make(box, "code", "wmtrace qwen --case " + trial.id + " --lag " + lag);
+      };
+      $("share").onclick = () => {
+        const local = location.protocol === "file:";
+        copy(local ? fragment() : location.origin + location.pathname + fragment(), $("share"));
+        if (local) {
+          clearTimeout(notice);
+          put("status", "Append this position to another copy of the study.");
+          $("status").hidden = false;
+          notice = setTimeout(() => {
+            $("status").hidden = true;
+          }, 3400);
+        }
+      };
+      function download(value, name, type = "application/json") {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([value], { type }));
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      }
+      $("export").onclick = () => {
+        const box = dialog("Export this selection");
+        make(
+          box,
+          "p",
+          "Save both token sequences and the current lag, or download the selected watermark’s full curve.",
+        );
+        const opts = make(box, "div", null, "flex");
+        opts.style.marginTop = "18px";
+        const trialExport = button(
+          opts,
+          "Trial JSON",
+          () =>
+            download(JSON.stringify({ ...trial, lag }, null, 2) + "\n", trial.id + "-" + lag + ".json"),
+          "solid",
+        );
+        trialExport.id = "saveTrial";
+        if (lag >= Math.max(trial.a.length, trial.b.length)) {
+          trialExport.disabled = true;
+          make(box, "p", "Both paths have ended. Choose an earlier lag to export this trial.");
+        }
+        button(opts, "Curve CSV", () => {
+          const lines = [
+            "model_index,watermark,lag,n,changed,rate,lo,hi,vs_kgw_n,delta,delta_lo,delta_hi",
+          ];
+          for (const d of model.arms[arm].curve) {
+            const e = d.vs_kgw;
+            lines.push(
+              [
+                model.index,
+                arm,
+                d.lag,
+                d.n,
+                d.changed,
+                d.rate,
+                d.lo,
+                d.hi,
+                e?.n,
+                e?.delta,
+                e?.lo,
+                e?.hi,
+              ].join(","),
+            );
+          }
+          download(lines.join("\r\n") + "\r\n", "qwen-" + model.index + "-" + arm + ".csv", "text/csv");
+        }).id = "saveCurve";
+        if (data.races?.[trial.id])
+          button(opts, "Race JSON", () =>
+            download(
+              JSON.stringify({ id: trial.id, lag: 0, race: data.races[trial.id] }, null, 2) + "\n",
+              trial.id + "-race.json",
+            ),
+          );
+      };
+      $("all").onclick = () => {
+        const race = data.races[trial.id],
+          box = dialog("First-token candidates", true);
+        make(
+          box,
+          "p",
+          "Compare the same candidate under both policies. A dash means that the candidate was absent from that retained list or had no finite race score. Probability is zero outside the retained support.",
+        );
+        make(
+          box,
+          "p",
+          "The processor shift is the marked score minus the raw logit. Each candidate keeps the same Gumbel draw. The highest log probability plus noise wins in each column.",
+        );
+        const table = make(make(box, "div", null, "scroll"), "table");
+        const tr = make(make(table, "thead"), "tr");
+        for (const name of [
+          "Token",
+          "ID",
+          "Raw",
+          "Shift",
+          "Noise",
+          "P unmarked",
+          "P marked",
+          "Race unmarked",
+          "Race marked",
+        ])
+          make(tr, "th", name);
+        const body = make(table, "tbody");
+        const a = new Map(race.a.map((x) => [x.id, x])),
+          b = new Map(race.b.map((x) => [x.id, x]));
+        const candidates = Array.from(new Set([...a.keys(), ...b.keys()]));
+        const score = (id) => Math.max(a.get(id)?.race ?? -Infinity, b.get(id)?.race ?? -Infinity);
+        for (const id of candidates.sort((i, j) => score(j) - score(i))) {
+          const u = a.get(id),
+            v = b.get(id),
+            c = u ?? v,
+            row = make(body, "tr");
+          row.dataset.id = id;
+          const fields = [
+            glyph(c.label),
+            id,
+            digits(c.raw),
+            v ? signed(v.score - v.raw, 3) : "—",
+            digits(c.gumbel),
+            percent(u?.prob ?? 0),
+            percent(v?.prob ?? 0),
+            digits(u?.race),
+            digits(v?.race),
+          ];
+          fields.forEach((t, i) =>
+            make(
+              row,
+              "td",
+              t,
+              (i === 7 && trial.a_ids[0] === id) || (i === 8 && trial.b_ids[0] === id)
+                ? "highlight"
+                : "",
+            ),
+          );
+        }
+        make(
+          box,
+          "p",
+          "Labels are available for tokens observed in these recordings. The JSON export keeps the original precision.",
+          "small",
+        );
+      };
+      window.addEventListener("hashchange", load);
+      load();
+      new ResizeObserver(draw).observe($("plot"));
+    </script>
+  </body>
+</html>

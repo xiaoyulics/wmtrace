@@ -100,6 +100,12 @@ Any token-specific randomness inside your algorithm belongs to the watermark. Us
 | `kgw` | `KGW(gamma=0.25, delta=2.0)` | Add δ to a fraction γ of token IDs selected using the previous token. |
 | `unigram` | `Unigram(gamma=0.25, delta=2.0)` | Use one fixed greenlist for the whole vocabulary under the chosen key. |
 | `gamma` | `Gamma(context_width=5)` | Shuffle probabilities and retain the right half of the cumulative probability mass. |
+| `sweet` | `SWEET(threshold=1.0)` | Apply KGW when raw entropy exceeds the threshold in nats. |
+| `delta` | `Delta(context_width=5)` | Use a context-keyed inverse CDF draw for a point mass. |
+| `dipmark` | `DiPmark(context_width=5, alpha=0.25)` | Cut a shuffled CDF at two probability levels. |
+| `synthid` | `SynthID(ngram_len=5, depth=30)` | Reconstruct generated-token history and run binary tournaments. |
+
+Import the constructors from `wmtrace`. See the [implementation details, paper references and parity tests](methods.md) for the four additional processors. Run `wmtrace methods` to inspect the full defaults and source fingerprints. These are generation methods. Detector support is separate.
 
 **KGW.** The soft greenlist mechanism comes from [Kirchenbauer et al.](https://proceedings.mlr.press/v202/kirchenbauer23a.html). We use the one-token CPU [Transformers lefthash convention](https://github.com/huggingface/transformers/blob/main/src/transformers/generation/logits_process.py). The seed is the key times the previous token ID modulo 2⁶⁴ − 1. We select the first ⌊γV⌋ IDs from a CPU Torch permutation of all V output IDs. This includes masked positions in the partition. The mask remains in force.
 

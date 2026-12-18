@@ -31,7 +31,9 @@ EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "my_watermark.py"
 class PluginContract(unittest.TestCase):
     def test_metadata(self):
         algs = builtins()
-        self.assertEqual(set(algs), {"plain", "kgw", "unigram", "gamma"})
+        self.assertEqual(
+            set(algs), {"plain", "kgw", "unigram", "gamma", "sweet", "delta", "dipmark", "synthid"}
+        )
         for name, proc in algs.items():
             self.assertEqual(describe(proc)["name"], name)
         self.assertEqual(describe(KGW(delta=3))["params"], {"gamma": 0.25, "delta": 3})

@@ -34,12 +34,20 @@ from .arena_web import render_arena, serve_arena
 from .pulse_web import render_pulse
 from .study import run_study, verify_study, load_study, save_study
 from .curves import curves
+from .detection import detection_limit, attribution_limit
+from .qwen_web import render_qwen
+from .qwen_tools import QwenReader
 from .sensitivity import sensitivity
 from .study_web import render_study
 from .models import HFEngine
-from .algorithms import Step, KGW, Unigram, Gamma, Plain, load_plugin
+from .algorithms import Step, KGW, Unigram, Gamma, Plain, load_plugin, _BUILTINS, builtins
+from .extra import SWEET, Delta, DiPmark, SynthID, registry as _extra_methods
 
-__version__ = "0.6.0"
+# Preserve the exact file hash of algorithms.py used to verify existing v0.6
+# Arena recordings. Register the new classes from their own fingerprinted module.
+_BUILTINS.update({slug: type(impl) for slug, impl in _extra_methods().items()})
+
+__version__ = "0.7.0"
 __all__ = [
     "atlas_curve",
     "expand_atlas",
@@ -64,6 +72,10 @@ __all__ = [
     "load_study",
     "save_study",
     "curves",
+    "render_qwen",
+    "QwenReader",
+    "detection_limit",
+    "attribution_limit",
     "sensitivity",
     "render_study",
     "intervene",
@@ -80,6 +92,11 @@ __all__ = [
     "render_arena",
     "serve_arena",
     "Step",
+    "builtins",
+    "SWEET",
+    "Delta",
+    "DiPmark",
+    "SynthID",
     "HFEngine",
     "KGW",
     "Unigram",

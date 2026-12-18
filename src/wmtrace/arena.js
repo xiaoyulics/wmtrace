@@ -46,6 +46,10 @@ const alias = {
   kgw: "KGW",
   unigram: "Unigram",
   gamma: "Gamma",
+  sweet: "SWEET",
+  dipmark: "DiPmark",
+  delta: "Delta-Reweight",
+  synthid: "SynthID-Text",
   adaptive: "Adaptive",
 };
 const nameOf = (v) => (Object.hasOwn(alias, v) ? alias[v] : v);
@@ -1015,9 +1019,9 @@ function experiment() {
     [catalog.models.includes(model.id) ? model.id : catalog.models[0]],
   );
   const [algs, getAlgs] = options(
-    "Watermarks and control",
+    "Watermarks and control · choose 2–8",
     catalog.algorithms.map((v) => [v.id, nameOf(v.id)]),
-    catalog.algorithms.map((x) => x.id),
+    catalog.algorithms.map((x) => x.id).slice(0, 8),
   );
   const fields = el("div", null, "fields");
   const inputs = {};

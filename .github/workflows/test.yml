@@ -22,7 +22,8 @@ jobs:
       - run: node --check src/wmtrace/atlas.js && node --check src/wmtrace/brief.js
       - run: wmtrace agent --schema && wmtrace agent atlas '{"trial":32,"lag":12}'
       - run: node --check src/wmtrace/study.js
-      - run: node --check tests/study.cjs
+      - run: node --check tests/study.cjs && node --check tests/qwen.cjs
+      - run: wmtrace qwen --verify && wmtrace methods
       - run: wmtrace verify-study --html study.html --csv curves.csv --trial 106 --pulse selected.pulse.json
       - run: wmtrace verify-pulse selected.pulse.json --html selected.html
       - name: Check the link from a curve point to its replay

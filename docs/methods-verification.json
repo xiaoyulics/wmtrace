@@ -1,0 +1,264 @@
+{
+  "scope": "Single CPU model, one prompt and one seed. Integration checks only.",
+  "reference": "Independent full-vocabulary sampler. Shared engine, transforms and noise generator.",
+  "model": {
+    "attention": "eager",
+    "cache": "prompt prefill + single token steps",
+    "context_limit": 8192,
+    "device": "cpu",
+    "dtype": "float32",
+    "eos_ids": [
+      2
+    ],
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "threads": 2,
+    "tokenizer_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "torch": "2.13.0",
+    "transformers": "5.14.1",
+    "vocab_size": 49152,
+    "weights_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+  },
+  "key_mode": "public-hf-demo",
+  "plan": {
+    "models": [
+      "smol-135m"
+    ],
+    "prompts": [
+      "Describe the smell and sound of a bakery opening before sunrise. Write a single paragraph."
+    ],
+    "seeds": [
+      8149478
+    ],
+    "positions": [
+      0,
+      3,
+      8
+    ],
+    "horizon": 8,
+    "sampling": {
+      "temperature": 0.9,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "source": "plain",
+    "targets": [
+      "kgw",
+      "unigram",
+      "gamma",
+      "sweet",
+      "delta",
+      "dipmark",
+      "synthid"
+    ]
+  },
+  "methods": [
+    {
+      "id": "plain",
+      "name": "plain",
+      "params": {},
+      "source_sha256": "8f4a7e95e3633a6b41e7894148ff387195983925b6dbb55ca2feb6698e19f620"
+    },
+    {
+      "id": "kgw",
+      "name": "kgw",
+      "params": {
+        "delta": 2.0,
+        "gamma": 0.25
+      },
+      "source_sha256": "8f4a7e95e3633a6b41e7894148ff387195983925b6dbb55ca2feb6698e19f620"
+    },
+    {
+      "id": "unigram",
+      "name": "unigram",
+      "params": {
+        "delta": 2.0,
+        "gamma": 0.25
+      },
+      "source_sha256": "8f4a7e95e3633a6b41e7894148ff387195983925b6dbb55ca2feb6698e19f620"
+    },
+    {
+      "id": "gamma",
+      "name": "gamma",
+      "params": {
+        "context_width": 5
+      },
+      "source_sha256": "8f4a7e95e3633a6b41e7894148ff387195983925b6dbb55ca2feb6698e19f620"
+    },
+    {
+      "id": "sweet",
+      "name": "sweet",
+      "params": {
+        "delta": 2.0,
+        "gamma": 0.25,
+        "threshold": 1.0
+      },
+      "source_sha256": "7f6ab89681ad27f372c39091cc7fdea16032ce682d3ec355f1c12f98f2d319c0"
+    },
+    {
+      "id": "delta",
+      "name": "delta",
+      "params": {
+        "context_width": 5
+      },
+      "source_sha256": "7f6ab89681ad27f372c39091cc7fdea16032ce682d3ec355f1c12f98f2d319c0"
+    },
+    {
+      "id": "dipmark",
+      "name": "dipmark",
+      "params": {
+        "alpha": 0.25,
+        "context_width": 5
+      },
+      "source_sha256": "7f6ab89681ad27f372c39091cc7fdea16032ce682d3ec355f1c12f98f2d319c0"
+    },
+    {
+      "id": "synthid",
+      "name": "synthid",
+      "params": {
+        "context_history_size": 1024,
+        "depth": 30,
+        "ngram_len": 5,
+        "sampling_table_seed": 0,
+        "sampling_table_size": 65536,
+        "skip_first_ngram_calls": false
+      },
+      "source_sha256": "7f6ab89681ad27f372c39091cc7fdea16032ce682d3ec355f1c12f98f2d319c0"
+    }
+  ],
+  "arena": {
+    "sha256": "26e15b4aac2afda702151728f3c2138eca9edaae1ffbce243d63e7a4c4ff8fa4",
+    "replay": {
+      "models": 1,
+      "algorithms": 8,
+      "frames": 93,
+      "decisions": 744,
+      "tokens": 128,
+      "noise_regenerated": true
+    },
+    "reference": {
+      "paths": 8,
+      "generated_tokens": 128,
+      "distinct_frames": 93,
+      "stored_decisions": 744,
+      "full_noise_fields": 16,
+      "full_vocab_checks_including_revisits": 1024,
+      "candidate_rows_including_revisits": 18048,
+      "distinct_step_token_draws": 3933,
+      "synthid_hf_full_score_vectors_after_mask_conversion": 16
+    },
+    "comparisons_to_plain": {
+      "plain": {
+        "aligned": 16,
+        "different": 0,
+        "first_change": null,
+        "reference_steps": 16,
+        "local_switches": 0,
+        "mean_switch_probability": 0.0
+      },
+      "kgw": {
+        "aligned": 16,
+        "different": 16,
+        "first_change": 0,
+        "reference_steps": 16,
+        "local_switches": 5,
+        "mean_switch_probability": 0.23519793991557125
+      },
+      "unigram": {
+        "aligned": 16,
+        "different": 3,
+        "first_change": 3,
+        "reference_steps": 16,
+        "local_switches": 3,
+        "mean_switch_probability": 0.24538143670852927
+      },
+      "gamma": {
+        "aligned": 16,
+        "different": 15,
+        "first_change": 0,
+        "reference_steps": 16,
+        "local_switches": 6,
+        "mean_switch_probability": 0.3023491818865823
+      },
+      "sweet": {
+        "aligned": 16,
+        "different": 16,
+        "first_change": 0,
+        "reference_steps": 16,
+        "local_switches": 5,
+        "mean_switch_probability": 0.23375098303937705
+      },
+      "delta": {
+        "aligned": 16,
+        "different": 16,
+        "first_change": 0,
+        "reference_steps": 16,
+        "local_switches": 6,
+        "mean_switch_probability": 0.44850032529007827
+      },
+      "dipmark": {
+        "aligned": 16,
+        "different": 16,
+        "first_change": 0,
+        "reference_steps": 16,
+        "local_switches": 6,
+        "mean_switch_probability": 0.20539505757235116
+      },
+      "synthid": {
+        "aligned": 16,
+        "different": 10,
+        "first_change": 3,
+        "reference_steps": 16,
+        "local_switches": 7,
+        "mean_switch_probability": 0.47209735668461245
+      }
+    }
+  },
+  "study": {
+    "sha256": "fdf74c23646266d42eb4aa850a53133bdbc1dd56adddd8276f0f51d2d3426339",
+    "replay": {
+      "trials": 21,
+      "skipped": 0,
+      "steps": 168,
+      "decisions": 336,
+      "fields": 16,
+      "noise_regenerated": true
+    },
+    "scheduled_and_single_fork_checks": 21,
+    "changed_at_fork": 12,
+    "changed_positions": {
+      "kgw": [
+        0,
+        3
+      ],
+      "unigram": [
+        3
+      ],
+      "gamma": [
+        0,
+        3
+      ],
+      "sweet": [
+        0,
+        3
+      ],
+      "delta": [
+        0,
+        3
+      ],
+      "dipmark": [
+        0,
+        3
+      ],
+      "synthid": [
+        3
+      ]
+    }
+  },
+  "max_absolute_error": {
+    "raw": 0.0,
+    "marked": 0.0,
+    "gumbel": 0.0,
+    "probability": 2.220446049250313e-16
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "wmtrace.qwen-tools/1",
+  "tool": "qwen_overview",
+  "panel_id": "f91d828ea5f043ab0cfd04094cab853d517d2b69d0abf0f491a9a672e24a8ffa",
+  "verified": true,
+  "bundled": true,
+  "models": [
+    {
+      "model": "Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "index": 0,
+      "cells": 1536,
+      "arms": {
+        "kgw": {
+          "first_changed": 576,
+          "resplit": 369
+        },
+        "unigram": {
+          "first_changed": 600,
+          "resplit": 377
+        },
+        "gamma": {
+          "first_changed": 649,
+          "resplit": 426
+        },
+        "sweet": {
+          "first_changed": 568,
+          "resplit": 366
+        },
+        "delta": {
+          "first_changed": 1211,
+          "resplit": 738
+        },
+        "dipmark": {
+          "first_changed": 494,
+          "resplit": 318
+        },
+        "synthid": {
+          "first_changed": 1069,
+          "resplit": 680
+        }
+      }
+    },
+    {
+      "model": "Qwen3-1.7B-Base",
+      "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+      "index": 1,
+      "cells": 1536,
+      "arms": {
+        "kgw": {
+          "first_changed": 441,
+          "resplit": 275
+        },
+        "unigram": {
+          "first_changed": 446,
+          "resplit": 279
+        },
+        "gamma": {
+          "first_changed": 521,
+          "resplit": 317
+        },
+        "sweet": {
+          "first_changed": 429,
+          "resplit": 271
+        },
+        "delta": {
+          "first_changed": 993,
+          "resplit": 618
+        },
+        "dipmark": {
+          "first_changed": 387,
+          "resplit": 235
+        },
+        "synthid": {
+          "first_changed": 793,
+          "resplit": 492
+        }
+      }
+    }
+  ],
+  "sha256": {
+    "Qwen2.5-0.5B": "8c1acc40b5fd373883fe4ef92e2a6157781ec67e540a9932302803cbc61c3c5c",
+    "Qwen3-1.7B-Base": "46583d65777df3a922b8bffec29ee8fbe083fa3f071757d59646f517d3dac328"
+  },
+  "prompts": 24,
+  "seeds": 64,
+  "horizon": 48,
+  "rows": 3072,
+  "pairs": 21504,
+  "first_decisions": 24576,
+  "scope": "First-token decisions replayed. Suffix IDs checked for shared winners and EOS. No model logits recomputed."
+}

@@ -1,0 +1,3451 @@
+{
+  "schema": "wmtrace.detection-limit/1",
+  "alpha": 0.01,
+  "models": [
+    {
+      "model": "Qwen2.5-0.5B",
+      "index": 0,
+      "prompts": [
+        {
+          "prompt_index": 0,
+          "attribution": 0.3759344145488969,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.08294316649207847,
+              "marked_only_mass": 0.038261529918855175,
+              "tv": 0.45396890136934004,
+              "balanced_accuracy": 0.72698445068467,
+              "shared_switch": 0.4549865979344713
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.05863300782684034,
+              "marked_only_mass": 0.027047298506663327,
+              "tv": 0.5104271213991656,
+              "balanced_accuracy": 0.7552135606995828,
+              "shared_switch": 0.5123284288928648
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.016890677111877278,
+              "marked_only_mass": 0.0,
+              "tv": 0.4079574232717914,
+              "balanced_accuracy": 0.7039787116358956,
+              "shared_switch": 0.4079574232717914
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.08294316649207847,
+              "marked_only_mass": 0.038261529918855175,
+              "tv": 0.45396890136934004,
+              "balanced_accuracy": 0.72698445068467,
+              "shared_switch": 0.4549865979344713
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.016890677111877278,
+              "marked_only_mass": 0.0,
+              "tv": 0.4079574232717914,
+              "balanced_accuracy": 0.7039787116358956,
+              "shared_switch": 0.4079574232717914
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.013954267602210866,
+              "marked_only_mass": 0.0,
+              "tv": 0.23410947802857962,
+              "balanced_accuracy": 0.6170547390142898,
+              "shared_switch": 0.25024646120968996
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.044655793018024685,
+              "marked_only_mass": 0.0,
+              "tv": 0.776064888244989,
+              "balanced_accuracy": 0.8880324441224945,
+              "shared_switch": 0.776064888244989
+            }
+          }
+        },
+        {
+          "prompt_index": 1,
+          "attribution": 0.4865596981447109,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.1628134312926089,
+              "marked_only_mass": 0.14031421649589698,
+              "tv": 0.5524856737785958,
+              "balanced_accuracy": 0.7762428368892978,
+              "shared_switch": 0.5769856373848172
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.13065378886412274,
+              "marked_only_mass": 0.11098322535521035,
+              "tv": 0.5130302327973523,
+              "balanced_accuracy": 0.7565151163986762,
+              "shared_switch": 0.5388394656888826
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.13803134230320604,
+              "marked_only_mass": 0.12151055550765281,
+              "tv": 0.4682520539949053,
+              "balanced_accuracy": 0.7341260269974527,
+              "shared_switch": 0.5046826925169298
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.1628134312926089,
+              "marked_only_mass": 0.14031421649589698,
+              "tv": 0.5524856737785958,
+              "balanced_accuracy": 0.7762428368892978,
+              "shared_switch": 0.5769856373848172
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.5007070900212275,
+              "marked_only_mass": 0.0,
+              "tv": 0.9800282436592299,
+              "balanced_accuracy": 0.9900141218296149,
+              "shared_switch": 0.9800282436592299
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.09364460574448417,
+              "marked_only_mass": 0.07356728834179513,
+              "tv": 0.3201303979747903,
+              "balanced_accuracy": 0.6600651989873951,
+              "shared_switch": 0.4035146363041181
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.14617041345804496,
+              "marked_only_mass": 0.12063032929928481,
+              "tv": 0.6556903786086018,
+              "balanced_accuracy": 0.8278451893043008,
+              "shared_switch": 0.6712192731496978
+            }
+          }
+        },
+        {
+          "prompt_index": 2,
+          "attribution": 0.3233604366709412,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.19209002786166157,
+              "marked_only_mass": 0.18384872564065294,
+              "tv": 0.18384872564065294,
+              "balanced_accuracy": 0.5919243628203265,
+              "shared_switch": 0.19030920617139777
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.2119191568314181,
+              "marked_only_mass": 0.1501000580494661,
+              "tv": 0.33290828045094456,
+              "balanced_accuracy": 0.6664541402254723,
+              "shared_switch": 0.3427590654561577
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.0813059365616071,
+              "marked_only_mass": 0.05948993304302153,
+              "tv": 0.42518664514846394,
+              "balanced_accuracy": 0.7125933225742319,
+              "shared_switch": 0.4622508626523502
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.19209002786166157,
+              "marked_only_mass": 0.18384872564065294,
+              "tv": 0.18384872564065294,
+              "balanced_accuracy": 0.5919243628203265,
+              "shared_switch": 0.19030920617139777
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.021141083174008233,
+              "marked_only_mass": 0.0,
+              "tv": 0.526987339404897,
+              "balanced_accuracy": 0.7634936697024485,
+              "shared_switch": 0.526987339404897
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04449070093855731,
+              "marked_only_mass": 0.023800612387170707,
+              "tv": 0.23827944571495718,
+              "balanced_accuracy": 0.6191397228574785,
+              "shared_switch": 0.3280222239125073
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.021141083174008233,
+              "marked_only_mass": 0.0,
+              "tv": 0.526987339404897,
+              "balanced_accuracy": 0.7634936697024485,
+              "shared_switch": 0.526987339404897
+            }
+          }
+        },
+        {
+          "prompt_index": 3,
+          "attribution": 0.44298425209103987,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04481447545194987,
+              "marked_only_mass": 0.035166136820151385,
+              "tv": 0.035166136820151385,
+              "balanced_accuracy": 0.5175830684100757,
+              "shared_switch": 0.0351661368201514
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.02173756676814803,
+              "marked_only_mass": 0.011856128048634373,
+              "tv": 0.011856128048634373,
+              "balanced_accuracy": 0.5059280640243172,
+              "shared_switch": 0.011856128048634383
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01902695595219237,
+              "marked_only_mass": 0.0,
+              "tv": 0.38860427033807027,
+              "balanced_accuracy": 0.6943021351690352,
+              "shared_switch": 0.4300534641943119
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04481447545194987,
+              "marked_only_mass": 0.035166136820151385,
+              "tv": 0.035166136820151385,
+              "balanced_accuracy": 0.5175830684100757,
+              "shared_switch": 0.0351661368201514
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.08425954562816862,
+              "marked_only_mass": 0.0,
+              "tv": 0.8813190846752332,
+              "balanced_accuracy": 0.9406595423376166,
+              "shared_switch": 0.8813190846752332
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.020913489875548794,
+              "marked_only_mass": 0.0,
+              "tv": 0.281268294054895,
+              "balanced_accuracy": 0.6406341470274475,
+              "shared_switch": 0.377648662632191
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.08129722998918956,
+              "marked_only_mass": 0.0,
+              "tv": 0.8461620515237427,
+              "balanced_accuracy": 0.9230810257618713,
+              "shared_switch": 0.849218390719535
+            }
+          }
+        },
+        {
+          "prompt_index": 4,
+          "attribution": 0.595067705795078,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.19800564756391242,
+              "marked_only_mass": 0.1644114855918632,
+              "tv": 0.5840577979007866,
+              "balanced_accuracy": 0.7920288989503933,
+              "shared_switch": 0.6060909369206148
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.25255203641501606,
+              "marked_only_mass": 0.20497719715276302,
+              "tv": 0.5007022037588278,
+              "balanced_accuracy": 0.7503511018794139,
+              "shared_switch": 0.525648513310577
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.09262663379549121,
+              "marked_only_mass": 0.07615430796659012,
+              "tv": 0.4252072839899736,
+              "balanced_accuracy": 0.7126036419949868,
+              "shared_switch": 0.4593183527829243
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.19800564756391242,
+              "marked_only_mass": 0.1644114855918632,
+              "tv": 0.5840577979007866,
+              "balanced_accuracy": 0.7920288989503933,
+              "shared_switch": 0.6060909369206148
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.0,
+              "power": 1.0,
+              "marked_only_mass": 1.0,
+              "tv": 1.0,
+              "balanced_accuracy": 1.0,
+              "shared_switch": 1.0
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01654940875567502,
+              "marked_only_mass": 0.0,
+              "tv": 0.286444979009908,
+              "balanced_accuracy": 0.643222489504954,
+              "shared_switch": 0.3242031967695032
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.5428508454720834,
+              "marked_only_mass": 0.0,
+              "tv": 0.9815787336735128,
+              "balanced_accuracy": 0.9907893668367564,
+              "shared_switch": 0.9815787336735128
+            }
+          }
+        },
+        {
+          "prompt_index": 5,
+          "attribution": 0.5700106357797553,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.15971259640407692,
+              "marked_only_mass": 0.11996422648461462,
+              "tv": 0.5432037032907286,
+              "balanced_accuracy": 0.7716018516453643,
+              "shared_switch": 0.5637514312203091
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.4516441840922592,
+              "marked_only_mass": 0.4083374463235048,
+              "tv": 0.6099221270398278,
+              "balanced_accuracy": 0.8049610635199139,
+              "shared_switch": 0.6481558536787345
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.17702793004736375,
+              "marked_only_mass": 0.15926215641880032,
+              "tv": 0.4811120816045734,
+              "balanced_accuracy": 0.7405560408022868,
+              "shared_switch": 0.546129261205446
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.15971259640407692,
+              "marked_only_mass": 0.11996422648461462,
+              "tv": 0.5432037032907286,
+              "balanced_accuracy": 0.7716018516453643,
+              "shared_switch": 0.5637514312203091
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.23703084065951524,
+              "marked_only_mass": 0.0,
+              "tv": 0.9578113971490968,
+              "balanced_accuracy": 0.9789056985745485,
+              "shared_switch": 0.9578113971490968
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.13691751366267008,
+              "marked_only_mass": 0.11473843033202238,
+              "tv": 0.31596274088879917,
+              "balanced_accuracy": 0.6579813704443996,
+              "shared_switch": 0.44070484390291936
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.8281610824956477,
+              "marked_only_mass": 0.7077063374233844,
+              "tv": 0.9102261200641021,
+              "balanced_accuracy": 0.955113060032051,
+              "shared_switch": 0.9216207500483045
+            }
+          }
+        },
+        {
+          "prompt_index": 6,
+          "attribution": 0.5464377963795032,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.13002301747632614,
+              "marked_only_mass": 0.08171988207091968,
+              "tv": 0.4480004901312527,
+              "balanced_accuracy": 0.7240002450656263,
+              "shared_switch": 0.45723012098178584
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07114787101699747,
+              "marked_only_mass": 0.04827204064370091,
+              "tv": 0.5103433163821867,
+              "balanced_accuracy": 0.7551716581910933,
+              "shared_switch": 0.5213402084392895
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.13120972554422988,
+              "marked_only_mass": 0.11009806602021831,
+              "tv": 0.5376432473338072,
+              "balanced_accuracy": 0.7688216236669035,
+              "shared_switch": 0.5707710556942724
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.13002301747632614,
+              "marked_only_mass": 0.08171988207091968,
+              "tv": 0.4480004901312527,
+              "balanced_accuracy": 0.7240002450656263,
+              "shared_switch": 0.45723012098178584
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.0645893251017826,
+              "marked_only_mass": 0.0,
+              "tv": 0.8451756542703988,
+              "balanced_accuracy": 0.9225878271351994,
+              "shared_switch": 0.8451756542703988
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.10095646952851697,
+              "marked_only_mass": 0.07819834496214847,
+              "tv": 0.29963774611696936,
+              "balanced_accuracy": 0.6498188730584846,
+              "shared_switch": 0.4077589290297628
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.8434440723129343,
+              "marked_only_mass": 0.0,
+              "tv": 0.9881438493336286,
+              "balanced_accuracy": 0.9940719246668143,
+              "shared_switch": 0.9881438493336286
+            }
+          }
+        },
+        {
+          "prompt_index": 7,
+          "attribution": 0.5026129660250765,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.0913504618909522,
+              "marked_only_mass": 0.0475074780184267,
+              "tv": 0.4762719681282253,
+              "balanced_accuracy": 0.7381359840641126,
+              "shared_switch": 0.48460752662293605
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.18840494343678424,
+              "marked_only_mass": 0.141229385456752,
+              "tv": 0.47003328166644553,
+              "balanced_accuracy": 0.7350166408332228,
+              "shared_switch": 0.4831606629904987
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07985484034288695,
+              "marked_only_mass": 0.06247382622944907,
+              "tv": 0.46060329526703736,
+              "balanced_accuracy": 0.7303016476335187,
+              "shared_switch": 0.4793185232103262
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.0913504618909522,
+              "marked_only_mass": 0.0475074780184267,
+              "tv": 0.4762719681282253,
+              "balanced_accuracy": 0.7381359840641126,
+              "shared_switch": 0.48460752662293605
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.0,
+              "power": 1.0,
+              "marked_only_mass": 1.0,
+              "tv": 1.0,
+              "balanced_accuracy": 1.0,
+              "shared_switch": 1.0
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.0753322270781201,
+              "marked_only_mass": 0.055595849582363153,
+              "tv": 0.2819538253078106,
+              "balanced_accuracy": 0.6409769126539053,
+              "shared_switch": 0.3693800295767147
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.36926249417316453,
+              "marked_only_mass": 0.2469806780123629,
+              "tv": 0.5778797866116595,
+              "balanced_accuracy": 0.7889398933058297,
+              "shared_switch": 0.6855316670396513
+            }
+          }
+        },
+        {
+          "prompt_index": 8,
+          "attribution": 0.6017231764343177,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.18724536192810887,
+              "marked_only_mass": 0.14779592861635438,
+              "tv": 0.547407785020462,
+              "balanced_accuracy": 0.773703892510231,
+              "shared_switch": 0.5681431416967034
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.10188949654999854,
+              "marked_only_mass": 0.05359901628870909,
+              "tv": 0.4645227627445715,
+              "balanced_accuracy": 0.7322613813722858,
+              "shared_switch": 0.4817698383945648
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.024995230096063158,
+              "marked_only_mass": 0.00839567668875824,
+              "tv": 0.3978865823515081,
+              "balanced_accuracy": 0.698943291175754,
+              "shared_switch": 0.40335805529687757
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.18724536192810887,
+              "marked_only_mass": 0.14779592861635438,
+              "tv": 0.547407785020462,
+              "balanced_accuracy": 0.773703892510231,
+              "shared_switch": 0.5681431416967034
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.566464366511141,
+              "marked_only_mass": 0.0,
+              "tv": 0.9823466389217206,
+              "balanced_accuracy": 0.9911733194608603,
+              "shared_switch": 0.9823466389217206
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.02926016308493649,
+              "marked_only_mass": 0.009828229953368498,
+              "tv": 0.2368030086191179,
+              "balanced_accuracy": 0.618401504309559,
+              "shared_switch": 0.3102192529887416
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.2726210497850169,
+              "marked_only_mass": 0.0,
+              "tv": 0.9284324847651977,
+              "balanced_accuracy": 0.9642162423825988,
+              "shared_switch": 0.9409892331040851
+            }
+          }
+        },
+        {
+          "prompt_index": 9,
+          "attribution": 0.39094029362464616,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01367353956879635,
+              "marked_only_mass": 0.0,
+              "tv": 0.2618290785852126,
+              "balanced_accuracy": 0.6309145392926063,
+              "shared_switch": 0.2622574985443189
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.1397533023379661,
+              "marked_only_mass": 0.08325789043783431,
+              "tv": 0.3850463700500265,
+              "balanced_accuracy": 0.6925231850250132,
+              "shared_switch": 0.3980638243321872
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07672097433788745,
+              "marked_only_mass": 0.05298794923752064,
+              "tv": 0.24553166966240103,
+              "balanced_accuracy": 0.6227658348312005,
+              "shared_switch": 0.33018231272273874
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01367353956879635,
+              "marked_only_mass": 0.0,
+              "tv": 0.2618290785852126,
+              "balanced_accuracy": 0.6309145392926063,
+              "shared_switch": 0.2622574985443189
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.7099257040129769,
+              "marked_only_mass": 0.0,
+              "tv": 0.9859140189692058,
+              "balanced_accuracy": 0.9929570094846029,
+              "shared_switch": 0.9859140189692058
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07459855383165447,
+              "marked_only_mass": 0.051522082686482736,
+              "tv": 0.21502708946194032,
+              "balanced_accuracy": 0.6075135447309702,
+              "shared_switch": 0.30950244213002953
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.014530813061301178,
+              "marked_only_mass": 0.0,
+              "tv": 0.3118072637908853,
+              "balanced_accuracy": 0.6559036318954427,
+              "shared_switch": 0.3118072637908853
+            }
+          }
+        },
+        {
+          "prompt_index": 10,
+          "attribution": 0.31685923197859933,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07340031747853948,
+              "marked_only_mass": 0.035731596844675736,
+              "tv": 0.5167269358423839,
+              "balanced_accuracy": 0.758363467921192,
+              "shared_switch": 0.5267337854902712
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01900858321824185,
+              "marked_only_mass": 0.0,
+              "tv": 0.43457473857627504,
+              "balanced_accuracy": 0.7172873692881375,
+              "shared_switch": 0.4364886987352977
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.017633085031282712,
+              "marked_only_mass": 0.0,
+              "tv": 0.3634232401697448,
+              "balanced_accuracy": 0.6817116200848724,
+              "shared_switch": 0.40435154958611075
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07340031747853948,
+              "marked_only_mass": 0.035731596844675736,
+              "tv": 0.5167269358423839,
+              "balanced_accuracy": 0.758363467921192,
+              "shared_switch": 0.5267337854902712
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.028724654932341057,
+              "marked_only_mass": 0.0,
+              "tv": 0.6518670102894426,
+              "balanced_accuracy": 0.8259335051447213,
+              "shared_switch": 0.6518670102894426
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01776815469773815,
+              "marked_only_mass": 0.0,
+              "tv": 0.2704350919457693,
+              "balanced_accuracy": 0.6352175459728846,
+              "shared_switch": 0.3269576477478845
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.028724654932341057,
+              "marked_only_mass": 0.0,
+              "tv": 0.6518670102894426,
+              "balanced_accuracy": 0.8259335051447213,
+              "shared_switch": 0.6518670102894426
+            }
+          }
+        },
+        {
+          "prompt_index": 11,
+          "attribution": 0.5883449307748253,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07262608248207116,
+              "marked_only_mass": 0.0469078442323153,
+              "tv": 0.5267650290596161,
+              "balanced_accuracy": 0.7633825145298081,
+              "shared_switch": 0.5364369237587518
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.34032958159279764,
+              "marked_only_mass": 0.28379706686126993,
+              "tv": 0.42680951614500096,
+              "balanced_accuracy": 0.7134047580725005,
+              "shared_switch": 0.45477157216989533
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.13262120763440977,
+              "marked_only_mass": 0.11485730072952187,
+              "tv": 0.46209709526299186,
+              "balanced_accuracy": 0.731048547631496,
+              "shared_switch": 0.4989694454365438
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07262608248207116,
+              "marked_only_mass": 0.0469078442323153,
+              "tv": 0.5267650290596161,
+              "balanced_accuracy": 0.7633825145298081,
+              "shared_switch": 0.5364369237587518
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.0,
+              "power": 1.0,
+              "marked_only_mass": 1.0,
+              "tv": 1.0,
+              "balanced_accuracy": 1.0,
+              "shared_switch": 1.0
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.12185480795087589,
+              "marked_only_mass": 0.10231183682072893,
+              "tv": 0.2518003774099522,
+              "balanced_accuracy": 0.6259001887049761,
+              "shared_switch": 0.3500453389269298
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.0,
+              "power": 1.0,
+              "marked_only_mass": 1.0,
+              "tv": 1.0,
+              "balanced_accuracy": 1.0,
+              "shared_switch": 1.0
+            }
+          }
+        },
+        {
+          "prompt_index": 12,
+          "attribution": 0.4175114130674253,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04236632564266773,
+              "marked_only_mass": 0.0263167630268898,
+              "tv": 0.37244745891174025,
+              "balanced_accuracy": 0.6862237294558702,
+              "shared_switch": 0.38271174176888373
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.2161486947517935,
+              "marked_only_mass": 0.1622507583286579,
+              "tv": 0.4165465040760722,
+              "balanced_accuracy": 0.7082732520380361,
+              "shared_switch": 0.4309177163291633
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.034266641048568885,
+              "marked_only_mass": 0.018566722115681597,
+              "tv": 0.374880034680645,
+              "balanced_accuracy": 0.6874400173403225,
+              "shared_switch": 0.3821862987193152
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04236632564266773,
+              "marked_only_mass": 0.0263167630268898,
+              "tv": 0.37244745891174025,
+              "balanced_accuracy": 0.6862237294558702,
+              "shared_switch": 0.38271174176888373
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.4947001008066312,
+              "marked_only_mass": 0.0,
+              "tv": 0.9797857328436066,
+              "balanced_accuracy": 0.9898928664218033,
+              "shared_switch": 0.9797857328436066
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.038212189012687615,
+              "marked_only_mass": 0.01785326805988026,
+              "tv": 0.2601647330508732,
+              "balanced_accuracy": 0.6300823665254366,
+              "shared_switch": 0.3137040631110697
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.11999422963338897,
+              "marked_only_mass": 0.10198612026239419,
+              "tv": 0.4969138166618474,
+              "balanced_accuracy": 0.7484569083309237,
+              "shared_switch": 0.524012950588461
+            }
+          }
+        },
+        {
+          "prompt_index": 13,
+          "attribution": 0.5840428061889782,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04847507031822765,
+              "marked_only_mass": 0.033013491904378245,
+              "tv": 0.3622737682929514,
+              "balanced_accuracy": 0.6811368841464757,
+              "shared_switch": 0.3759475392660393
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.23940842423054992,
+              "marked_only_mass": 0.18885979852564433,
+              "tv": 0.49602322068766685,
+              "balanced_accuracy": 0.7480116103438335,
+              "shared_switch": 0.5297601315842826
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.18819246758758124,
+              "marked_only_mass": 0.16527593742302885,
+              "tv": 0.6357546030820433,
+              "balanced_accuracy": 0.8178773015410217,
+              "shared_switch": 0.6602571428614745
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04847507031822765,
+              "marked_only_mass": 0.033013491904378245,
+              "tv": 0.3622737682929514,
+              "balanced_accuracy": 0.6811368841464757,
+              "shared_switch": 0.3759475392660393
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.0,
+              "power": 1.0,
+              "marked_only_mass": 1.0,
+              "tv": 1.0,
+              "balanced_accuracy": 1.0,
+              "shared_switch": 1.0
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.16092147730343132,
+              "marked_only_mass": 0.13591198276296515,
+              "tv": 0.3823148731230416,
+              "balanced_accuracy": 0.6911574365615207,
+              "shared_switch": 0.4714403462765195
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.33316647487158324,
+              "marked_only_mass": 0.22276844061644327,
+              "tv": 0.8625882945772029,
+              "balanced_accuracy": 0.9312941472886014,
+              "shared_switch": 0.8716529390907813
+            }
+          }
+        },
+        {
+          "prompt_index": 14,
+          "attribution": 0.34450511090656427,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.02509793465197791,
+              "marked_only_mass": 0.013161236794746912,
+              "tv": 0.17141476207140888,
+              "balanced_accuracy": 0.5857073810357044,
+              "shared_switch": 0.1804641444754418
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.12099397568546727,
+              "marked_only_mass": 0.06255650076939417,
+              "tv": 0.3453166051409938,
+              "balanced_accuracy": 0.6726583025704969,
+              "shared_switch": 0.3459348966607539
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.10989704664587298,
+              "marked_only_mass": 0.08481943593739906,
+              "tv": 0.3315679125995279,
+              "balanced_accuracy": 0.665783956299764,
+              "shared_switch": 0.34284407768226605
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.02509793465197791,
+              "marked_only_mass": 0.013161236794746912,
+              "tv": 0.17141476207140888,
+              "balanced_accuracy": 0.5857073810357044,
+              "shared_switch": 0.1804641444754418
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.17130236609481939,
+              "marked_only_mass": 0.0,
+              "tv": 0.9416236901569428,
+              "balanced_accuracy": 0.9708118450784714,
+              "shared_switch": 0.9416236901569428
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.06978873797597684,
+              "marked_only_mass": 0.0461152808127488,
+              "tv": 0.2698844701734471,
+              "balanced_accuracy": 0.6349422350867235,
+              "shared_switch": 0.28045863933540444
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.012237944487146345,
+              "marked_only_mass": 0.0,
+              "tv": 0.1828693118764253,
+              "balanced_accuracy": 0.5914346559382127,
+              "shared_switch": 0.1828693118764253
+            }
+          }
+        },
+        {
+          "prompt_index": 15,
+          "attribution": 0.28548171983995513,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.1367380580950461,
+              "marked_only_mass": 0.12801824050004657,
+              "tv": 0.12801824050004657,
+              "balanced_accuracy": 0.5640091202500233,
+              "shared_switch": 0.12801824050004657
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.03671140520128812,
+              "marked_only_mass": 0.02698121737503851,
+              "tv": 0.02698121737503851,
+              "balanced_accuracy": 0.5134906086875193,
+              "shared_switch": 0.026981217375038526
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.05678866729780614,
+              "marked_only_mass": 0.03487086157973908,
+              "tv": 0.30028056037039846,
+              "balanced_accuracy": 0.6501402801851992,
+              "shared_switch": 0.3037681945812706
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.012865047968601901,
+              "marked_only_mass": 0.0,
+              "tv": 0.22270013882530887,
+              "balanced_accuracy": 0.6113500694126545,
+              "shared_switch": 0.22270013882530887
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.022082851111126157,
+              "marked_only_mass": 0.0,
+              "tv": 0.2690852619853333,
+              "balanced_accuracy": 0.6345426309926666,
+              "shared_switch": 0.2690852619853333
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.48570473578621687,
+              "marked_only_mass": 0.4796054206940053,
+              "tv": 0.4796054206940053,
+              "balanced_accuracy": 0.7398027103470026,
+              "shared_switch": 0.5185664034992221
+            }
+          }
+        },
+        {
+          "prompt_index": 16,
+          "attribution": 0.49886773253192124,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.17668915992675646,
+              "marked_only_mass": 0.1212283832546813,
+              "tv": 0.40037645701884217,
+              "balanced_accuracy": 0.7001882285094211,
+              "shared_switch": 0.4152743769957332
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.13198583998245084,
+              "marked_only_mass": 0.07407703527341716,
+              "tv": 0.36825701920415893,
+              "balanced_accuracy": 0.6841285096020795,
+              "shared_switch": 0.3794875699668104
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.0872382352193536,
+              "marked_only_mass": 0.06447113764779715,
+              "tv": 0.42673085115171305,
+              "balanced_accuracy": 0.7133654255758565,
+              "shared_switch": 0.4680756849078066
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.17668915992675646,
+              "marked_only_mass": 0.1212283832546813,
+              "tv": 0.40037645701884217,
+              "balanced_accuracy": 0.7001882285094211,
+              "shared_switch": 0.4152743769957332
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.0,
+              "power": 1.0,
+              "marked_only_mass": 1.0,
+              "tv": 1.0,
+              "balanced_accuracy": 1.0,
+              "shared_switch": 1.0
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.06801990787169587,
+              "marked_only_mass": 0.046163817565536856,
+              "tv": 0.241726791276655,
+              "balanced_accuracy": 0.6208633956383275,
+              "shared_switch": 0.3506897728845922
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.44571404624035127,
+              "marked_only_mass": 0.3539570177707725,
+              "tv": 0.9268023538836623,
+              "balanced_accuracy": 0.9634011769418311,
+              "shared_switch": 0.9297645275566417
+            }
+          }
+        },
+        {
+          "prompt_index": 17,
+          "attribution": 0.47939337083479183,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07910436096293616,
+              "marked_only_mass": 0.05343938665167256,
+              "tv": 0.5296773542227478,
+              "balanced_accuracy": 0.7648386771113739,
+              "shared_switch": 0.5402922392996016
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.05420628261436657,
+              "marked_only_mass": 0.03339483023210395,
+              "tv": 0.47967157366273944,
+              "balanced_accuracy": 0.7398357868313697,
+              "shared_switch": 0.48880226416913214
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.061170666773117985,
+              "marked_only_mass": 0.044645504521922404,
+              "tv": 0.42187890142563744,
+              "balanced_accuracy": 0.7109394507128187,
+              "shared_switch": 0.4370869441653667
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07910436096293616,
+              "marked_only_mass": 0.05343938665167256,
+              "tv": 0.5296773542227478,
+              "balanced_accuracy": 0.7648386771113739,
+              "shared_switch": 0.5402922392996016
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.19160081426590467,
+              "marked_only_mass": 0.0,
+              "tv": 0.9478081550002082,
+              "balanced_accuracy": 0.9739040775001041,
+              "shared_switch": 0.9478081550002082
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.06991672712456924,
+              "marked_only_mass": 0.051028830020367344,
+              "tv": 0.2715825469603353,
+              "balanced_accuracy": 0.6357912734801676,
+              "shared_switch": 0.3503811288588165
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.6717735173706406,
+              "marked_only_mass": 0.6394355662182506,
+              "tv": 0.8789048576164116,
+              "balanced_accuracy": 0.9394524288082058,
+              "shared_switch": 0.900977665113313
+            }
+          }
+        },
+        {
+          "prompt_index": 18,
+          "attribution": 0.5053337971176077,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07057170685395972,
+              "marked_only_mass": 0.056254409304553686,
+              "tv": 0.333852846560129,
+              "balanced_accuracy": 0.6669264232800645,
+              "shared_switch": 0.35888476245691275
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.08829976652546793,
+              "marked_only_mass": 0.06899935280575328,
+              "tv": 0.4748385274080076,
+              "balanced_accuracy": 0.7374192637040038,
+              "shared_switch": 0.49241044448903154
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.08818300851604471,
+              "marked_only_mass": 0.07210174985710929,
+              "tv": 0.42299401444717494,
+              "balanced_accuracy": 0.7114970072235874,
+              "shared_switch": 0.4477544343131457
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07057170685395972,
+              "marked_only_mass": 0.056254409304553686,
+              "tv": 0.333852846560129,
+              "balanced_accuracy": 0.6669264232800645,
+              "shared_switch": 0.35888476245691275
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.0,
+              "power": 1.0,
+              "marked_only_mass": 1.0,
+              "tv": 1.0,
+              "balanced_accuracy": 1.0,
+              "shared_switch": 1.0
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.060845487923764804,
+              "marked_only_mass": 0.04521451870532405,
+              "tv": 0.25226292216247814,
+              "balanced_accuracy": 0.6261314610812391,
+              "shared_switch": 0.30360674785577124
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.8982641993672316,
+              "marked_only_mass": 0.6165679203735153,
+              "tv": 0.9401594207071703,
+              "balanced_accuracy": 0.9700797103535852,
+              "shared_switch": 0.9481734661835817
+            }
+          }
+        },
+        {
+          "prompt_index": 19,
+          "attribution": 0.3280735935405981,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.14807083848309405,
+              "marked_only_mass": 0.1393466056825581,
+              "tv": 0.1393466056825581,
+              "balanced_accuracy": 0.569673302841279,
+              "shared_switch": 0.14935855825434044
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.13191528087382337,
+              "marked_only_mass": 0.05328232032910694,
+              "tv": 0.14587523042379633,
+              "balanced_accuracy": 0.5729376152118981,
+              "shared_switch": 0.14596603142018766
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.02828496723697609,
+              "marked_only_mass": 0.013315360846895026,
+              "tv": 0.3408746940688519,
+              "balanced_accuracy": 0.6704373470344259,
+              "shared_switch": 0.34668587778138915
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.14807083848309405,
+              "marked_only_mass": 0.1393466056825581,
+              "tv": 0.1393466056825581,
+              "balanced_accuracy": 0.569673302841279,
+              "shared_switch": 0.14935855825434044
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.03490953647489269,
+              "marked_only_mass": 0.0,
+              "tv": 0.7135453228606428,
+              "balanced_accuracy": 0.8567726614303214,
+              "shared_switch": 0.7135453228606428
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.027824621254810347,
+              "marked_only_mass": 0.014237514523570966,
+              "tv": 0.25067279668715464,
+              "balanced_accuracy": 0.6253363983435773,
+              "shared_switch": 0.26423999799443204
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.015171622011800888,
+              "marked_only_mass": 0.0,
+              "tv": 0.3408746940688519,
+              "balanced_accuracy": 0.6704373470344259,
+              "shared_switch": 0.3408746940688519
+            }
+          }
+        },
+        {
+          "prompt_index": 20,
+          "attribution": 0.44578460175710455,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04787260730696542,
+              "marked_only_mass": 0.027637423045367444,
+              "tv": 0.47289120225625425,
+              "balanced_accuracy": 0.7364456011281271,
+              "shared_switch": 0.48159123101793816
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.11270406103537818,
+              "marked_only_mass": 0.0767423881998797,
+              "tv": 0.5264883305745722,
+              "balanced_accuracy": 0.7632441652872861,
+              "shared_switch": 0.5365491804542227
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.05211719077202949,
+              "marked_only_mass": 0.034770370161929146,
+              "tv": 0.43451379683425717,
+              "balanced_accuracy": 0.7172568984171286,
+              "shared_switch": 0.4495072913555236
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04787260730696542,
+              "marked_only_mass": 0.027637423045367444,
+              "tv": 0.47289120225625425,
+              "balanced_accuracy": 0.7364456011281271,
+              "shared_switch": 0.48159123101793816
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04009993633051486,
+              "marked_only_mass": 0.0,
+              "tv": 0.7506230454438328,
+              "balanced_accuracy": 0.8753115227219164,
+              "shared_switch": 0.7506230454438328
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.037178334247307904,
+              "marked_only_mass": 0.018166651865475645,
+              "tv": 0.2876016355878786,
+              "balanced_accuracy": 0.6438008177939393,
+              "shared_switch": 0.36069359281119356
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.1785580045636478,
+              "marked_only_mass": 0.0779173052709262,
+              "tv": 0.8218600626631811,
+              "balanced_accuracy": 0.9109300313315906,
+              "shared_switch": 0.8354368725738812
+            }
+          }
+        },
+        {
+          "prompt_index": 21,
+          "attribution": 0.18934924037385087,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.13433493119218384,
+              "marked_only_mass": 0.057622988494152864,
+              "tv": 0.18077303345229706,
+              "balanced_accuracy": 0.5903865167261485,
+              "shared_switch": 0.19289943381061114
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.010956166143062149,
+              "marked_only_mass": 0.0,
+              "tv": 0.08727196453365156,
+              "balanced_accuracy": 0.5436359822668257,
+              "shared_switch": 0.08727196453365162
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04862838891371401,
+              "marked_only_mass": 0.02823826738544781,
+              "tv": 0.07593798212005903,
+              "balanced_accuracy": 0.5379689910600295,
+              "shared_switch": 0.12516453615145043
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.13433493119218384,
+              "marked_only_mass": 0.057622988494152864,
+              "tv": 0.18077303345229706,
+              "balanced_accuracy": 0.5903865167261485,
+              "shared_switch": 0.19289943381061114
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01118041778121731,
+              "marked_only_mass": 0.0,
+              "tv": 0.10557904045413827,
+              "balanced_accuracy": 0.5527895202270692,
+              "shared_switch": 0.10557904045413827
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04862838891371401,
+              "marked_only_mass": 0.02823826738544781,
+              "tv": 0.07593798212005903,
+              "balanced_accuracy": 0.5379689910600295,
+              "shared_switch": 0.12516453615145043
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01118041778121731,
+              "marked_only_mass": 0.0,
+              "tv": 0.10557904045413827,
+              "balanced_accuracy": 0.5527895202270692,
+              "shared_switch": 0.10557904045413827
+            }
+          }
+        },
+        {
+          "prompt_index": 22,
+          "attribution": 0.5118952729328156,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.2543398670839788,
+              "marked_only_mass": 0.19454958871635336,
+              "tv": 0.24474059558764188,
+              "balanced_accuracy": 0.6223702977938209,
+              "shared_switch": 0.25207872240727386
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.016786182148249642,
+              "marked_only_mass": 0.0,
+              "tv": 0.37308479274157175,
+              "balanced_accuracy": 0.6865423963707858,
+              "shared_switch": 0.37344999134886186
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.06552011206814315,
+              "marked_only_mass": 0.042098824323434265,
+              "tv": 0.3577355017005925,
+              "balanced_accuracy": 0.6788677508502963,
+              "shared_switch": 0.4578312835540891
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.2543398670839788,
+              "marked_only_mass": 0.19454958871635336,
+              "tv": 0.24474059558764188,
+              "balanced_accuracy": 0.6223702977938209,
+              "shared_switch": 0.25207872240727386
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.0,
+              "power": 1.0,
+              "marked_only_mass": 1.0,
+              "tv": 1.0,
+              "balanced_accuracy": 1.0,
+              "shared_switch": 1.0
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.057199963396690895,
+              "marked_only_mass": 0.03369106190812257,
+              "tv": 0.31837129804381165,
+              "balanced_accuracy": 0.6591856490219058,
+              "shared_switch": 0.4154804153291922
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.16863593979443373,
+              "marked_only_mass": 0.033536493805840686,
+              "tv": 0.9284628075916935,
+              "balanced_accuracy": 0.9642314037958467,
+              "shared_switch": 0.9286399486526714
+            }
+          }
+        },
+        {
+          "prompt_index": 23,
+          "attribution": 0.24323816216147662,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.09623794826375312,
+              "marked_only_mass": 0.08710903865025567,
+              "tv": 0.08710903865025567,
+              "balanced_accuracy": 0.5435545193251279,
+              "shared_switch": 0.0871090386502557
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.012789569039089569,
+              "marked_only_mass": 0.0,
+              "tv": 0.21437064918453583,
+              "balanced_accuracy": 0.6071853245922679,
+              "shared_switch": 0.21462307301308445
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.0745423550183178,
+              "marked_only_mass": 0.0512592106799848,
+              "tv": 0.3792750054795308,
+              "balanced_accuracy": 0.6896375027397654,
+              "shared_switch": 0.3845944542286982
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.09623794826375312,
+              "marked_only_mass": 0.08710903865025567,
+              "tv": 0.08710903865025567,
+              "balanced_accuracy": 0.5435545193251279,
+              "shared_switch": 0.0871090386502557
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.013279178657249755,
+              "marked_only_mass": 0.0,
+              "tv": 0.24694137656318757,
+              "balanced_accuracy": 0.6234706882815938,
+              "shared_switch": 0.24694137656318757
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.033517073600805546,
+              "marked_only_mass": 0.01175971579107673,
+              "tv": 0.26846559848269613,
+              "balanced_accuracy": 0.634232799241348,
+              "shared_switch": 0.2737841792698985
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.013279178657249755,
+              "marked_only_mass": 0.0,
+              "tv": 0.24694137656318757,
+              "balanced_accuracy": 0.6234706882815938,
+              "shared_switch": 0.24694137656318757
+            }
+          }
+        }
+      ],
+      "arms": {
+        "kgw": {
+          "power": 0.1111915389446929,
+          "fpr": 0.01,
+          "marked_only_mass": 0.08247194194834927,
+          "tv": 0.35636056619892836,
+          "balanced_accuracy": 0.6781802830994642,
+          "shared_switch": 0.3669720405187336
+        },
+        "unigram": {
+          "power": 0.13169079863256572,
+          "fpr": 0.01,
+          "marked_only_mass": 0.09460837312347935,
+          "tv": 0.38020423808633597,
+          "balanced_accuracy": 0.6901021190431681,
+          "shared_switch": 0.39197236422840853
+        },
+        "gamma": {
+          "power": 0.07844892857733432,
+          "fpr": 0.01,
+          "marked_only_mass": 0.059152631430079226,
+          "tv": 0.39858036443148753,
+          "balanced_accuracy": 0.6992901822157438,
+          "shared_switch": 0.42929580078635077
+        },
+        "sweet": {
+          "power": 0.10591078652406598,
+          "fpr": 0.01,
+          "marked_only_mass": 0.07713784859418067,
+          "tv": 0.3510264728447598,
+          "balanced_accuracy": 0.6755132364223799,
+          "shared_switch": 0.361637947164565
+        },
+        "delta": {
+          "power": 0.4249862785638696,
+          "fpr": 0.007083333333333334,
+          "marked_only_mass": 0.2916666666666667,
+          "tv": 0.7970005546982869,
+          "balanced_accuracy": 0.8985002773491434,
+          "shared_switch": 0.7970005546982869
+        },
+        "dipmark": {
+          "power": 0.06001567177031537,
+          "fpr": 0.01,
+          "marked_only_mass": 0.03991431601944151,
+          "tv": 0.26583014100780217,
+          "balanced_accuracy": 0.6329150705039011,
+          "shared_switch": 0.33237218112477773
+        },
+        "synthid": {
+          "power": 0.31443916010152767,
+          "fpr": 0.009583333333333334,
+          "marked_only_mass": 0.19171215123946583,
+          "tv": 0.6819333901528516,
+          "balanced_accuracy": 0.8409666950764257,
+          "shared_switch": 0.6932715664591577
+        }
+      },
+      "attribution": 0.44059634831252,
+      "chance": 0.14285714285714285
+    },
+    {
+      "model": "Qwen3-1.7B-Base",
+      "index": 1,
+      "prompts": [
+        {
+          "prompt_index": 0,
+          "attribution": 0.18646379462139268,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07585664390181716,
+              "marked_only_mass": 0.0,
+              "tv": 0.1732743591032699,
+              "balanced_accuracy": 0.586637179551635,
+              "shared_switch": 0.1732743591032699
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.11460475005905556,
+              "marked_only_mass": 0.10566136369601573,
+              "tv": 0.10566136369601573,
+              "balanced_accuracy": 0.5528306818480079,
+              "shared_switch": 0.10566136369601573
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.010270218059512093,
+              "marked_only_mass": 0.0,
+              "tv": 0.026310839550463157,
+              "balanced_accuracy": 0.5131554197752316,
+              "shared_switch": 0.026310839550463157
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.010270218059512093,
+              "marked_only_mass": 0.0,
+              "tv": 0.026310839550463157,
+              "balanced_accuracy": 0.5131554197752316,
+              "shared_switch": 0.026310839550463157
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.010270218059512093,
+              "marked_only_mass": 0.0,
+              "tv": 0.026310839550463157,
+              "balanced_accuracy": 0.5131554197752316,
+              "shared_switch": 0.026310839550463157
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.010270218059512093,
+              "marked_only_mass": 0.0,
+              "tv": 0.026310839550463157,
+              "balanced_accuracy": 0.5131554197752316,
+              "shared_switch": 0.026310839550463157
+            }
+          }
+        },
+        {
+          "prompt_index": 1,
+          "attribution": 0.4864809728229002,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.17244715007018413,
+              "marked_only_mass": 0.1458043038643616,
+              "tv": 0.5770359255815679,
+              "balanced_accuracy": 0.788517962790784,
+              "shared_switch": 0.5982912421083362
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.10351733668271078,
+              "marked_only_mass": 0.0854310216991229,
+              "tv": 0.45804063383840016,
+              "balanced_accuracy": 0.7290203169192001,
+              "shared_switch": 0.4807666587306759
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.11580500156209185,
+              "marked_only_mass": 0.0994429064304174,
+              "tv": 0.4496077144630151,
+              "balanced_accuracy": 0.7248038572315075,
+              "shared_switch": 0.4811420285530217
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.17244715007018413,
+              "marked_only_mass": 0.1458043038643616,
+              "tv": 0.5770359255815679,
+              "balanced_accuracy": 0.788517962790784,
+              "shared_switch": 0.5982912421083362
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.48822323898831754,
+              "marked_only_mass": 0.0,
+              "tv": 0.979517566552707,
+              "balanced_accuracy": 0.9897587832763536,
+              "shared_switch": 0.979517566552707
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07377521600358046,
+              "marked_only_mass": 0.05502400879061571,
+              "tv": 0.25101686822045094,
+              "balanced_accuracy": 0.6255084341102255,
+              "shared_switch": 0.3205240613940956
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.29581884685912097,
+              "marked_only_mass": 0.27940287125827074,
+              "tv": 0.43248501504016984,
+              "balanced_accuracy": 0.7162425075200849,
+              "shared_switch": 0.5591309424391055
+            }
+          }
+        },
+        {
+          "prompt_index": 2,
+          "attribution": 0.37719705781824414,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.14319864798072784,
+              "marked_only_mass": 0.07296457470640974,
+              "tv": 0.2325577937983807,
+              "balanced_accuracy": 0.6162788968991904,
+              "shared_switch": 0.23283021938179194
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.16123480757107683,
+              "marked_only_mass": 0.1527624318899766,
+              "tv": 0.1527624318899766,
+              "balanced_accuracy": 0.5763812159449883,
+              "shared_switch": 0.15276243188997662
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.029612382884396004,
+              "marked_only_mass": 0.014364321948697509,
+              "tv": 0.35359933160829027,
+              "balanced_accuracy": 0.6767996658041451,
+              "shared_switch": 0.35963187174485706
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.14319864798072784,
+              "marked_only_mass": 0.07296457470640974,
+              "tv": 0.2325577937983807,
+              "balanced_accuracy": 0.6162788968991904,
+              "shared_switch": 0.23283021938179194
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.0,
+              "power": 1.0,
+              "marked_only_mass": 1.0,
+              "tv": 1.0,
+              "balanced_accuracy": 1.0,
+              "shared_switch": 1.0
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04400278152889768,
+              "marked_only_mass": 0.030858529912346194,
+              "tv": 0.23410316456540542,
+              "balanced_accuracy": 0.6170515822827027,
+              "shared_switch": 0.2547595377740703
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.015470281033094694,
+              "marked_only_mass": 0.0,
+              "tv": 0.35359933160829027,
+              "balanced_accuracy": 0.6767996658041451,
+              "shared_switch": 0.35359933160829027
+            }
+          }
+        },
+        {
+          "prompt_index": 3,
+          "attribution": 0.4088850275161836,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.09290037605599318,
+              "marked_only_mass": 0.0837377535919123,
+              "tv": 0.0837377535919123,
+              "balanced_accuracy": 0.5418688767959562,
+              "shared_switch": 0.08373775359191231
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04835361309016911,
+              "marked_only_mass": 0.038741023323403144,
+              "tv": 0.038741023323403144,
+              "balanced_accuracy": 0.5193705116617016,
+              "shared_switch": 0.038741023323403165
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01880414076478297,
+              "marked_only_mass": 0.0,
+              "tv": 0.29723469662137664,
+              "balanced_accuracy": 0.6486173483106883,
+              "shared_switch": 0.3679968433335869
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.09290037605599318,
+              "marked_only_mass": 0.0837377535919123,
+              "tv": 0.0837377535919123,
+              "balanced_accuracy": 0.5418688767959562,
+              "shared_switch": 0.08373775359191231
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.14807417353522087,
+              "marked_only_mass": 0.0,
+              "tv": 0.9324662784788638,
+              "balanced_accuracy": 0.9662331392394319,
+              "shared_switch": 0.9324662784788638
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.02023156302615506,
+              "marked_only_mass": 0.0,
+              "tv": 0.2600318847880055,
+              "balanced_accuracy": 0.6300159423940027,
+              "shared_switch": 0.34484915616291767
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.024340892750115917,
+              "marked_only_mass": 0.0,
+              "tv": 0.5891687251301668,
+              "balanced_accuracy": 0.7945843625650835,
+              "shared_switch": 0.5891687251301668
+            }
+          }
+        },
+        {
+          "prompt_index": 4,
+          "attribution": 0.5868516582067533,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.3552529934300409,
+              "marked_only_mass": 0.30637401136503833,
+              "tv": 0.537266397980255,
+              "balanced_accuracy": 0.7686331989901275,
+              "shared_switch": 0.5757252971687403
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.5146529742853629,
+              "marked_only_mass": 0.4660582929964712,
+              "tv": 0.6062703072266206,
+              "balanced_accuracy": 0.8031351536133102,
+              "shared_switch": 0.6560884683862375
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.10753990230357302,
+              "marked_only_mass": 0.0940676111968283,
+              "tv": 0.3275587785141979,
+              "balanced_accuracy": 0.6637793892570989,
+              "shared_switch": 0.3714462989779372
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.3552529934300409,
+              "marked_only_mass": 0.30637401136503833,
+              "tv": 0.537266397980255,
+              "balanced_accuracy": 0.7686331989901275,
+              "shared_switch": 0.5757252971687403
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.2415658603416057,
+              "marked_only_mass": 0.0,
+              "tv": 0.958603421916248,
+              "balanced_accuracy": 0.979301710958124,
+              "shared_switch": 0.958603421916248
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04085425431595949,
+              "marked_only_mass": 0.025941719198603122,
+              "tv": 0.27368752779219463,
+              "balanced_accuracy": 0.6368437638960973,
+              "shared_switch": 0.3114936953989012
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.39485148103892487,
+              "marked_only_mass": 0.29839654635483104,
+              "tv": 0.8926507817106407,
+              "balanced_accuracy": 0.9463253908553203,
+              "shared_switch": 0.9049884046761514
+            }
+          }
+        },
+        {
+          "prompt_index": 5,
+          "attribution": 0.45460912984684404,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.2968890658727977,
+              "marked_only_mass": 0.23022228060820682,
+              "tv": 0.29871182374587696,
+              "balanced_accuracy": 0.6493559118729385,
+              "shared_switch": 0.31561077842902363
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.2523663740170137,
+              "marked_only_mass": 0.1814780860089964,
+              "tv": 0.2550698913078547,
+              "balanced_accuracy": 0.6275349456539273,
+              "shared_switch": 0.273994080608928
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.06842998832274076,
+              "marked_only_mass": 0.04784002251226126,
+              "tv": 0.5259010447174934,
+              "balanced_accuracy": 0.7629505223587467,
+              "shared_switch": 0.5364654621036191
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.2968890658727977,
+              "marked_only_mass": 0.23022228060820682,
+              "tv": 0.29871182374587696,
+              "balanced_accuracy": 0.6493559118729385,
+              "shared_switch": 0.31561077842902363
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.10302061442394675,
+              "marked_only_mass": 0.0,
+              "tv": 0.9029320485427474,
+              "balanced_accuracy": 0.9514660242713737,
+              "shared_switch": 0.9029320485427474
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04761945386369445,
+              "marked_only_mass": 0.027780635525665332,
+              "tv": 0.2553710387815705,
+              "balanced_accuracy": 0.6276855193907852,
+              "shared_switch": 0.34148342587097363
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04477257446794561,
+              "marked_only_mass": 0.0,
+              "tv": 0.7766489839185061,
+              "balanced_accuracy": 0.8883244919592531,
+              "shared_switch": 0.7766489839185061
+            }
+          }
+        },
+        {
+          "prompt_index": 6,
+          "attribution": 0.4743853559238902,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.20693089605463968,
+              "marked_only_mass": 0.1358030506644533,
+              "tv": 0.24458025353584256,
+              "balanced_accuracy": 0.6222901267679213,
+              "shared_switch": 0.25899190836100056
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.03267235821229242,
+              "marked_only_mass": 0.01315430567734318,
+              "tv": 0.4479996861233004,
+              "balanced_accuracy": 0.7239998430616502,
+              "shared_switch": 0.4529001418910873
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.06745483181687285,
+              "marked_only_mass": 0.04711094888615463,
+              "tv": 0.4829712620255903,
+              "balanced_accuracy": 0.7414856310127952,
+              "shared_switch": 0.49711921626129907
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.20693089605463968,
+              "marked_only_mass": 0.1358030506644533,
+              "tv": 0.24458025353584256,
+              "balanced_accuracy": 0.6222901267679213,
+              "shared_switch": 0.25899190836100056
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.0,
+              "power": 1.0,
+              "marked_only_mass": 1.0,
+              "tv": 1.0,
+              "balanced_accuracy": 1.0,
+              "shared_switch": 1.0
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.06946248065097103,
+              "marked_only_mass": 0.048513105545018156,
+              "tv": 0.21193243775519233,
+              "balanced_accuracy": 0.6059662188775962,
+              "shared_switch": 0.294955834313093
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.08346702284476708,
+              "marked_only_mass": 0.0,
+              "tv": 0.5981445998104273,
+              "balanced_accuracy": 0.7990722999052137,
+              "shared_switch": 0.6225338779883939
+            }
+          }
+        },
+        {
+          "prompt_index": 7,
+          "attribution": 0.46857625769487726,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.23460472207274438,
+              "marked_only_mass": 0.17596812030295828,
+              "tv": 0.3786635975743599,
+              "balanced_accuracy": 0.68933179878718,
+              "shared_switch": 0.396373161127691
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.10789278516858698,
+              "marked_only_mass": 0.06717216210460256,
+              "tv": 0.5077604963669013,
+              "balanced_accuracy": 0.7538802481834507,
+              "shared_switch": 0.5199753036096733
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07028377237129589,
+              "marked_only_mass": 0.051528521412075,
+              "tv": 0.47813288728441883,
+              "balanced_accuracy": 0.7390664436422094,
+              "shared_switch": 0.50173486886479
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.23460472207274438,
+              "marked_only_mass": 0.17596812030295828,
+              "tv": 0.3786635975743599,
+              "balanced_accuracy": 0.68933179878718,
+              "shared_switch": 0.396373161127691
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.03412067054908503,
+              "marked_only_mass": 0.0,
+              "tv": 0.7069225241158645,
+              "balanced_accuracy": 0.8534612620579323,
+              "shared_switch": 0.7069225241158645
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.055541187891598856,
+              "marked_only_mass": 0.03523196450980295,
+              "tv": 0.2862170795213596,
+              "balanced_accuracy": 0.6431085397606798,
+              "shared_switch": 0.35409454910100796
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.4536347484645971,
+              "marked_only_mass": 0.2944583455107483,
+              "tv": 0.6269538143570154,
+              "balanced_accuracy": 0.8134769071785076,
+              "shared_switch": 0.741164689482654
+            }
+          }
+        },
+        {
+          "prompt_index": 8,
+          "attribution": 0.47531723748315724,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.15400902379927195,
+              "marked_only_mass": 0.09338776705499896,
+              "tv": 0.35291706738407536,
+              "balanced_accuracy": 0.6764585336920377,
+              "shared_switch": 0.3696107180026472
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.19532343230152427,
+              "marked_only_mass": 0.14453941402138973,
+              "tv": 0.4638663390581796,
+              "balanced_accuracy": 0.7319331695290898,
+              "shared_switch": 0.48758974463606014
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.016632286071658144,
+              "marked_only_mass": 0.0,
+              "tv": 0.31758207324525173,
+              "balanced_accuracy": 0.6587910366226258,
+              "shared_switch": 0.3463415766262825
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.15400902379927195,
+              "marked_only_mass": 0.09338776705499896,
+              "tv": 0.35291706738407536,
+              "balanced_accuracy": 0.6764585336920377,
+              "shared_switch": 0.3696107180026472
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.7366631349517179,
+              "marked_only_mass": 0.0,
+              "tv": 0.986425274286794,
+              "balanced_accuracy": 0.993212637143397,
+              "shared_switch": 0.986425274286794
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.017163043430432654,
+              "marked_only_mass": 0.0,
+              "tv": 0.21727599272819786,
+              "balanced_accuracy": 0.608637996364099,
+              "shared_switch": 0.2559365601956761
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.034694291248826,
+              "marked_only_mass": 0.0,
+              "tv": 0.7117681428255611,
+              "balanced_accuracy": 0.8558840714127806,
+              "shared_switch": 0.7117681428255611
+            }
+          }
+        },
+        {
+          "prompt_index": 9,
+          "attribution": 0.32036694914566055,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.012272683602857493,
+              "marked_only_mass": 0.0,
+              "tv": 0.1851822858309763,
+              "balanced_accuracy": 0.5925911429154882,
+              "shared_switch": 0.1851822858309763
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.08019654950070355,
+              "marked_only_mass": 0.07090560555626621,
+              "tv": 0.07090560555626621,
+              "balanced_accuracy": 0.5354528027781331,
+              "shared_switch": 0.07090560555626621
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.06249055209944346,
+              "marked_only_mass": 0.040073917720378084,
+              "tv": 0.13125571577410658,
+              "balanced_accuracy": 0.5656278578870533,
+              "shared_switch": 0.22206465154818822
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.012272683602857493,
+              "marked_only_mass": 0.0,
+              "tv": 0.1851822858309763,
+              "balanced_accuracy": 0.5925911429154882,
+              "shared_switch": 0.1851822858309763
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07618715833457629,
+              "marked_only_mass": 0.0,
+              "tv": 0.8687442842258934,
+              "balanced_accuracy": 0.9343721421129467,
+              "shared_switch": 0.8687442842258934
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.06249055209944346,
+              "marked_only_mass": 0.040073917720378084,
+              "tv": 0.13125571577410658,
+              "balanced_accuracy": 0.5656278578870533,
+              "shared_switch": 0.22206465154818822
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.012523881820059047,
+              "marked_only_mass": 0.0,
+              "tv": 0.2015255219046093,
+              "balanced_accuracy": 0.6007627609523046,
+              "shared_switch": 0.2015255219046093
+            }
+          }
+        },
+        {
+          "prompt_index": 10,
+          "attribution": 0.2844226691225627,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.1343800309208744,
+              "marked_only_mass": 0.07113998782343238,
+              "tv": 0.31611073814623575,
+              "balanced_accuracy": 0.6580553690731179,
+              "shared_switch": 0.32661214683460926
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.03451633760207101,
+              "marked_only_mass": 0.013798106765269111,
+              "tv": 0.4722286844314565,
+              "balanced_accuracy": 0.7361143422157282,
+              "shared_switch": 0.4778243908978276
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01746084458678749,
+              "marked_only_mass": 0.0,
+              "tv": 0.34295485098183776,
+              "balanced_accuracy": 0.6714774254909189,
+              "shared_switch": 0.3817112759336941
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.1343800309208744,
+              "marked_only_mass": 0.07113998782343238,
+              "tv": 0.31611073814623575,
+              "balanced_accuracy": 0.6580553690731179,
+              "shared_switch": 0.32661214683460926
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.026748011624820406,
+              "marked_only_mass": 0.0,
+              "tv": 0.6261404346512003,
+              "balanced_accuracy": 0.8130702173256001,
+              "shared_switch": 0.6261404346512003
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01731673457344945,
+              "marked_only_mass": 0.0,
+              "tv": 0.2735431207402348,
+              "balanced_accuracy": 0.6367715603701174,
+              "shared_switch": 0.33404481578095396
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.026748011624820406,
+              "marked_only_mass": 0.0,
+              "tv": 0.6261404346512003,
+              "balanced_accuracy": 0.8130702173256001,
+              "shared_switch": 0.6261404346512003
+            }
+          }
+        },
+        {
+          "prompt_index": 11,
+          "attribution": 0.5920858281615913,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07275751078303769,
+              "marked_only_mass": 0.05223569107311807,
+              "tv": 0.4933134746963573,
+              "balanced_accuracy": 0.7466567373481786,
+              "shared_switch": 0.5072193481902706
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.24206862163306697,
+              "marked_only_mass": 0.18985711373011305,
+              "tv": 0.4668821560338857,
+              "balanced_accuracy": 0.7334410780169429,
+              "shared_switch": 0.49613828060805437
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.09302222855814168,
+              "marked_only_mass": 0.07425669815062946,
+              "tv": 0.44704909167143425,
+              "balanced_accuracy": 0.7235245458357171,
+              "shared_switch": 0.4709703839739239
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07275751078303769,
+              "marked_only_mass": 0.05223569107311807,
+              "tv": 0.4933134746963573,
+              "balanced_accuracy": 0.7466567373481786,
+              "shared_switch": 0.5072193481902706
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.7341201695101012,
+              "marked_only_mass": 0.0,
+              "tv": 0.986378251932959,
+              "balanced_accuracy": 0.9931891259664796,
+              "shared_switch": 0.986378251932959
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.06396847334554256,
+              "marked_only_mass": 0.04483116718206239,
+              "tv": 0.20937467739079202,
+              "balanced_accuracy": 0.604687338695396,
+              "shared_switch": 0.2829663284852604
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.9919648314729008,
+              "marked_only_mass": 0.9844291193953931,
+              "tv": 0.9844291193953931,
+              "balanced_accuracy": 0.9922145596976966,
+              "shared_switch": 0.9910409219368936
+            }
+          }
+        },
+        {
+          "prompt_index": 12,
+          "attribution": 0.14285714285714285,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            }
+          }
+        },
+        {
+          "prompt_index": 13,
+          "attribution": 0.14285714285714285,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            }
+          }
+        },
+        {
+          "prompt_index": 14,
+          "attribution": 0.14285714285714285,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            }
+          }
+        },
+        {
+          "prompt_index": 15,
+          "attribution": 0.22168780606005792,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.1117194012435871,
+              "marked_only_mass": 0.10274686994301728,
+              "tv": 0.10274686994301728,
+              "balanced_accuracy": 0.5513734349715086,
+              "shared_switch": 0.1027468699430173
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.022500053887086615,
+              "marked_only_mass": 0.0,
+              "tv": 0.24948257382365502,
+              "balanced_accuracy": 0.6247412869118275,
+              "shared_switch": 0.24948257382365502
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01,
+              "marked_only_mass": 0.0,
+              "tv": 0.0,
+              "balanced_accuracy": 0.5,
+              "shared_switch": 0.0
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01249352208777297,
+              "marked_only_mass": 0.0,
+              "tv": 0.19958519865373306,
+              "balanced_accuracy": 0.5997925993268666,
+              "shared_switch": 0.19958519865373306
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.022500053887086615,
+              "marked_only_mass": 0.0,
+              "tv": 0.24948257382365502,
+              "balanced_accuracy": 0.6247412869118275,
+              "shared_switch": 0.24948257382365502
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01249352208777297,
+              "marked_only_mass": 0.0,
+              "tv": 0.19958519865373306,
+              "balanced_accuracy": 0.5997925993268666,
+              "shared_switch": 0.19958519865373306
+            }
+          }
+        },
+        {
+          "prompt_index": 16,
+          "attribution": 0.38442689704574995,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.08596506711453249,
+              "marked_only_mass": 0.02090052942247508,
+              "tv": 0.28097945199767915,
+              "balanced_accuracy": 0.6404897259988396,
+              "shared_switch": 0.2811306873285298
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.06645344997855926,
+              "marked_only_mass": 0.0,
+              "tv": 0.2666389851157267,
+              "balanced_accuracy": 0.6333194925578634,
+              "shared_switch": 0.26663898511572676
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.069860226544539,
+              "marked_only_mass": 0.049040382444991475,
+              "tv": 0.33013734368260345,
+              "balanced_accuracy": 0.6650686718413017,
+              "shared_switch": 0.3812579055572951
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.08596506711453249,
+              "marked_only_mass": 0.02090052942247508,
+              "tv": 0.28097945199767915,
+              "balanced_accuracy": 0.6404897259988396,
+              "shared_switch": 0.2811306873285298
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.0,
+              "power": 1.0,
+              "marked_only_mass": 1.0,
+              "tv": 1.0,
+              "balanced_accuracy": 1.0,
+              "shared_switch": 1.0
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07208892358116915,
+              "marked_only_mass": 0.05060488002017012,
+              "tv": 0.26062918696400966,
+              "balanced_accuracy": 0.6303145934820048,
+              "shared_switch": 0.3249360019541199
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.017379234179852335,
+              "marked_only_mass": 0.0,
+              "tv": 0.4246006529106471,
+              "balanced_accuracy": 0.7123003264553235,
+              "shared_switch": 0.4246006529106471
+            }
+          }
+        },
+        {
+          "prompt_index": 17,
+          "attribution": 0.5577866140704787,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.09431797725270233,
+              "marked_only_mass": 0.0535259367424575,
+              "tv": 0.5166212708766765,
+              "balanced_accuracy": 0.7583106354383383,
+              "shared_switch": 0.5321711055814901
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.0638392797377712,
+              "marked_only_mass": 0.04048498887841292,
+              "tv": 0.5096113729292111,
+              "balanced_accuracy": 0.7548056864646056,
+              "shared_switch": 0.5190008382737843
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07475339529042382,
+              "marked_only_mass": 0.055855042057422796,
+              "tv": 0.5004088735658321,
+              "balanced_accuracy": 0.750204436782916,
+              "shared_switch": 0.5147506639531061
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.09431797725270233,
+              "marked_only_mass": 0.0535259367424575,
+              "tv": 0.5166212708766765,
+              "balanced_accuracy": 0.7583106354383383,
+              "shared_switch": 0.5321711055814901
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.5387611676521621,
+              "marked_only_mass": 0.0,
+              "tv": 0.9814388998309242,
+              "balanced_accuracy": 0.9907194499154621,
+              "shared_switch": 0.9814388998309242
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.02927941711027521,
+              "marked_only_mass": 0.009668351364599625,
+              "tv": 0.2642520491420324,
+              "balanced_accuracy": 0.6321260245710162,
+              "shared_switch": 0.34321316340062896
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.0,
+              "power": 1.0,
+              "marked_only_mass": 1.0,
+              "tv": 1.0,
+              "balanced_accuracy": 1.0,
+              "shared_switch": 1.0
+            }
+          }
+        },
+        {
+          "prompt_index": 18,
+          "attribution": 0.4837187927486214,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.03358935289832021,
+              "marked_only_mass": 0.011727536111584549,
+              "tv": 0.48589940878492804,
+              "balanced_accuracy": 0.742949704392464,
+              "shared_switch": 0.4911311825056351
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.11492896962604264,
+              "marked_only_mass": 0.08442240671295545,
+              "tv": 0.554743999205407,
+              "balanced_accuracy": 0.7773719996027035,
+              "shared_switch": 0.568997678781371
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.0691305839860451,
+              "marked_only_mass": 0.052626511345535136,
+              "tv": 0.42597593376492077,
+              "balanced_accuracy": 0.7129879668824604,
+              "shared_switch": 0.44371421028694524
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.03358935289832021,
+              "marked_only_mass": 0.011727536111584549,
+              "tv": 0.48589940878492804,
+              "balanced_accuracy": 0.742949704392464,
+              "shared_switch": 0.4911311825056351
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04384046625388013,
+              "marked_only_mass": 0.0,
+              "tv": 0.77190023614051,
+              "balanced_accuracy": 0.8859501180702549,
+              "shared_switch": 0.77190023614051
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04677236392068674,
+              "marked_only_mass": 0.028985209109025776,
+              "tv": 0.2608766966383107,
+              "balanced_accuracy": 0.6304383483191554,
+              "shared_switch": 0.31668561328756023
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.9313883409780175,
+              "marked_only_mass": 0.8808994726772063,
+              "tv": 0.9468784517052317,
+              "balanced_accuracy": 0.9734392258526158,
+              "shared_switch": 0.9585233395975598
+            }
+          }
+        },
+        {
+          "prompt_index": 19,
+          "attribution": 0.2923615991661965,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.050472192333041115,
+              "marked_only_mass": 0.0,
+              "tv": 0.4074348616504347,
+              "balanced_accuracy": 0.7037174308252173,
+              "shared_switch": 0.4074348616504347
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.2214852789379676,
+              "marked_only_mass": 0.21362149387673496,
+              "tv": 0.21362149387673496,
+              "balanced_accuracy": 0.6068107469383675,
+              "shared_switch": 0.21362149387673496
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.020725241162890626,
+              "marked_only_mass": 0.0,
+              "tv": 0.2505143422221341,
+              "balanced_accuracy": 0.625257171111067,
+              "shared_switch": 0.27321127365743325
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.050472192333041115,
+              "marked_only_mass": 0.0,
+              "tv": 0.4074348616504347,
+              "balanced_accuracy": 0.7037174308252173,
+              "shared_switch": 0.4074348616504347
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.014211406155652946,
+              "marked_only_mass": 0.0,
+              "tv": 0.29633986317235417,
+              "balanced_accuracy": 0.6481699315861771,
+              "shared_switch": 0.29633986317235417
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.020519589168320283,
+              "marked_only_mass": 0.0,
+              "tv": 0.23848280269966346,
+              "balanced_accuracy": 0.6192414013498317,
+              "shared_switch": 0.2627091500141707
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.014211406155652946,
+              "marked_only_mass": 0.0,
+              "tv": 0.29633986317235417,
+              "balanced_accuracy": 0.6481699315861771,
+              "shared_switch": 0.29633986317235417
+            }
+          }
+        },
+        {
+          "prompt_index": 20,
+          "attribution": 0.4891628430817345,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.11245865785034886,
+              "marked_only_mass": 0.08619724424584756,
+              "tv": 0.5518040367012258,
+              "balanced_accuracy": 0.7759020183506129,
+              "shared_switch": 0.5673136767392434
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.19093773234549438,
+              "marked_only_mass": 0.15700889385825123,
+              "tv": 0.5672849386012669,
+              "balanced_accuracy": 0.7836424693006334,
+              "shared_switch": 0.5857306496236883
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.10345652016987748,
+              "marked_only_mass": 0.08284785518273409,
+              "tv": 0.5549677063558321,
+              "balanced_accuracy": 0.777483853177916,
+              "shared_switch": 0.5721668126399536
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.11245865785034886,
+              "marked_only_mass": 0.08619724424584756,
+              "tv": 0.5518040367012258,
+              "balanced_accuracy": 0.7759020183506129,
+              "shared_switch": 0.5673136767392434
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.05310318531558314,
+              "marked_only_mass": 0.0,
+              "tv": 0.8116873791925717,
+              "balanced_accuracy": 0.9058436895962859,
+              "shared_switch": 0.8116873791925717
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.032296778733632084,
+              "marked_only_mass": 0.012978054574779975,
+              "tv": 0.29695245119578306,
+              "balanced_accuracy": 0.6484762255978915,
+              "shared_switch": 0.3589598192351406
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.2707221289387242,
+              "marked_only_mass": 0.09400643872863777,
+              "tv": 0.7637812734655307,
+              "balanced_accuracy": 0.8818906367327654,
+              "shared_switch": 0.8054912184596612
+            }
+          }
+        },
+        {
+          "prompt_index": 21,
+          "attribution": 0.18062071561144538,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.10123116700676178,
+              "marked_only_mass": 0.02697735076828111,
+              "tv": 0.1903593981205952,
+              "balanced_accuracy": 0.5951796990602977,
+              "shared_switch": 0.1904514453963266
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.010626957992984612,
+              "marked_only_mass": 0.0,
+              "tv": 0.05899693904864395,
+              "balanced_accuracy": 0.529498469524322,
+              "shared_switch": 0.05899693904864395
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.05593421611753762,
+              "marked_only_mass": 0.03503431421018515,
+              "tv": 0.06275015108675211,
+              "balanced_accuracy": 0.531375075543376,
+              "shared_switch": 0.09189503091188286
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.10123116700676178,
+              "marked_only_mass": 0.02697735076828111,
+              "tv": 0.1903593981205952,
+              "balanced_accuracy": 0.5951796990602977,
+              "shared_switch": 0.1904514453963266
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.010626957992984612,
+              "marked_only_mass": 0.0,
+              "tv": 0.05899693904864395,
+              "balanced_accuracy": 0.529498469524322,
+              "shared_switch": 0.05899693904864395
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.05593421611753762,
+              "marked_only_mass": 0.03503431421018515,
+              "tv": 0.06275015108675211,
+              "balanced_accuracy": 0.531375075543376,
+              "shared_switch": 0.09189503091188286
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.010626957992984612,
+              "marked_only_mass": 0.0,
+              "tv": 0.05899693904864395,
+              "balanced_accuracy": 0.529498469524322,
+              "shared_switch": 0.05899693904864395
+            }
+          }
+        },
+        {
+          "prompt_index": 22,
+          "attribution": 0.5128273576741231,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.22491466965168128,
+              "marked_only_mass": 0.21708552490068816,
+              "tv": 0.21708552490068816,
+              "balanced_accuracy": 0.6085427624503441,
+              "shared_switch": 0.2170855249006882
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.01652046189023596,
+              "marked_only_mass": 0.0,
+              "tv": 0.36341124983147743,
+              "balanced_accuracy": 0.6817056249157387,
+              "shared_switch": 0.36341124983147743
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.07263957038766074,
+              "marked_only_mass": 0.049167252049964257,
+              "tv": 0.39245019255367686,
+              "balanced_accuracy": 0.6962250962768384,
+              "shared_switch": 0.4720551460179933
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.22491466965168128,
+              "marked_only_mass": 0.21708552490068816,
+              "tv": 0.21708552490068816,
+              "balanced_accuracy": 0.6085427624503441,
+              "shared_switch": 0.2170855249006882
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.0,
+              "power": 1.0,
+              "marked_only_mass": 1.0,
+              "tv": 1.0,
+              "balanced_accuracy": 1.0,
+              "shared_switch": 1.0
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.059965033846913915,
+              "marked_only_mass": 0.03687311011923036,
+              "tv": 0.3211775615162912,
+              "balanced_accuracy": 0.6605887807581456,
+              "shared_switch": 0.41983185970140535
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.15542883643170913,
+              "marked_only_mass": 0.034924436948648274,
+              "tv": 0.9199136656262071,
+              "balanced_accuracy": 0.9599568328131036,
+              "shared_switch": 0.9201451001155717
+            }
+          }
+        },
+        {
+          "prompt_index": 23,
+          "attribution": 0.31809242396220705,
+          "arms": {
+            "kgw": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.1975701766000505,
+              "marked_only_mass": 0.12302255406475116,
+              "tv": 0.19694998155961121,
+              "balanced_accuracy": 0.5984749907798056,
+              "shared_switch": 0.20264518712375318
+            },
+            "unigram": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.016687740248417876,
+              "marked_only_mass": 0.0,
+              "tv": 0.3688884166561327,
+              "balanced_accuracy": 0.6844442083280663,
+              "shared_switch": 0.36901298169287916
+            },
+            "gamma": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04468490495441106,
+              "marked_only_mass": 0.02463824247114602,
+              "tv": 0.5001604133164588,
+              "balanced_accuracy": 0.7500802066582294,
+              "shared_switch": 0.5136756962576573
+            },
+            "sweet": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.1975701766000505,
+              "marked_only_mass": 0.12302255406475116,
+              "tv": 0.19694998155961121,
+              "balanced_accuracy": 0.5984749907798056,
+              "shared_switch": 0.20264518712375318
+            },
+            "delta": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.020533848313608893,
+              "marked_only_mass": 0.0,
+              "tv": 0.512999227067804,
+              "balanced_accuracy": 0.7564996135339019,
+              "shared_switch": 0.512999227067804
+            },
+            "dipmark": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.04690498420920088,
+              "marked_only_mass": 0.025862343787697507,
+              "tv": 0.2666268758251685,
+              "balanced_accuracy": 0.6333134379125842,
+              "shared_switch": 0.31694244557568907
+            },
+            "synthid": {
+              "alpha": 0.01,
+              "fpr": 0.01,
+              "power": 0.020533848313608893,
+              "marked_only_mass": 0.0,
+              "tv": 0.512999227067804,
+              "balanced_accuracy": 0.7564996135339019,
+              "shared_switch": 0.512999227067804
+            }
+          }
+        }
+      ],
+      "arms": {
+        "kgw": {
+          "power": 0.12473910027066716,
+          "fpr": 0.01,
+          "marked_only_mass": 0.08374254530224967,
+          "tv": 0.2843013448126653,
+          "balanced_accuracy": 0.6421506724063326,
+          "shared_switch": 0.29231540663747446
+        },
+        "unigram": {
+          "power": 0.10953665878671281,
+          "fpr": 0.01,
+          "marked_only_mass": 0.08437902961647185,
+          "tv": 0.28955775058820254,
+          "balanced_accuracy": 0.6447788752941013,
+          "shared_switch": 0.29828159625327133
+        },
+        "gamma": {
+          "power": 0.05172878591257368,
+          "fpr": 0.01,
+          "marked_only_mass": 0.03407893950080919,
+          "tv": 0.3102919090345559,
+          "balanced_accuracy": 0.6551459545172779,
+          "shared_switch": 0.33646435960739934
+        },
+        "sweet": {
+          "power": 0.11775676505627532,
+          "fpr": 0.01,
+          "marked_only_mass": 0.07946142572129063,
+          "tv": 0.27280046026906996,
+          "balanced_accuracy": 0.636400230134535,
+          "shared_switch": 0.2808145220938792
+        },
+        "delta": {
+          "power": 0.3051068251704395,
+          "fpr": 0.008333333333333333,
+          "marked_only_mass": 0.16666666666666666,
+          "tv": 0.6503078611400117,
+          "balanced_accuracy": 0.8251539305700059,
+          "shared_switch": 0.6503078611400117
+        },
+        "dipmark": {
+          "power": 0.03912322164016916,
+          "fpr": 0.01,
+          "marked_only_mass": 0.02117755464875752,
+          "tv": 0.20213961235415165,
+          "balanced_accuracy": 0.6010698061770758,
+          "shared_switch": 0.2511724630616606
+        },
+        "synthid": {
+          "power": 0.20213922319845865,
+          "fpr": 0.009583333333333334,
+          "marked_only_mass": 0.16110488461973899,
+          "tv": 0.4976216908980248,
+          "balanced_accuracy": 0.7488108454490123,
+          "shared_switch": 0.5116959314640821
+        }
+      },
+      "attribution": 0.3743707673481709,
+      "chance": 0.14285714285714285
+    }
+  ],
+  "scope": "Known key, prompt, position and conditional token laws. Randomized level per prompt. Ideal fresh draws. Not a text detector or an empirical false-positive guarantee."
+}

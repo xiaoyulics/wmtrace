@@ -236,7 +236,7 @@ def main(argv=None):
     from .arena_web import add_commands, run_command
     from . import pulse_cli, study_cli, agent
 
-    from . import atlas_cli
+    from . import atlas_cli, qwen_tools
 
     check = commands.add_parser(
         "verify-brief", help="Rebuild a research brief from its pinned study and verify all claims"
@@ -245,6 +245,7 @@ def main(argv=None):
     check.add_argument("--html", type=Path, help="also compare the rendered HTML byte for byte")
     check.add_argument("--study", type=Path)
     check.add_argument("--bank", type=Path)
+    qwen_tools.add_commands(commands)
     agent.add_command(commands)
     atlas_cli.add_command(commands)
 
@@ -279,6 +280,11 @@ def main(argv=None):
         "--require-target", action="store_true", help="exit 1 for insufficient evidence"
     )
     args = root.parse_args(argv)
+    if args.command in ("methods", "qwen"):
+        try:
+            return qwen_tools.run_command(args)
+        except (ValueError, OSError, TypeError, KeyError, IndexError, EOFError, RuntimeError) as e:
+            root.error(str(e))
     if args.command == "verify-brief":
         from .brief import verify_brief
 

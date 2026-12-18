@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://xiaoyulics.com/wmtrace/"><b>Explore the study</b></a> ·
+  <a href="https://xiaoyulics.com/wmtrace/qwen.html#case=qwen-0-1-47-gamma&amp;lag=11"><b>Explore Qwen</b></a> ·
+  <a href="https://xiaoyulics.com/wmtrace/">Propagation</a> ·
   <a href="https://xiaoyulics.com/wmtrace/arena.html">Arena</a> ·
   <a href="https://xiaoyulics.com/wmtrace/time-machine.html">Time Machine</a> ·
   <a href="https://xiaoyulics.com/wmtrace/atlas.html">Fork atlas</a> ·
@@ -15,7 +16,7 @@
 
 Turn on a watermark for a single draw. Turn it off. Give the two continuations the same random numbers at every later step. When does the text stop changing?
 
-In one recorded generation, Gamma turns *As the sun rises* into *As the sun rose*. **The next eleven tokens agree.** Then one path chooses *pastries* and the other chooses *roasting*. You can [replay Trial 106](https://xiaoyulics.com/wmtrace/) down to the candidate scores and the shared draw.
+In a SmolLM2 recording, Gamma turns *As the sun rises* into *As the sun rose*. **The next eleven tokens agree.** Then one path chooses *pastries* and the other chooses *roasting*. You can [replay Trial 106](https://xiaoyulics.com/wmtrace/) down to the candidate scores and the shared draw.
 
 [![Interactive comparison of one-step watermark interventions](docs/pulse.png)](https://xiaoyulics.com/wmtrace/forks.html)
 
@@ -23,7 +24,9 @@ In one recorded generation, Gamma turns *As the sun rises* into *As the sun rose
 
 | Research question | Start here |
 | --- | --- |
-| How do KGW, Unigram, Gamma and my own algorithm change the same logits? | [Arena](https://xiaoyulics.com/wmtrace/arena.html) · [Write a processor](docs/algorithms.md) |
+| Can two watermarks have similar effects on average yet choose different tokens? | [Compare Gamma and KGW](https://xiaoyulics.com/wmtrace/qwen.html#case=qwen-0-0-4-gamma&lag=12&against=kgw) · [Qwen data](docs/qwen.md) |
+| How much can one token tell an ideal detector? | [Detection limits](docs/detection-limits.md) |
+| How do seven built-in watermarks and my own processor change the same logits? | [Arena](https://xiaoyulics.com/wmtrace/arena.html) · [Write a processor](docs/algorithms.md) |
 | What changes if I switch the watermark for just one token? | [One-step Fork](https://xiaoyulics.com/wmtrace/forks.html) · [Time Machine](https://xiaoyulics.com/wmtrace/time-machine.html) |
 | Is a difference typical across models, prompts and seeds? | [768-fork study](https://xiaoyulics.com/wmtrace/) · [Interval guide](docs/intervals.md) |
 | How much did the first random draw matter? | [Fork atlas](https://xiaoyulics.com/wmtrace/atlas.html) · [Joint winner law](docs/coupling.md) |
@@ -31,16 +34,46 @@ In one recorded generation, Gamma turns *As the sun rises* into *As the sun rose
 
 ## Quickstart
 
-Python 3.9+ · Standard library replay · Optional CPU inference · Research preview 0.6.0
+Python 3.9+ · Standard library replay · Optional CPU inference · Research preview 0.7.0
 
 ~~~sh
 git clone https://github.com/xiaoyulics/wmtrace.git
 cd wmtrace
 python -m pip install .
+wmtrace qwen --verify --html qwen.html --csv qwen.csv
 wmtrace verify-study --html study.html --csv curves.csv
 ~~~
 
-Open `study.html` locally. No weights or API key are needed for the recorded examples. To run a new prompt, see [local model setup](docs/models.md). To cite the software, use [CITATION.cff](CITATION.cff).
+Open `qwen.html` or `study.html` locally. No weights or API key are needed for the recorded examples. To run a new prompt, see [local model setup](docs/models.md). To cite the software, use [CITATION.cff](CITATION.cff).
+
+## Seven watermarks, one draw
+
+Give Qwen2.5-0.5B the prompt *“As the sun rose over the bakery, the first thing I noticed was”*. Fix the seed at 4. Apply a watermark only to the first token in bold. The rest of each line comes from ordinary sampling with shared random numbers.
+
+| Intervention | Generated continuation |
+| --- | --- |
+| None | **how** many customers were there. It was over 20, and |
+| KGW | **a** large sign that read "Welcome to the bakery". The baker was |
+| Gamma | **the** bakery sign that read "The Best Bakery in Town". I knew |
+
+[Replay these three continuations](https://xiaoyulics.com/wmtrace/qwen.html#case=qwen-0-0-4-gamma&lag=12&against=kgw) or [find a split after ten identical tokens](https://xiaoyulics.com/wmtrace/qwen.html#case=qwen-0-1-47-gamma&lag=11).
+
+[![Qwen propagation curves with the matched token replay](docs/qwen.png)](https://xiaoyulics.com/wmtrace/qwen.html#case=qwen-0-1-47-gamma&lag=11)
+
+**How different are Gamma and KGW?** At +12 on Qwen2.5-0.5B, the answer depends on the question.
+
+| Question | Result | Pointwise 95% interval |
+| --- | ---: | ---: |
+| How much more often does Gamma differ from plain than KGW does? | +4.35 percentage points | +1.19 to +7.38 points |
+| How often do Gamma and KGW differ from each other? | 805 / 1,517 · **53.07%** | 50.99% to 55.23% |
+
+The first comparison needs all three continuations to reach +12. It keeps 1,516 cases. The second needs only the two watermarked paths. In 158 cases all three tokens are different. Those cases contribute zero to the first contrast and one each to the second. Intervals resample seed blocks with prompts and the public key held fixed.
+
+The [Katana study](docs/qwen.md) crosses **Qwen2.5-0.5B** and **Qwen3-1.7B-Base** with 24 prompts and 64 seeds. Each of 3,072 cells has one unmarked control and seven treatments, giving **21,504 matched comparisons**. Explore KGW, Unigram, Gamma, SWEET, Delta-Reweight, DiPmark and SynthID-Text. The [implementation notes](docs/algorithms.md) specify each transform and key schedule.
+
+On both checkpoints, Gamma changes the first draw more often than KGW under ideal shared sampling. Yet at a 1% false-positive budget, an ideal detector has lower power for Gamma. This [calculation](docs/detection-limits.md) assumes the detector knows the key, prompt, intervention position and both sampling distributions.
+
+[Experimental design](docs/qwen.md) · [Generation code](examples/qwen/run.py) · [Replay checks](docs/qwen-verification.json) · [Per-prompt limits](docs/qwen-limits.json)
 
 ## Give an agent a research question
 
@@ -54,6 +87,9 @@ For an agent with a shell, use individual tools or keep one process open for a s
 
 ~~~sh
 wmtrace agent --schema
+wmtrace agent --jsonl < examples/qwen/queries.jsonl
+wmtrace agent qwen_compare '{"model":0,"target":"gamma","reference":"kgw","lag":12,"filter":"all_different","limit":1}'
+wmtrace agent qwen_trace '{"id":"qwen-0-0-4-gamma","lag":12,"include_race":true}'
 wmtrace agent --jsonl < examples/queries.jsonl
 wmtrace agent atlas '{"trial":32,"lag":12,"limit":2}'
 wmtrace agent integrated '{"target":"gamma","reference":"kgw","lag":12}'
@@ -131,6 +167,8 @@ PYTHONPATH=src python3 -m wmtrace arena -o arena.html
 Open `arena.html`. At step 12 of SmolLM2-360M, the five paths select **of**, **star**, **space**, **us** and **astronomer**. Switch from **Own paths** to **Same prefix**. All five now choose **of**. Change the reference to any algorithm and inspect the scores, truncation and common Gumbel draws.
 
 ![Five synchronized paths on one prompt](docs/arena.png)
+
+Run `wmtrace methods` to see the full registry, defaults and source fingerprints. Use a live Arena to select [SWEET, Delta-Reweight, DiPmark or SynthID-Text](docs/methods.md) for a new prompt. The older SmolLM2 recording preserves the original five paths.
 
 ### Plug in a watermark
 

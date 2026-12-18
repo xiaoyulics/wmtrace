@@ -1,5 +1,5 @@
 include NOTICE.md CONTRIBUTING.md
-recursive-include examples *.py *.json *.jsonl
+recursive-include examples *.py *.json *.jsonl *.pbs
 recursive-include tests *.py *.cjs
 recursive-include docs *.md *.svg *.png *.json
 include CITATION.cff
