@@ -1,0 +1,61 @@
+name: replay
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: elsewhen verify --full && elsewhen demo -o elsewhen.html && elsewhen agent --schema
+      - run: elsewhen scale --html field.html && elsewhen agent --field field_summary
+      - run: elsewhen twins trial-106 && elsewhen inspect bakery --lag 12
+      - run: wmtrace demo --trace sample.wmtrace.json && wmtrace replay sample.wmtrace.json
+      - run: wmtrace debug -o debugger.html
+      - run: wmtrace arena -o arena.html && wmtrace verify-arena
+      - run: node --check src/wmtrace/atlas.js && node --check src/wmtrace/brief.js
+      - run: wmtrace agent --schema && wmtrace agent atlas '{"trial":32,"lag":12}'
+      - run: node --check src/wmtrace/study.js
+      - run: node --check tests/study.cjs
+      - run: wmtrace verify-study --html study.html --csv curves.csv --trial 106 --pulse selected.pulse.json
+      - run: wmtrace verify-pulse selected.pulse.json --html selected.html
+      - name: Check the link from a curve point to its replay
+        run: |
+          python - <<'PY'
+          import csv
+          import json
+          from pathlib import Path
+
+          with open("curves.csv", encoding="utf-8", newline="") as f:
+              row = next(r for r in csv.DictReader(f) if r["target"] == "gamma" and r["lag"] == "12")
+          assert 106 in json.loads(row["indices"])
+          assert int(row["n"]) == 185
+          assert abs(float(row["estimate"]) - 46 / 185) < 1e-12
+          trial = json.loads(Path("selected.pulse.json").read_text(encoding="utf-8"))
+          assert trial["target"] == row["target"]
+          assert trial["seed"] == 8149478
+          assert Path("study.html").stat().st_size and Path("selected.html").stat().st_size
+          PY
+      - run: node --check src/wmtrace/pulse.js
+      - run: python examples/check_pulses.py
+      - run: node --check src/wmtrace/arena.js
+      - run: node --check src/wmtrace/studio.js
+      - run: node --check src/wmtrace/viewer.js
+  adapter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install '.[hf]'
+      - run: python -m unittest discover -s tests -v

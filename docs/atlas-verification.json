@@ -1,0 +1,14 @@
+{
+  "cells": 192,
+  "decisions": 36693,
+  "noise_regenerated": true,
+  "original": 307,
+  "paths": 1654,
+  "trials": 768,
+  "sha256": {
+    "paths.json.gz": "70e0278d38f55e90f692829de2d81981d35cc735bd0444c58c9ecd1f971e4a3e",
+    "study.json.gz": "f8bb8abcadef80ba5ff53f7292c6d4c6a5f38ff109398fc91956e31c47768923",
+    "atlas-evidence.zip": "6b776fabffccf58c6474cf3c2d9b4e01c009aaac78c848d3cc071b48f36a42e3",
+    "fork-atlas.html": "00f639af58192c8bc0db5686dcd1f802255f0212de3da5e565abed792593ef9e"
+  }
+}

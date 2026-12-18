@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elsewhen"
+version = "0.1.0"
+description = "Explore the futures a model could have taken. Counterfactual experiments for researchers and agents."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+keywords = ["watermarking", "language-models", "reproducibility", "statistics"]
+dependencies = []
+
+[project.optional-dependencies]
+hf = ["torch>=2.3", "transformers>=4.50,<6"]
+
+[project.urls]
+Repository = "https://github.com/xiaoyulics/elsewhen"
+
+[project.scripts]
+elsewhen = "elsewhen.__main__:main"
+wmtrace = "wmtrace.__main__:main"
+
+[tool.setuptools]
+license-files = ["LICENSE", "NOTICE.md"]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+elsewhen = ["*.json.gz", "*.jsonl.gz", "observatory.html", "scale.html"]
+wmtrace = ["bank.json","panel.json","viewer.html","viewer.js","studio.html","studio.css","studio.js","astronomer.json.gz","arena.json.gz","arena.html","arena.css","arena.js","pulse.html","pulse.css","pulse.js","smol-*.json.gz","study.json.gz","study.html","study.css","study.js","brief.html","brief.js","brief.css","atlas.js","atlas.html","atlas.css","paths.json.gz","atlas-view.html.gz"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"

@@ -1,0 +1,169 @@
+<div class="shell">
+  <div class="mast">
+    <div class="bar wrap">
+      <button id="pBack" class="link">‹ Arena</button>
+      <div class="logo">
+        <svg
+          viewBox="0 0 44 38"
+          width="37"
+          height="33"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+        >
+          <path
+            d="M2 23 C11 18 10 4 19 4 S27 29 41 14M2 27 C13 22 11 8 19 8 S27 33 41 18M3 31 C15 25 12 12 19 12 S27 37 41 22M8 33 C17 28 14 16 19 16 S26 40 40 27"
+          /></svg
+        >wmtrace
+      </div>
+      <h1>
+        <span class="edition">Time Machine <em>/</em></span> One-step fork
+      </h1>
+      <button class="link push" id="pStudy" hidden title="Start a propagation study from this fork">
+        Batch study</button
+      ><button id="pGuide" class="link push">Method</button>
+      <button id="pExport" class="solid">
+        <svg
+          viewBox="0 0 18 18"
+          width="15"
+          height="15"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+          fill="none"
+        >
+          <path d="M9 2v10m-4-4 4 4 4-4M2 11v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3" /></svg
+        >Export
+      </button>
+    </div>
+  </div>
+  <main class="wrap">
+    <div class="bar metadata">
+      <select id="pModel" aria-label="Model"></select
+      ><span id="pSeed"></span><button class="link" id="pPrompt">Prompt</button>
+      <span id="pOrigin" class="push"></span>
+    </div>
+    <section id="pControls" class="bar">
+      <label>Original<select id="pSource"></select></label>
+      <svg
+        aria-hidden="true"
+        width="41"
+        height="28"
+        viewBox="0 0 41 28"
+        fill="none"
+        stroke-width="1.65"
+        stroke-linecap="round"
+      >
+        <path d="M1 14H11C22 14 21 5 33 5H39" stroke="var(--a)" />
+        <path d="M11 14C22 14 21 23 33 23H39" stroke="var(--b)" />
+      </svg>
+      <label>Fork at<select id="pAt"></select></label>
+      <label>For one token<select id="pTarget"></select></label>
+      <div id="pRestore"></div>
+      <label class="push">Window<select id="pWindow" aria-label="Observation window"></select></label>
+      <button id="pRerun" title="Generate again on the local model">Run again</button>
+    </section>
+    <div id="pLoading" role="status" hidden></div>
+    <div id="pResult" hidden>
+      <div id="pPrefix"></div>
+      <svg class="fork" aria-hidden="true" viewBox="0 0 800 24" preserveAspectRatio="none">
+        <path d="M400 1 C400 18 200 4 200 24" stroke="var(--a)" />
+        <path d="M400 1 C400 18 600 4 600 24" stroke="var(--b)" />
+      </svg>
+      <div class="comparison">
+        <article class="orig">
+          <div class="pathTitle"><i>A</i><strong id="pNameA"></strong><small id="pEndA"></small></div>
+          <div id="pTextA" class="prose"></div>
+        </article>
+        <article class="forked">
+          <div class="pathTitle"><i>B</i><strong id="pNameB"></strong><small id="pEndB"></small></div>
+          <div id="pTextB" class="prose"></div>
+        </article>
+      </div>
+      <section class="instrument">
+        <div class="bar playhead">
+          <div class="transport">
+            <button id="pPrev" aria-label="Previous token">
+              <svg viewBox="0 0 20 20"><path d="M5 4v12M16 4 7 10l9 6Z" /></svg>
+            </button>
+            <button id="pPlay" aria-label="Play">
+              <svg viewBox="0 0 20 20">
+                <path d="M6 4 16 10 6 16Z" />
+                <path d="M7 4v12M13 4v12" />
+              </svg>
+            </button>
+            <button id="pNext" aria-label="Next token">
+              <svg viewBox="0 0 20 20"><path d="M15 4v12M4 4l9 6-9 6Z" /></svg>
+            </button>
+          </div>
+          <span id="pTime"></span>
+          <div class="pair">
+            <span id="pWordA" class="orig"></span><span id="pDivider"></span
+            ><span id="pWordB" class="forked"></span>
+          </div>
+          <span class="push" id="pTV"></span><button class="link" id="pSkip">Next change ›</button>
+        </div>
+        <div class="plot">
+          <svg id="pCurve" aria-hidden="true"></svg>
+          <input type="range" step="1" min="0" value="0" id="pSeek" aria-label="Replay offset" />
+          <div id="pHover" hidden></div>
+        </div>
+        <div class="bar legend">
+          <label
+            ><b class="swatch gap"></b
+            ><select id="pMetric" aria-label="Curve metric">
+              <option value="tv">Distribution gap (TV)</option>
+              <option value="flip">P(different token)</option>
+            </select></label
+          >
+          <span><b class="swatch changed"></b>Different token</span>
+          <span><b class="swatch matched"></b>Same token</span>
+          <span id="pEnding" class="push"></span>
+        </div>
+      </section>
+      <div class="bar story">
+        <div id="pSummary"></div>
+        <button id="pEvent" class="link push"></button>
+      </div>
+    </div>
+    <div class="bottom">
+      <section id="pMapBox">
+        <div class="bar">
+          <h2>Fork map</h2>
+          <button class="link push" id="pScan">Scan all tokens</button>
+        </div>
+        <div class="desc" id="pMapInfo"></div>
+        <div id="pMapWrap">
+          <canvas
+            id="pMap"
+            aria-label="Columns are fork tokens. Rows show the offset after each switch. Use the fork selector or click a cell."
+          ></canvas>
+        </div>
+        <div id="pRead" class="desc"></div>
+      </section>
+      <section id="pMicro">
+        <div class="bar">
+          <h2 id="pHeadline">Token evidence</h2>
+          <button id="pShift" class="link push" hidden>Fork here</button
+          ><button class="link" id="pInspect">All candidates</button>
+        </div>
+        <div class="desc" id="pStat"></div>
+        <div id="pCandidates"></div>
+      </section>
+    </div>
+    <div id="pFoot" class="bar">
+      <span>Aligned by generated position. A matching token can follow different histories.</span
+      ><span class="push">wmtrace 0.6.0</span>
+    </div>
+  </main>
+  <dialog id="pModal">
+    <div class="bar">
+      <h2 id="pTitle"></h2>
+      <button class="link push" id="pClose" aria-label="Close">✕</button>
+    </div>
+    <div id="pBody"></div>
+  </dialog>
+</div>

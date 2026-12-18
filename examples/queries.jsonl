@@ -1,0 +1,12 @@
+{"id":"panel","tool":"overview","arguments":{}}
+{"id":"observed","tool":"point","arguments":{"target":"gamma","lag":12,"limit":2}}
+{"id":"find","tool":"search","arguments":{"target":"gamma","event":"resplit","min_gap":10,"limit":1}}
+{"id":"challenge","tool":"witness","arguments":{"target":"gamma","claim":"identical_distribution_absorbs","limit":1}}
+{"id":"matched","tool":"trial","arguments":{"trial":106,"lag":2,"study_id":"f8bb8abcadef80ba5ff53f7292c6d4c6a5f38ff109398fc91956e31c47768923"}}
+{"id":"split","tool":"trial","arguments":{"trial":106,"lag":12,"top":2,"study_id":"f8bb8abcadef80ba5ff53f7292c6d4c6a5f38ff109398fc91956e31c47768923"}}
+{"id":"law","tool":"atlas","arguments":{"trial":106,"mode":"shared","lag":12,"limit":2,"study_id":"f8bb8abcadef80ba5ff53f7292c6d4c6a5f38ff109398fc91956e31c47768923"}}
+{"id":"counterfactual","tool":"atlas","arguments":{"trial":106,"pair":[13685,5634],"lag":12,"study_id":"f8bb8abcadef80ba5ff53f7292c6d4c6a5f38ff109398fc91956e31c47768923"}}
+{"id":"range","tool":"transport","arguments":{"trial":106,"study_id":"f8bb8abcadef80ba5ff53f7292c6d4c6a5f38ff109398fc91956e31c47768923"}}
+{"id":"integrate","tool":"integrated","arguments":{"target":"gamma","reference":"kgw","seed":3986463,"cluster":"prompt","lag":12,"limit":2}}
+{"id":"sensitivity","tool":"influence","arguments":{"target":"kgw","reference":"unigram","cluster":"prompt","lag":12,"limit":1}}
+{"id":"budget","tool":"preflight","arguments":{"plan":{"models":["smol-135m"],"prompts":["Describe the first snow."],"seeds":[17,31],"positions":[0,2],"source":"plain","targets":["kgw","gamma"],"horizon":5,"sampling":{"temperature":0.9,"top_k":20,"top_p":0.95}}}}

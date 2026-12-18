@@ -1,0 +1,47 @@
+{
+  "report_sha256": "2a0cdeb3290ae366cedb9f61d4a5c48216da24252dae92d8bd3944f8159dd1e9",
+  "algorithms": [
+    "plain",
+    "kgw",
+    "unigram",
+    "gamma",
+    "adaptive"
+  ],
+  "source_matches": {
+    "plain": true,
+    "kgw": true,
+    "unigram": true,
+    "gamma": true,
+    "adaptive": true
+  },
+  "models": {
+    "smol-135m": {
+      "paths": 5,
+      "generated_tokens": 240,
+      "distinct_frames": 227,
+      "stored_decisions": 1135,
+      "full_noise_fields": 48,
+      "full_vocab_checks_including_revisits": 1200,
+      "candidate_rows_including_revisits": 48000,
+      "distinct_step_token_draws": 15678
+    },
+    "smol-360m": {
+      "paths": 5,
+      "generated_tokens": 240,
+      "distinct_frames": 232,
+      "stored_decisions": 1160,
+      "full_noise_fields": 48,
+      "full_vocab_checks_including_revisits": 1200,
+      "candidate_rows_including_revisits": 48000,
+      "distinct_step_token_draws": 15846
+    }
+  },
+  "cross_model_shared_noise_fields": 48,
+  "cross_model_shared_step_token_draws": 3369,
+  "max_absolute_error": {
+    "raw": 0.0,
+    "marked": 0.0,
+    "gumbel": 0.0,
+    "probability": 3.3306690738754696e-16
+  }
+}

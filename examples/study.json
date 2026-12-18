@@ -1,0 +1,48 @@
+{
+  "models": [
+    "smol-135m",
+    "smol-360m"
+  ],
+  "prompts": [
+    "Write a short, vivid story. A radio astronomer hears a message from a star that went dark a hundred years ago. Begin with the message.",
+    "Describe the smell and sound of a bakery opening before sunrise. Write a single paragraph.",
+    "Explain to a curious child why the Moon looks different from one night to the next.",
+    "Write a Python function that returns the first repeated integer in a list. Include one example call.",
+    "Give step-by-step directions for folding a paper airplane, starting with a sheet of paper.",
+    "Continue the sequence by spelling out the next numbers in English, separated by commas. One, two, three,"
+  ],
+  "seeds": [
+    3986463,
+    3936764,
+    9774660,
+    8724796,
+    8365001,
+    5937555,
+    7486076,
+    7901960,
+    5258789,
+    3949861,
+    8149478,
+    1150323,
+    3195601,
+    3664869,
+    7609339,
+    4427413
+  ],
+  "source": "plain",
+  "targets": [
+    "kgw",
+    "unigram",
+    "gamma",
+    "adaptive"
+  ],
+  "positions": [
+    3
+  ],
+  "horizon": 24,
+  "sampling": {
+    "temperature": 0.9,
+    "top_k": 20,
+    "top_p": 0.95
+  }
+}

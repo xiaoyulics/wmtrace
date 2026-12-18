@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "elsewhen": {
+      "command": "elsewhen",
+      "args": ["agent", "--mcp"]
+    }
+  }
+}

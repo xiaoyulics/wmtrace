@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wmtrace": {
+      "command": "wmtrace",
+      "args": ["agent", "--mcp"]
+    }
+  }
+}

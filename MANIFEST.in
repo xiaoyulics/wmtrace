@@ -1,0 +1,7 @@
+include NOTICE.md CONTRIBUTING.md
+recursive-include examples *.py *.json *.jsonl *.pbs
+recursive-include tests *.py *.cjs
+recursive-include docs *.md *.png *.json
+
+include README.zh-CN.md CITATION.cff
+recursive-include docs *.svg

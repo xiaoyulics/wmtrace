@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>wmtrace · Watermark replay</title>
+<style>
+*{box-sizing:border-box} :root{--paper:#f7f8f6;--ink:#142b34;--sub:#52636a;--edge:#dbe1e0;--green:#007961;--bright:#00aa86;--mist:#dcf5ec;--orange:#bd4a22;--sun:#f27a4c;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+body{background:var(--paper);margin:0;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;accent-color:var(--green)}
+button{cursor:pointer;background:none;border:1px solid #cad4d2;padding:7px 13px;font-size:13px;font-weight:550;border-radius:7px;transition:background .12s,border-color .12s}
+button:hover{border-color:var(--green);color:var(--green)}button:focus-visible,select:focus-visible{outline:3px solid #ffc39f;outline-offset:1px}
+button[aria-pressed=true],.dark,.dark:hover{background:var(--ink);color:white;border-color:var(--ink)}.dark:hover{background:var(--green)}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{letter-spacing:-1.2px;font-size:clamp(25px,3vw,36px);line-height:1.25}h2{font-size:17px;font-weight:650;letter-spacing:-.35px}
+main,.nav{max-width:1180px;width:94%;margin:auto}header{background:white;border-bottom:1px solid var(--edge)}
+.nav,.row,.between,.legend,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.between{justify-content:space-between}.nav{min-height:68px;gap:28px}
+nav{align-self:stretch;flex:1;gap:26px}nav button{font-size:14px;align-self:stretch;border:0;border-radius:0;border-bottom:3px solid transparent;padding:5px 2px 2px;color:var(--sub)}nav button[aria-pressed=true]{color:var(--green);background:none;border-color:var(--green)}
+.brand{font-weight:760;font-size:24px;letter-spacing:-1.25px;gap:9px;margin-right:10px}#lang{font-size:12px;border:0}#save{display:flex;align-items:center;gap:7px}.lead{margin:29px 0 20px;gap:15px}.lead p{font-size:14px;margin-top:7px;color:var(--sub)}.tag,.eyebrow,code{font:12px/1.5 var(--mono);color:var(--sub)}.eyebrow{font-size:11px;font-weight:600;letter-spacing:1.25px}
+.grid{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(325px,1fr);align-items:start;gap:20px}
+.card{min-width:0;background:#fff;border:1px solid var(--edge);border-radius:14px;overflow:hidden;box-shadow:0 2px 3px #22303604}
+.pad{padding:21px 23px}.part+.part{border-top:1px solid var(--edge)}.stack{display:grid;gap:18px;min-width:0}
+.choices{gap:6px}.choices button{padding:5px 10px;font-size:12px}
+#length{width:100%;margin:10px 0 2px;cursor:ew-resize;height:20px}
+#lenout{color:var(--green);font:600 17px var(--mono)}.muted,.legend,.note{font-size:13px;color:var(--sub)}.legend{gap:16px 20px;font-size:12px}.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:2px;display:inline-block;background:var(--green)}.orange{background:var(--sun)}.outline{background:transparent;border:1.5px dashed var(--orange)}.light{background:#9be4cf}
+.liner{display:flex;align-items:center;gap:10px}.liner input{margin:0}label{cursor:pointer}select{font-size:13px;padding:5px 8px;border:1px solid var(--edge);background:white;border-radius:6px}
+#map,#hist{display:block;width:100%;margin-top:12px}#map{cursor:crosshair}#readout{font:12px/1.6 var(--mono);color:var(--sub);min-height:20px;margin:5px 0 15px}
+#tokens{font:18px/1.84 Georgia,serif;margin-top:15px;overflow-wrap:anywhere;white-space:pre-wrap}
+#tokens span{padding:2px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#tokens .hot{background:#b6eddc;color:#074837}#tokens .cold{color:#859296}#tokens .peak{border-bottom:2px solid var(--sun)}#tokens .repeat{text-decoration:line-through;color:#97a4a2}
+#tokens .focus{background:var(--ink);color:white}#tokens .join:before{content:' ';white-space:pre}
+.subtle{background:#f1f7f5}.summary{background:var(--ink);color:#fff;border:0;border-radius:14px}
+.summary .eyebrow{color:#a5d6cb}.big{font:550 50px/1.18 var(--mono);letter-spacing:-2.5px;margin:9px 0;color:#93f3d3}.summary p{font-size:13px;color:#d8e9ea;line-height:1.6}
+.stats{margin-top:17px;padding-top:13px;border-top:1px solid #41616a;color:#d2e4e4;font-size:13px}.stats b{color:white;font:15px var(--mono)}.stats>div+div{margin-top:6px}
+.note{font-size:13px;line-height:1.66}.note b{font-weight:600;color:var(--ink)}.note a,a{color:var(--green);text-underline-offset:3px}
+#hist{margin:8px 0}.eq{font:13px/1.65 var(--mono);color:var(--sub);margin-top:8px;overflow-wrap:anywhere}
+footer{margin:24px 0 32px;border-top:1px solid var(--edge);padding-top:13px;color:var(--sub);font-size:12px}
+.matrix{display:grid;grid-template-columns:74px repeat(3,1fr);gap:6px;align-items:stretch;margin-top:18px}
+.matrix button{font:14px/1.4 var(--mono);padding:9px 2px;position:relative;border:2px solid transparent;border-radius:5px}
+.matrix button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.matrix button[aria-pressed=true]:before{content:"✓";font:bold 12px sans-serif;position:absolute;left:7px;top:calc(50% - 7px)}
+.matrix .axis{color:var(--sub);font-size:12px;background:#f4f6f6}.matrix button:hover{border-color:var(--green)}
+#cellnote{min-height:42px;margin-top:10px}.bar{height:8px;background:#47616a;border-radius:5px;margin:13px 0 16px;overflow:hidden}.bar i{display:block;background:#95efd5;height:100%}
+#rule,#power{width:100%;margin:13px 0 4px}#required{font:550 31px var(--mono);letter-spacing:-1px;margin:9px 0}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.nav{gap:10px}.nav nav{gap:12px}.lead{margin:21px 0 16px}.pad{padding:18px}.stack{gap:15px}}
+@media(max-width:680px){.nav{padding-top:9px}.brand{flex:1}.nav nav{order:3;flex-basis:100%;height:40px;gap:20px}.nav nav button{font-size:13px}.pad{padding:15px}#tokens{font-size:16px}.lead .tag{display:none}.matrix{gap:4px;grid-template-columns:48px repeat(3,1fr)}.matrix button{font-size:11px;padding:12px 0}.matrix .axis{font-size:10px}.matrix button[aria-pressed=true]:before{font-size:9px;left:1px;top:0}.big{font-size:41px}.legend{gap:8px 12px}.choices{gap:4px}.choices button{padding:7px 8px}.grid{gap:14px}main,.nav{width:94%}#save{font-size:12px;padding:7px 9px}}
+
+.comparebar{height:6px;background:#edf0ef;border-radius:3px;overflow:hidden;margin:5px 0 9px}
+.comparebar i{display:block;background:#008269;height:100%}
+#compare b{font:600 14px var(--mono)}
+#save:disabled{opacity:.5;cursor:default}
+@media(max-width:900px){.grid>.stack{display:contents}.grid>.card{order:2}.grid .summary{order:1}.grid .stack>.card{order:3}.summary{padding:16px}.summary .big{font-size:34px;margin:4px 0}.summary .stats{margin-top:9px;padding-top:9px}}
+</style></head>
+<body>
+<header><div class="nav">
+<div class="brand row"><svg width="35" height="34" viewBox="0 0 36 34" aria-hidden="true"><g fill="none" stroke="#007961" stroke-width="3.5" stroke-linecap="round"><path d="M3 12v10M9 7v21M15 14v8M21 4v25M27 11v12M33 14v6"/></g></svg>wmtrace</div>
+<nav><button id="tab0" aria-pressed="true" data-t="01　Signal replay|01　信号回放"></button><button id="tab1" aria-pressed="false" data-t="02　Key audit|02　密钥审计"></button></nav>
+<button id="lang">中文</button>
+<button id="save" class="dark"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1v10m-4-4 4 4 4-4M2 11v3h12v-3"/></svg><span id="saveTitle"></span></button>
+</div></header>
+<main>
+<section id="lab">
+<div class="between lead"><div><h1 id="headline"></h1><p id="dek"></p></div><div class="tag" id="model"></div></div>
+<div class="grid">
+<div class="card">
+<div id="stitch" class="part pad">
+<div class="between"><div class="row"><h2 data-t="Marked tokens inserted|插入水印片段"></h2><output for="length" id="lenout"></output></div>
+<div id="presets" class="row choices"><button data-q="0" data-t="Clean|无水印"></button><button data-q="19" data-t="1 sentence|一句"></button><button data-q="46" data-t="2 sentences|两句"></button><button data-q="-1" data-t="Marked only|纯水印"></button></div></div>
+<input type="range" min="0" max="128" value="19" id="length" aria-label="Inserted token count">
+<div class="between muted"><span>0</span><span id="seam"></span><span>128</span></div></div>
+<div class="part pad">
+<div class="between"><h2 data-t="Window scan|窗口扫描"></h2><div class="row">
+<label class="liner muted"><input id="dedup" type="checkbox"><span data-t="Deduplicate|去重复 n-gram"></span></label>
+<select id="width" aria-label="Window widths"></select></div></div>
+<svg id="map" role="img" aria-label="Window scores by width and center"></svg>
+<div id="readout"></div>
+<div class="between"><div class="legend"><span><i class="dot"></i><b data-t="Score|得分"></b></span><span id="truth"><i class="dot light"></i><b data-t="True insert|真实插入区"></b></span><span><i class="dot outline"></i><b data-t="Peak window|最高分窗口"></b></span></div><span class="tag" id="wins"></span></div>
+</div>
+<div class="part pad">
+<div class="between"><h2 data-t="Token evidence|逐 token 证据"></h2><span id="hits" class="tag"></span></div>
+<div id="tokens"></div>
+<div class="note" id="tokenHint" style="margin-top:12px"></div>
+</div></div>
+<aside class="stack">
+<div class="summary pad" aria-live="polite">
+<div class="eyebrow" data-t="FULL SEARCH · TAIL RANK|完整搜索 · 上尾排名比例"></div>
+<div class="big" id="rank"></div>
+<p id="fraction"></p>
+<div class="stats"><div class="between"><span data-t="Winner only · post-selection|仅看选中窗口 · 有选择偏差"></span><b id="fixed"></b></div><div class="between"><span data-t="Whole document alone|仅看整篇"></span><b id="whole"></b></div></div>
+</div>
+<div class="card">
+<div class="part pad"><div class="between"><h2 data-t="Reference distribution|对照密钥的最高分分布"></h2><span class="tag" id="peak"></span></div>
+<svg id="hist" role="img" aria-label="Histogram of control maxima and candidate score"></svg>
+<div class="legend"><span><i class="dot"></i><b data-t="Control maxima|对照最高分"></b></span><span><i class="dot orange"></i><b data-t="Candidate|目标得分"></b></span></div></div>
+<div class="part pad"><h2 data-t="Why rescan?|为什么要重扫？"></h2><p id="story" class="note" style="margin-top:8px"></p></div>
+<div class="part pad subtle note" id="caution"></div>
+</div>
+</aside></div>
+</section>
+<section id="audit" hidden>
+<div class="between lead"><div><h1 data-t="One threshold, ten keys|同一阈值，十把密钥"></h1>
+<p data-t="Select cells to flag an output if any selected test fires. Count each output once at the original threshold.|点击格子组合规则。沿用原阈值，选中测试任意一项命中即标记该文本。每篇只计一次。"></p></div><div class="tag">KGW · selfhash v1 · z &gt; Φ⁻¹(0.99)*</div></div>
+<div class="grid"><div class="card">
+<div class="part pad">
+<div class="between"><h2 data-t="Empirical false-positive rates|实测误报率"></h2>
+<div class="row choices"><button id="single" data-t="Key 03 × 512|密钥 03 × 512"></button><button id="column" data-t="All × 512|所有密钥 × 512"></button><button id="all" data-t="Select all|全选"></button><button id="clear" data-t="Clear|清空"></button></div></div>
+<div id="matrix" class="matrix"></div><div class="note" id="cellnote"></div>
+<div class="between legend"><span data-t="Columns = prefix length in tokens|列为前缀 token 数"></span><span data-t="✓ Included in rule|✓ 纳入判定规则"></span></div></div>
+<div class="part pad note"><p id="source"></p><p style="margin-top:8px"><a id="ref" rel="noreferrer" target="_blank">Nisaharan Genhatharan (2026)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer" target="_blank">CC BY-SA 4.0</a></p></div>
+</div>
+<aside class="stack">
+<div class="summary pad" aria-live="polite"><div class="eyebrow" data-t="ANY SELECTED TEST · OBSERVED FPR|任一测试命中 · 实测误报率"></div><div class="big" id="any"></div><div class="bar"><i id="bar"></i></div><p id="flags"></p><div class="stats"><div class="between"><span data-t="Selected tests|选中测试"></span><b id="number"></b></div><div class="between"><span data-t="Single-test nominal FPR|单次测试名义误报率"></span><b>1%</b></div></div></div>
+<div class="card"><div class="part pad">
+<h2 data-t="What should we calibrate?|阈值该怎样校准？"></h2>
+<div style="margin:8px 0 14px" class="note" data-t="Same selection, three rules. Fit on 5,000 outputs, count false positives on the other 5,000.|对选中组合，用 5,000 篇拟合阈值，在其余 5,000 篇上比较误报率。"></div>
+<div id="compare"></div>
+<div class="note" id="newcut" style="margin-top:12px"></div>
+<p class="note" style="margin-top:10px" data-t="Exploratory only. Repeated selection reuses the same data. These negatives cannot measure detection power.|选不同组合会反复查看同一批结果，仅供探索。这里只含负样本，无法衡量检出率。"></p>
+</div>
+<div class="part pad subtle"><h2 data-t="How much data is enough?|零误报需要多少样本？"></h2>
+<div class="between note" style="margin-top:15px"><label for="power" data-t="Target FPR|目标误报率"></label><b id="target"></b></div>
+<input id="power" type="range" min="1" max="6" value="5">
+<div id="required"></div><p class="note" data-t="Independent negatives needed if none trigger. One frozen rule, 95% one-sided binomial upper bound. This calculation is separate from the matrix.|以上为零次误报时所需的独立负样本数。按一条预先固定的规则和单侧 95% 二项上界计算，与左侧矩阵无关。"></p></div></div></aside>
+</div></section>
+<footer class="between"><span>Elsewhen　/　Watermark Lab</span><span data-t="Computed locally · Exploratory evidence only · No authorship inference|本地计算 · 仅供研究探索 · 不用于作者身份判定"></span></footer>
+</main>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+__SCRIPT__
+</script></body></html>

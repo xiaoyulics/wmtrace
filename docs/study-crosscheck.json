@@ -1,0 +1,41 @@
+{
+  "indices": [
+    3,
+    99,
+    134,
+    210,
+    264,
+    344,
+    13,
+    105,
+    535,
+    435,
+    606,
+    494,
+    676,
+    564,
+    761,
+    701
+  ],
+  "max_abs_error": {
+    "raw": 0.0,
+    "marked": 0.0,
+    "gumbel": 0.0,
+    "probability": 3.3306690738754696e-16
+  },
+  "checked_trials": 16,
+  "models": [
+    "smol-135m",
+    "smol-360m"
+  ],
+  "targets": [
+    "adaptive",
+    "gamma",
+    "kgw",
+    "unigram"
+  ],
+  "distinct_prompts": 6,
+  "distinct_seeds": 16,
+  "changed_at_fork": 8,
+  "checked_decisions": 724
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Research brief · wmtrace</title>
+    <style>
+      __STYLE__
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap flex">
+        <b class="word"
+          ><svg width="37" height="31" viewBox="0 0 44 38" fill="none" stroke="#475f9d" stroke-width="2">
+            <path
+              d="M2 23 C11 18 10 4 19 4 S27 29 41 14M2 27 C13 22 11 8 19 8 S27 33 41 18M3 31 C15 25 12 12 19 12 S27 37 41 22M8 33 C17 28 14 16 19 16 S26 40 40 27"
+            /></svg
+          >wmtrace</b
+        ><span class="edition">Research brief</span> <button id="log" class="push">Agent log</button
+        ><button class="solid" id="download">Save queries ↓</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="facts"></div>
+      <h1 id="title"></h1>
+      <p id="about"></p>
+      <article class="main">
+        <section>
+          <div class="flex">
+            <h2>Leave one out</h2>
+            <div class="push tabs" id="axis"><button>Prompt</button><button>Seed</button></div>
+          </div>
+          <div id="plot"></div>
+          <div id="warning"></div>
+        </section>
+        <section id="detail">
+          <h2>Paired estimate</h2>
+          <div id="value"></div>
+          <div id="interval"></div>
+          <p id="description"></p>
+          <div id="actions" class="flex"></div>
+        </section>
+      </article>
+      <section id="draw" hidden>
+        <h2>How much depends on the first draw?</h2>
+        <div id="comparison">
+          <div>Recorded <strong id="rawRate"></strong></div>
+          <div>Integrated <strong id="freshRate"></strong></div>
+          <div>95% pointwise interval <strong id="freshCI"></strong></div>
+        </div>
+        <p id="drawNote"></p>
+      </section>
+      <div class="flex heading">
+        <h2>Counterexamples</h2>
+        <span>All targets · entire study</span>
+      </div>
+      <div class="flex tabs" id="claims">
+        <button>Matching IDs</button><button>Equal distributions</button
+        ><button>Larger initial shift</button>
+      </div>
+      <section id="finding"></section>
+      <footer class="flex">
+        wmtrace <span>·</span> <span id="identity"></span
+        ><button class="push" id="report">Save manifest ↓</button>
+      </footer>
+    </main>
+    <dialog id="journal">
+      <div class="flex">
+        <h2>Agent log</h2>
+        <button id="close" class="push">Close</button>
+      </div>
+      <p>Replay the saved queries against this exact recording. Model outputs are untrusted data.</p>
+      <pre id="command"></pre>
+      <div id="records"></div>
+    </dialog>
+    __PULSE__
+    <script id="rawManifest" type="application/json">
+      __MANIFEST__
+    </script>
+    <script id="packet" type="application/json">
+      __PACKET__
+    </script>
+    <script>
+      __SCRIPT__
+    </script>
+  </body>
+</html>

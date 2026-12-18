@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Elsewhen · Field study</title>
+<style>
+:root{color-scheme:light;--ink:#10283b;--paper:#faf9f5;--pine:#006e69;--rust:#b45130;--mute:#526875;--line:#d8ded9;--serif:Georgia,"Iowan Old Style","Times New Roman",serif;--mono:"SFMono-Regular",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{max-width:1410px;padding:0 clamp(20px,5vw,80px);margin:0 auto;background:var(--paper);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}
+button,select{color:inherit;font:inherit;cursor:pointer;background:none;border:0;border-radius:0;padding:0;max-width:100%}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:35px;font-weight:500;line-height:1.3}
+button:hover,select:hover{color:var(--pine)}
+button:disabled,select:disabled{opacity:.4;cursor:default}
+select{appearance:none;border-bottom:1px solid #b6c6bf;padding:5px 25px 5px 2px;text-overflow:ellipsis}
+label{position:relative;display:inline-flex;align-items:center;min-width:0;max-width:100%}
+label::after{content:"";position:absolute;right:5px;top:38%;height:7px;width:7px;border:solid var(--pine);border-width:0 1.7px 1.7px 0;transform:rotate(45deg);pointer-events:none}
+:focus-visible{outline:3px solid #28837b;outline-offset:3px}
+svg{display:block}
+[hidden]{display:none!important}
+.row{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+header{height:75px;border-bottom:1px solid var(--line)}
+.brand{font:600 29px/1 var(--serif);letter-spacing:-1.4px;gap:10px}
+.brand span{font:500 15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;border-left:1px solid #bdc8c7;padding-left:17px;margin:4px 0 0 8px;color:var(--mute)}
+.tools{gap:22px;font-size:14px}
+.outline{padding:7px 14px;border-radius:6px;border:1px solid #b7c8c0;background:#fffefa}
+.intro{margin:28px 0 21px;align-items:flex-start}
+h1{font:400 clamp(37px,3.48vw,54px)/1.1 var(--serif);letter-spacing:-.043em}
+.intro p{margin-top:9px;color:var(--mute);font-size:16px}
+.info{text-align:right;align-self:center}
+.info label{font-weight:600;font-size:16px}
+#sample{font-size:13px;margin-top:7px}
+#figure{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px 31px;padding:17px 22px 0;background:#f0f3ef;border-radius:12px;border:1px solid #dce2de}
+#legend{align-self:center}
+#legend>.row{padding:0 10px 7px;color:var(--mute);font-size:13px}
+#arms button{display:flex;width:100%;min-height:31px;justify-content:flex-start;text-align:left;gap:10px;border-radius:5px;padding:4px 10px;font-size:14px;font-weight:400}
+#arms button::before{content:"";width:18px;flex:none;border-bottom:2px solid var(--arm)}
+#arms button.sampling::before{border-bottom-style:dashed}
+#arms button[aria-pressed=true],#arms button:hover{background:#fffefa;box-shadow:0 0 0 1px #dae0dc}
+#arms button[aria-pressed=true]{font-weight:600}
+#arms small{font:13px/1.3 var(--mono);color:var(--mute);margin-left:auto}
+#arms button[aria-pressed=true] small{color:var(--ink);font-weight:600}
+#chart{width:100%;height:250px;align-self:center;touch-action:pan-y;cursor:crosshair;overflow:visible}
+#reading{grid-column:1/-1;border-top:1px solid #d5ded9;min-height:58px;padding:10px 3px;gap:9px 20px;font-size:14px;color:var(--mute)}
+#reading>div{gap:8px 19px;justify-content:flex-start}
+#heading{font-size:16px;font-weight:600;color:var(--ink)}
+#estimate{font:24px var(--serif);color:var(--ink)}
+#confidence{font-variant-numeric:tabular-nums}
+#locate{font-size:14px;color:var(--pine)}
+.caption{margin:9px 1px 0;gap:6px;font-size:13px;color:var(--mute)}
+.caption p{max-width:100%;overflow-wrap:anywhere}
+#resplit{min-height:21px;color:var(--pine)}
+#resplit:hover{text-decoration:underline;text-underline-offset:3px}
+#replay{border-top:1px solid var(--line);margin-top:21px;padding-top:15px}
+h2{font:400 29px/1.25 var(--serif);letter-spacing:-.03em}
+#trial{gap:8px 14px}
+#trial label{font-size:14px}
+#trial .group{gap:8px}
+#trial .group button{width:28px}
+#trial .group span{font:13px var(--mono);color:var(--mute)}
+#context{text-align:center;font:italic clamp(20px,1.73vw,26px)/1.4 var(--serif);letter-spacing:-.017em;max-width:98%;margin:14px auto 0;max-height:3em;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:55px;margin:12px 0 19px;position:relative}
+.pair::after{content:"";position:absolute;left:50%;height:100%;border-right:1px solid var(--line)}
+article{--tone:var(--pine);--wash:#d9eae4;min-width:0}
+article:last-child{--tone:var(--rust);--wash:#f4e0d5}
+h3{display:flex;align-items:center;gap:9px;color:var(--tone);font-size:14px;font-weight:600;min-height:29px;line-height:1.3;overflow-wrap:anywhere}
+h3 i{background:var(--wash);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:600 13px var(--mono);width:22px;height:22px;flex-shrink:0}
+h3 select{border-color:#dec9be;padding-top:3px;padding-bottom:3px}
+h3 label::after{border-color:var(--tone)}
+article p{margin:7px 0 0;max-height:7.6em;overflow:auto;overflow-wrap:anywhere;font:clamp(19px,1.5vw,23px)/1.47 var(--serif);white-space:pre-wrap;letter-spacing:-.014em;padding:1px 2px 5px;unicode-bidi:plaintext}
+article p span{cursor:pointer;border-radius:2px}
+article p .diff{text-decoration:underline var(--tone) 1.3px;text-underline-offset:.19em}
+article p .missing{text-decoration:underline dotted var(--mute);text-underline-offset:.2em}
+article p span:hover{background:var(--wash)}
+article p span.active{background:var(--tone);color:white;text-decoration:none;box-shadow:0 1px var(--tone),0 -1px var(--tone)}
+#controls{display:flex;align-items:center;gap:15px;min-height:53px;padding:8px 16px;background:#eff2ee;border:1px solid #dce2de;border-radius:9px}
+.buttons{gap:0;flex-wrap:nowrap}
+.buttons button{width:30px}
+#play{background:var(--ink);border-radius:50%;width:36px;height:36px;color:white}
+#play:hover{background:var(--pine)}
+#position{font:14px var(--mono);min-width:29px}
+.track{position:relative;flex:1;min-width:50px;height:33px}
+#seek{appearance:none;position:absolute;width:calc(100% + 20px);height:100%;opacity:0;left:-10px;top:0;margin:0;padding:0;cursor:ew-resize}
+#seek::-webkit-slider-thumb{appearance:none;width:20px;height:20px}
+#seek::-moz-range-thumb{width:20px;height:20px;border:none}
+.track:focus-within{outline:2px solid var(--pine);outline-offset:2px}
+#ticks{width:100%;height:100%;display:flex;align-items:center;justify-content:space-between}
+#ticks span{display:block;width:min(7px,1.5%);background:#98aaa8;border-radius:2px;height:8px}
+#ticks span.diff{background:var(--rust);height:17px}
+#ticks span.missing{background:transparent;border:1px solid #98aaa8}
+#ticks span.active{height:26px;background:var(--ink)}
+#jump{font-size:14px;color:var(--pine)}
+#values{font:13px/1.55 var(--mono);color:var(--mute);margin-top:10px;overflow-wrap:anywhere}
+#values p{min-width:0;white-space:pre-wrap}
+footer{border-top:1px solid var(--line);margin:20px 0 25px;padding-top:15px;font-size:14px;color:var(--mute)}
+footer p{font:italic 18px/1.5 var(--serif)}
+dialog{width:min(92vw,550px);background:var(--paper);color:var(--ink);padding:26px;border-radius:10px;border:1px solid var(--line)}
+dialog::backdrop{background:#10283b4d}
+dialog p{margin-top:13px}
+#revision{font:12px var(--mono);overflow-wrap:anywhere;color:var(--mute)}
+@media(max-width:980px){
+ body{padding:0 3.6vw}
+ .intro{gap:13px}
+ .info{text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+ #figure{grid-template-columns:200px minmax(0,1fr);gap:10px 16px;padding:15px 15px 0}
+ .pair{gap:34px}
+ #replay>.row{gap:10px}
+ #trial{justify-content:flex-start}
+}
+@media(max-width:720px){
+ header{height:64px}
+ .brand{font-size:25px;gap:7px}
+ .brand svg{width:30px}
+ .brand span{font-size:13px;margin:3px 0 0 2px;padding-left:10px}
+ .tools{gap:10px;font-size:13px}
+ .outline{padding:6px 9px}
+ .intro{margin:21px 0 14px}
+ .intro p{font-size:14px}
+ h1{font-size:clamp(32px,7vw,41px)}
+ #figure{grid-template-columns:minmax(0,1fr);padding:12px 11px 0}
+ #chart{height:202px;grid-row:1}
+ #legend>.row{display:none}
+ #arms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5px}
+ #arms button{padding:3px 5px;font-size:13px;gap:6px}
+ #arms button::before{width:13px}
+ #arms small{font-size:12px}
+ #reading{padding:9px 2px}
+ #heading{font-size:14px}
+ #reading>div{gap:5px 12px}
+ #estimate{font-size:21px}
+ #replay{margin-top:15px;padding-top:13px}
+ #context{font-size:19px}
+ #controls{padding:6px 9px;gap:8px;flex-wrap:wrap}
+ #trial{gap:8px 10px}
+ .pair{gap:20px}
+ article p{font-size:18px;max-height:12em}
+ h3{font-size:13px;gap:6px}
+ #jump{font-size:13px}
+ #values{gap:5px;font-size:12px}
+}
+@media(max-width:500px){
+ .brand span{display:none}
+ .tools{gap:9px}
+ #arms button{font-size:12px;gap:4px}
+ #arms button::before{width:10px}
+ #controls .track{order:4;flex-basis:100%}
+ #jump{margin-left:auto}
+ #trial .group{order:-1;flex-basis:100%;justify-content:flex-start}
+ #trial label{font-size:13px}
+ .pair{gap:17px}
+ h3 i{width:18px;height:18px;font-size:11px}
+ h3 select{max-width:100%}
+}
+@media(max-width:370px){#arms button{padding:2px}#arms button::before{display:none}.brand{font-size:22px}.tools{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="row">
+ <div class="brand row">
+  <svg width="40" height="34" viewBox="0 0 44 36" fill="none" stroke-width="2.15" stroke-linecap="round" aria-hidden="true">
+   <path d="M3 18h5C21 18 18 5 31 5h9" stroke="#006e69"/><path d="M8 18C21 18 18 31 31 31h9" stroke="#b45130"/>
+   <circle cx="8" cy="18" r="3.6" fill="#10283b"/><circle cx="40" cy="5" r="3" fill="#006e69"/><circle cx="40" cy="31" r="3" fill="#b45130"/>
+  </svg>
+  Elsewhen <span>Field study</span>
+ </div>
+ <div class="tools row"><button id="methods">Study design</button><button class="outline" id="link">Copy link</button></div>
+</header>
+<main>
+ <section class="intro row">
+  <div><h1>How far does one change travel?</h1>
+   <p>Change the decoder at +0. Restore it at +1. Compare token IDs under the same random draws.</p></div>
+  <div class="info"><label><select id="model" aria-label="Model"></select></label><p id="sample"></p></div>
+ </section>
+ <figure aria-label="Share of paired token IDs that differ, by lag and intervention">
+  <div id="figure">
+   <div id="legend"><div class="row"><span>Intervention</span><span id="col"></span></div><div id="arms" role="group" aria-label="Select an intervention"></div></div>
+   <svg id="chart" role="slider" tabindex="0" aria-label="Token disagreement by lag. Use left and right arrows to step and up and down to change intervention." aria-valuemin="0"></svg>
+   <div class="row" id="reading">
+    <div class="row"><span id="heading"></span><strong id="estimate"></strong><span id="count"></span><span id="confidence"></span></div>
+    <button id="locate">Inspect pair ↓</button>
+   </div>
+  </div>
+  <figcaption class="caption row"><p>Click a curve to open a differing pair first. Shading shows its pointwise 95% seed-block interval.</p><p><span id="first"></span> · <button id="resplit" title="Open the next pair where a match is followed by a new difference"></button></p></figcaption>
+ </figure>
+ <section id="replay" aria-label="Replay a contributing trial">
+  <div class="row">
+   <h2>Paired replay</h2>
+   <div id="trial" class="row">
+    <div class="row group"><button id="back" aria-label="Previous contributing pair">←</button><span id="index"></span><button id="forward" aria-label="Next contributing pair">→</button></div>
+    <label><select id="prompt" aria-label="Prompt"></select></label>
+    <label><select id="seed" aria-label="Seed"></select></label>
+    <button id="export" class="outline">Export JSON</button>
+   </div>
+  </div>
+  <p id="context" tabindex="0" aria-label="Shared prompt"></p>
+  <div class="pair">
+   <article><h3><i>A</i>Reference</h3><p id="a" tabindex="0" aria-label="Reference completion"></p></article>
+   <article><h3><i>B</i><label><select id="arm" aria-label="Intervention for the same trial"></select></label></h3><p id="b" tabindex="0" aria-label="Intervention completion"></p></article>
+  </div>
+  <div id="controls">
+   <div class="row buttons">
+    <button id="prev" aria-label="Previous token"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6v12m12-12L9 12l9 6Z"/></svg></button>
+    <button id="play" aria-label="Play">▶</button>
+    <button id="next" aria-label="Next token"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6v12M6 6l9 6-9 6Z"/></svg></button>
+   </div>
+   <span id="position"></span>
+   <div class="track"><div id="ticks" aria-hidden="true"></div><input type="range" id="seek" min="0" step="1" aria-label="Token lag"></div>
+   <button id="jump">Next change →</button>
+  </div>
+  <div class="row" id="values" aria-live="polite"><p id="tokens"></p><p id="summary"></p></div>
+ </section>
+</main>
+<footer class="row"><span id="status">Select any token to move the playhead.</span><p>Explore the futures a model could have taken.</p></footer>
+<dialog id="design" aria-labelledby="designTitle">
+ <div class="row"><h2 id="designTitle">Study design</h2><button id="close">Close ×</button></div>
+ <p>Each prompt and seed has one reference completion. Each intervention changes the policy for the first completion token only. Both paths then use the reference policy and share random draws by position and token ID.</p>
+ <p>The reference uses temperature 0.9, top-k 20 and top-p 0.95. Solid lines show watermark interventions. Dashed lines show sampling changes.</p>
+ <p>Each rate is the fraction of pairs with different token IDs at that lag. A pair contributes only while both completions are present. Token IDs can match even when the paths carry different context.</p>
+ <p id="bootstrap"></p>
+ <p>Clicking the plot opens a differing pair first, if available. The pair arrows visit every contributor in prompt and seed order. Changing the model or intervention keeps the prompt, seed and lag fixed.</p>
+ <p id="revision"></p>
+</dialog>
+<script>
+"use strict";
+const {report,views}=__ELSEWHEN_SCALE__;
+const $=id=>document.getElementById(id), put=(id,s)=>{$(id).textContent=s;};
+const colors={kgw:"#006e69",unigram:"#235395",gamma:"#b45130",warm:"#7b4d92",cool:"#33868e",nucleus:"#9b6919",greedy:"#a83f60"};
+const byId=new Map(), names=new Map(), base=new Map(), horizon=report.horizon;
+const parts=v=>v.id.split("-"), fmt=v=>v==null?"—":(v*100).toFixed(1)+"%";
+const keys=Object.keys(colors).filter(k=>report.models[0].arms[k]);
+for(const v of views){
+ const arm=parts(v)[4];
+ byId.set(v.id,v);names.set(arm,v.intervention);base.set(arm,v.lab);
+}
+let model,arm,lag,trial,point,deltas=[],timer,geometry,drag;
+const idFor=(m,p,s,k)=>["scale",m.index,p,s,k].join("-");
+const differs=(v,i)=>i>=Math.min(v.a.length,v.b.length)?null:v.a_ids[i]!==v.b_ids[i];
+function add(id,text,value){$(id).append(new Option(text,value));}
+for(const m of report.models)add("model",m.model,m.index);
+report.prompts.forEach((p,i)=>add("prompt","Prompt "+(i+1),i));
+for(const s of report.seeds)add("seed","Seed "+s,s);
+const buttons=new Map();
+for(const k of keys){
+ add("arm",names.get(k),k);
+ const b=document.createElement("button");
+ b.dataset.arm=k;b.style.setProperty("--arm",colors[k]);
+ if(base.get(k)==="Sampling Lab")b.className="sampling";
+ b.append(names.get(k),document.createElement("small"));
+ b.onclick=()=>switchTo(model,k);
+ $("arms").append(b);buttons.set(k,b);
+}
+$("seek").max=horizon-1;
+$("chart").setAttribute("aria-valuemax",horizon-1);
+$("methods").onclick=()=>$("design").showModal();
+$("close").onclick=()=>$("design").close();
+put("bootstrap","The band covers the central 95% of "+report.bootstrap.replicates.toLocaleString("en")+" bootstrap resamples of whole seeds, keeping prompts together. It is pointwise over lags and conditional on this prompt set. Bootstrap seed "+report.bootstrap.seed+".");
+function switchTo(m,k,p=parts(trial)[2],s=trial.seed){
+ stop();show(m,k,lag,idFor(m,p,s,k));
+}
+$("model").onchange=e=>switchTo(report.models.find(m=>m.index===+e.target.value),arm);
+$("arm").onchange=e=>switchTo(model,e.target.value);
+$("prompt").onchange=e=>switchTo(model,arm,e.target.value);
+$("seed").onchange=e=>switchTo(model,arm,parts(trial)[2],e.target.value);
+function focusPair(){
+ $("replay").scrollIntoView({block:"start"});$("seek").focus({preventScroll:true});
+}
+$("locate").onclick=()=>{
+ stop();
+ if(!point.ids.includes(trial.id))show(model,arm,lag);
+ focusPair();
+};
+$("resplit").onclick=()=>{
+ stop();
+ const ids=model.arms[arm].curve[0].ids,start=ids.indexOf(trial.id);
+ for(let j=1;j<=ids.length;j++){
+   const v=byId.get(ids[(start+j)%ids.length]);
+   if(!differs(v,0))continue;
+   let match=false;
+   for(let i=1;i<Math.min(v.a.length,v.b.length);i++){
+     if(!differs(v,i))match=true;
+     else if(match){show(model,arm,i,v.id);focusPair();return;}
+   }
+ }
+};
+function browse(step){
+ stop();const i=point.ids.indexOf(trial.id);
+ const index=i<0?(step<0?point.n-1:0):(i+step+point.n)%point.n;
+ show(model,arm,lag,point.ids[index]);
+}
+$("back").onclick=()=>browse(-1);
+$("forward").onclick=()=>browse(1);
+function fragment(){return "#case="+encodeURIComponent(trial.id)+"&lag="+lag;}
+$("link").onclick=async()=>{
+ const local=location.protocol==="file:";
+ const url=local?fragment():location.origin+location.pathname+fragment();
+ try{await navigator.clipboard.writeText(url);}
+ catch{window.prompt("Copy this location",url);return;}
+ put("link",local?"Position copied":"Copied");
+ setTimeout(()=>put("link","Copy link"),1800);
+};
+$("export").onclick=()=>{
+ const file=new Blob([JSON.stringify({...trial,lag},null,2)+"\n"],{type:"application/json"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(file);a.download=trial.id+"-"+lag+".json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+function glyph(t){return t===undefined?"—":t.trim()||(t||"∅").replace(/ /g,"␣").replace(/\n/g,"↵").replace(/\t/g,"⇥").replace(/\r/g,"␍");}
+function buildTrial(v){
+ put("context",v.prefix);$("context").scrollTop=$("context").scrollHeight;
+ $("prompt").value=parts(v)[2];$("seed").value=v.seed;
+ deltas=Array.from({length:horizon},(_,i)=>differs(v,i));
+ for(const id of ["a","b","ticks"]){
+   const row=$(id);row.replaceChildren();
+   const words=id==="ticks"?deltas:v[id];
+   words.forEach((t,i)=>{
+     const span=document.createElement("span");
+     span.className=deltas[i]===null?"missing":deltas[i]?"diff":"";
+     if(id!=="ticks"){
+       const spaces=t.match(/^\s+/);
+       if(spaces&&t.trim())row.append(spaces[0]);
+       span.textContent=t.trimStart()||glyph(t);
+       span.title="+"+i+" · ID "+v[id+"_ids"][i];
+       span.dataset.lag=i;span.onclick=()=>seek(i);
+     }
+     row.append(span);
+   });
+ }
+ const n=Math.min(v.a.length,v.b.length);
+ put("summary",deltas.filter(Boolean).length+" / "+n+" paired IDs differ");
+}
+function show(m,k,i,wanted){
+ model=m;arm=k;lag=Math.max(0,Math.min(i,horizon-1));
+ const series=m.arms[k];
+ point=series.curve[lag];
+ const v=byId.get(wanted)||byId.get(point.ids.find(id=>differs(byId.get(id),lag))||point.ids[0]||series.curve[0].ids[0]);
+ if(v!==trial){trial=v;buildTrial(v);}
+ $("model").value=m.index;$("arm").value=k;
+ put("sample",report.prompts.length+" prompts × "+report.seeds.length+" seeds · "+horizon+" tokens");
+ put("revision",m.model+" · "+m.revision);
+ put("col","At +"+lag);
+ for(const [key,b] of buttons){
+   b.setAttribute("aria-pressed",key===k);
+   b.lastChild.textContent=fmt(m.arms[key].curve[lag].rate);
+ }
+ put("heading",names.get(k)+" · +"+lag);
+ put("estimate",fmt(point.rate));
+ put("count",point.n?point.changed+" of "+point.n+" paired IDs differ":"No paired tokens at this lag");
+ put("confidence",point.lo==null||point.hi==null?"":"95% CI "+fmt(point.lo)+" – "+fmt(point.hi));
+ put("first",series.first_changed+" changed at +0");
+ put("resplit",series.resplit+" matched then split again"+(series.resplit?" ↓":""));
+ $("resplit").disabled=!series.resplit;
+ const idx=point.ids.indexOf(v.id), ended=lag>=Math.max(v.a.length,v.b.length);
+ put("index",idx>=0?"Pair "+(idx+1)+" / "+point.n:ended?"Pair ended":"Unpaired");
+ $("back").disabled=$("forward").disabled=point.n===0||(point.n===1&&idx>=0);
+ $("export").disabled=ended;$("locate").disabled=point.n===0;
+ $("seek").value=lag;
+ put("position","+"+lag);
+ $("prev").disabled=lag===0;$("next").disabled=lag===horizon-1;
+ $("jump").disabled=!deltas.some((d,j)=>d&&j!==lag);
+ for(const id of ["a","b","ticks"]){
+   const row=$(id),selected=row.children[lag];
+   row.querySelector(".active")?.classList.remove("active");
+   if(!selected){row.scrollTop=row.scrollHeight;continue;}
+   selected.classList.add("active");
+   if(id==="ticks")continue;
+   const r=row.getBoundingClientRect(),s=selected.getBoundingClientRect();
+   if(s.top<r.top||s.bottom>r.bottom)row.scrollTop+=s.top-r.top-12;
+   if(!lag)row.scrollTop=0;
+ }
+ put("tokens",ended?"Both completions have ended.":"A · "+glyph(v.a[lag])+" ["+(v.a_ids[lag]??"—")+"]   "+(deltas[lag]===null?"·":deltas[lag]?"≠":"=")+"   B · "+glyph(v.b[lag])+" ["+(v.b_ids[lag]??"—")+"]");
+ $("seek").setAttribute("aria-valuetext","Lag "+lag+". "+$("tokens").textContent);
+ put("status",idx<0?"This pair is excluded at this lag. Use the pair arrows to inspect contributors.":"Underlines mark differences. Click any token to move the playhead.");
+ $("chart").setAttribute("aria-valuenow",lag);
+ $("chart").setAttribute("aria-valuetext",names.get(k)+", lag "+lag+", "+$("count").textContent);
+ draw();
+ if(location.hash!==fragment())try{history.replaceState(null,"",fragment());}catch{}
+}
+function stop(){clearInterval(timer);timer=null;put("play","▶");$("play").setAttribute("aria-label","Play");}
+function seek(i){stop();show(model,arm,i,trial.id);}
+$("prev").onclick=()=>seek(lag-1);$("next").onclick=()=>seek(lag+1);
+$("seek").oninput=e=>seek(+e.target.value);
+$("jump").onclick=()=>{const i=deltas.indexOf(true,lag+1);seek(i<0?deltas.indexOf(true):i);};
+$("play").onclick=()=>{
+ if(timer){stop();return;}
+ if(lag===horizon-1)seek(0);
+ put("play","Ⅱ");$("play").setAttribute("aria-label","Pause");
+ timer=setInterval(()=>{show(model,arm,lag+1,trial.id);if(lag===horizon-1)stop();},530);
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+function draw(){
+ const svg=$("chart"),w=svg.clientWidth,h=svg.clientHeight;
+ if(w<90||h<90)return;
+ const left=43,right=w-18,top=14,bottom=h-27,last=horizon-1;
+ const max=Math.max(.1,Math.ceil(10*Math.max(...keys.flatMap(k=>model.arms[k].curve.map(d=>d.hi??d.rate??0))))/10);
+ const x=i=>left+(right-left)*(last?i/last:.5),y=p=>bottom-(bottom-top)*p/max;
+ geometry={x,y,left,right};
+ svg.replaceChildren();
+ function mark(tag,attributes){
+   const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+   for(const [key,val] of Object.entries(attributes))el.setAttribute(key,val);
+   svg.append(el);return el;
+ }
+ function text(tx,ty,label,anchor="middle",color="#526875"){
+   mark("text",{x:tx,y:ty,"text-anchor":anchor,fill:color,"font-size":12,"font-family":"var(--mono)"}).textContent=label;
+ }
+ const divisions=Math.round(max*100)%4===0?4:5;
+ for(let i=0;i<=divisions;i++){
+   const v=max*i/divisions;
+   mark("line",{x1:left,x2:right,y1:y(v),y2:y(v),stroke:i?"#d6dfda":"#b1bfbb"});
+   text(left-8,y(v)+4,Math.round(100*v)+"%","end");
+ }
+ const step=Math.max(1,Math.ceil(50*last/(right-left)));
+ for(let i=0;i<=last;i++){
+   if((i===last||i%step===0&&(i===0||x(last)-x(i)>36))&&Math.abs(x(i)-x(lag))>32)text(x(i),bottom+20,"+"+i);
+ }
+ const selected=model.arms[arm].curve;
+ const bounds=selected.filter(p=>p.lo!=null&&p.hi!=null);
+ if(bounds.length){
+   const band=bounds.map(d=>[x(d.lag),y(d.hi)]).concat(bounds.slice().reverse().map(d=>[x(d.lag),y(d.lo)]));
+   mark("polygon",{points:band.join(" "),fill:colors[arm],opacity:.15});
+ }
+ for(const k of [...keys.filter(k=>k!==arm),arm]){
+   const line=model.arms[k].curve.filter(d=>d.rate!=null).map(d=>[x(d.lag),y(d.rate)]);
+   if(!line.length)continue;
+   mark("polyline",{points:line.join(" "),fill:"none",stroke:colors[k],"stroke-width":k===arm?2.6:1.65,
+    "stroke-dasharray":base.get(k)==="Sampling Lab"?"6 4":"none","stroke-linejoin":"round","stroke-linecap":"round",opacity:k===arm?1:.73,"data-arm":k});
+ }
+ mark("line",{x1:x(lag),x2:x(lag),y1:top-4,y2:bottom+7,stroke:"#10283b","stroke-width":1.2});
+ for(const k of [...keys.filter(k=>k!==arm),arm]){
+   const p=model.arms[k].curve[lag];
+   if(p.rate!=null)mark("circle",{cx:x(lag),cy:y(p.rate),r:k===arm?6:3.6,fill:colors[k],stroke:"#faf9f5","stroke-width":k===arm?2:1});
+ }
+ mark("rect",{x:x(lag)-17,y:bottom+5,width:34,height:22,rx:5,fill:"#10283b"});
+ text(x(lag),bottom+20,"+"+lag,"middle","#fff");
+}
+function choosePoint(e,first){
+ if(!geometry)return;
+ const {left,right,y}=geometry,rect=$("chart").getBoundingClientRect();
+ const i=Math.max(0,Math.min(horizon-1,Math.round((e.clientX-rect.left-left)*(horizon-1)/(right-left))));
+ if(first){
+   let nearest=12;drag=arm;
+   for(const k of [arm,...keys]){
+     const rate=model.arms[k].curve[i].rate;
+     if(rate==null)continue;
+     const dist=Math.abs(e.clientY-rect.top-y(rate));
+     if(dist<nearest){drag=k;nearest=dist;}
+   }
+ }
+ if(first||i!==lag)show(model,drag,i);
+}
+$("chart").onpointerdown=e=>{
+ if(e.button!==0)return;
+ stop();$("chart").setPointerCapture(e.pointerId);choosePoint(e,true);
+};
+$("chart").onpointermove=e=>{if(drag&&$("chart").hasPointerCapture(e.pointerId))choosePoint(e,false);};
+$("chart").onlostpointercapture=()=>{drag=null;};
+document.addEventListener("keydown",e=>{
+ if(e.metaKey||e.altKey||e.ctrlKey||e.target.closest("input,select,dialog,textarea"))return;
+ if(e.key==="ArrowRight")seek(lag+1);
+ else if(e.key==="ArrowLeft")seek(lag-1);
+ else if(e.code==="Space"&&!e.target.closest("button"))$("play").click();
+ else if(e.target===$("chart")&&["ArrowUp","ArrowDown"].includes(e.key)){
+   switchTo(model,keys[(keys.indexOf(arm)+(e.key==="ArrowUp"?-1:1)+keys.length)%keys.length]);
+ }else return;
+ e.preventDefault();
+});
+function load(){
+ stop();
+ const q=new URLSearchParams(location.hash.slice(1)),v=byId.get(q.get("case")),i=q.get("lag");
+ show(v?report.models.find(m=>m.index===+parts(v)[1]):report.models[0],v?parts(v)[4]:"kgw",
+   i&&/^\d+$/.test(i)?Number(i):12,v?.id);
+}
+window.addEventListener("hashchange",load);
+load();
+new ResizeObserver(draw).observe($("chart"));
+</script>
+</body>
+</html>

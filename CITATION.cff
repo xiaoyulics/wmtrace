@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Elsewhen in your research, please cite this version and the methods you evaluated."
+title: "Elsewhen"
+authors:
+  - name: "Elsewhen contributors"
+type: software
+version: 0.1.0
+date-released: 2026-12-18
+repository-code: "https://github.com/xiaoyulics/elsewhen"
+url: "https://github.com/xiaoyulics/elsewhen"
+license: MIT
+abstract: "Explore the futures a model could have taken. A counterfactual experimentation toolkit for paired interventions, replay and analysis."
+keywords:
+  - counterfactuals
+  - language models
+  - watermarking
+  - reproducibility

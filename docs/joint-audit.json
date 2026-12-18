@@ -1,0 +1,87 @@
+{
+  "study_sha256": "f8bb8abcadef80ba5ff53f7292c6d4c6a5f38ff109398fc91956e31c47768923",
+  "checked_trials": 768,
+  "feasible_pairs_across_trials": 24627,
+  "tolerance": 1e-12,
+  "max_abs_error": {
+    "mass": 1.1102230246251565e-16,
+    "row": 2.220446049250313e-16,
+    "column": 2.220446049250313e-16,
+    "mismatch": 2.220446049250313e-16
+  },
+  "min_recorded_pair_mass": 0.00031941005211237784,
+  "simulation": {
+    "numpy": "2.3.5",
+    "generator": "PCG64([seed, trial])",
+    "seed": 61337,
+    "draws_per_trial": 200000,
+    "family_alpha": 1e-06,
+    "events": 1539,
+    "max_event_error_limit": 0.00739045767736395,
+    "examples": [
+      {
+        "trial": 32,
+        "tokens": 9,
+        "positive_pairs": 43,
+        "exact_mismatch": 0.5167144124358425,
+        "empirical_mismatch": 0.51843,
+        "max_pair_error": 0.0014155618709869658,
+        "empirical_tv": 0.004143492094611706
+      },
+      {
+        "trial": 35,
+        "tokens": 8,
+        "positive_pairs": 30,
+        "exact_mismatch": 0.4219671805610736,
+        "empirical_mismatch": 0.42067,
+        "max_pair_error": 0.0007761836771038033,
+        "empirical_tv": 0.00320383842784955
+      },
+      {
+        "trial": 106,
+        "tokens": 13,
+        "positive_pairs": 84,
+        "exact_mismatch": 0.5665439246223251,
+        "empirical_mismatch": 0.564775,
+        "max_pair_error": 0.000947462012078043,
+        "empirical_tv": 0.004786417703382293
+      },
+      {
+        "trial": 381,
+        "tokens": 27,
+        "positive_pairs": 278,
+        "exact_mismatch": 0.6455879012093679,
+        "empirical_mismatch": 0.644695,
+        "max_pair_error": 0.0011264442844469667,
+        "empirical_tv": 0.011644713815609966
+      },
+      {
+        "trial": 429,
+        "tokens": 22,
+        "positive_pairs": 202,
+        "exact_mismatch": 0.5780648556523384,
+        "empirical_mismatch": 0.5767,
+        "max_pair_error": 0.0009675694381894584,
+        "empirical_tv": 0.0074823901738662645
+      },
+      {
+        "trial": 535,
+        "tokens": 1,
+        "positive_pairs": 1,
+        "exact_mismatch": 0.0,
+        "empirical_mismatch": 0.0,
+        "max_pair_error": 0.0,
+        "empirical_tv": 0.0
+      },
+      {
+        "trial": 676,
+        "tokens": 2,
+        "positive_pairs": 2,
+        "exact_mismatch": 0.0,
+        "empirical_mismatch": 0.0,
+        "max_pair_error": 0.0005624568402080865,
+        "empirical_tv": 0.0005624568402080726
+      }
+    ]
+  }
+}

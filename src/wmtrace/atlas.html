@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Fork atlas · wmtrace</title>
+    <style>
+      __STYLE__
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap flex">
+        <div class="word">
+          <svg
+            width="39"
+            height="34"
+            viewBox="0 0 44 38"
+            fill="none"
+            stroke="#445ea2"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path
+              d="M2 23 C11 18 10 4 19 4 S27 29 41 14M2 27 C13 22 11 8 19 8 S27 33 41 18M3 31 C15 25 12 12 19 12 S27 37 41 22M8 33 C17 28 14 16 19 16 S26 40 40 27"
+            /></svg
+          >wmtrace
+        </div>
+        <h1>Fork atlas</h1>
+        <div class="flex push">
+          <button class="subtle" id="guide">Method</button><button id="save">Export cell ↓</button
+          ><button id="browse">Find trial</button
+          ><button class="solid" id="panel" hidden>Across trials</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="loading" role="status">Opening the branch archive…</div>
+      <div id="map" hidden>
+        <div class="top flex">
+          <div>
+            <div id="design" class="minor"></div>
+            <h2>What changes after one draw?</h2>
+          </div>
+          <button class="push" id="resume">Return to trial</button>
+        </div>
+        <div class="flex" id="options">
+          <select aria-label="Target" id="method"></select
+          ><select aria-label="Reference" id="against"></select
+          ><select aria-label="Model" id="model"></select>
+          <select aria-label="Shared field" id="couple">
+            <option value="shared">Shared Gumbels</option>
+            <option value="maximal">Maximal agreement</option>
+            <option value="independent">Independent</option>
+          </select>
+          <select aria-label="Cluster" id="block">
+            <option value="seed">Resample seeds</option>
+            <option value="prompt">Resample prompts</option>
+          </select>
+        </div>
+        <div class="studyGrid">
+          <section>
+            <div class="flex">
+              <h3 id="compare"></h3>
+              <span class="minor push"><b>━━</b> Integrated &nbsp; ┄┄ Recorded</span>
+            </div>
+            <div id="population"></div>
+          </section>
+          <section class="readout">
+            <div class="flex">
+              <button id="prior" aria-label="Previous lag">‹</button><strong id="lag"></strong
+              ><button id="later" aria-label="Next lag">›</button
+              ><button id="api" class="subtle push">Agent query ↗</button>
+            </div>
+            <h2 id="estimate"></h2>
+            <div id="interval"></div>
+            <div id="record"></div>
+            <p class="minor" id="exposure"></p>
+          </section>
+        </div>
+        <div class="flex">
+          <h3 id="heatTitle"></h3>
+          <div class="minor push" id="scale"></div>
+        </div>
+        <p class="minor" id="tip"></p>
+        <div id="tiles"></div>
+        <footer class="minor" id="designNote"></footer>
+      </div>
+      <div id="desk" hidden>
+        <div class="top flex">
+          <div>
+            <div id="identity"></div>
+            <h2 id="lead"></h2>
+          </div>
+          <div class="push flex">
+            <label
+              >First draw<select id="pairing">
+                <option value="shared">Shared Gumbels</option>
+                <option value="maximal">Maximal agreement</option>
+                <option value="independent">Independent</option>
+                <option value="minimum">Minimum changes</option>
+                <option value="maximum">Maximum changes</option>
+              </select></label
+            >
+            <button id="prev" aria-label="Previous study cell">‹</button
+            ><button id="next" aria-label="Next study cell">›</button>
+          </div>
+        </div>
+        <div id="question"></div>
+        <div class="row">
+          <section id="ranking">
+            <div class="flex">
+              <h3>Positions with different tokens</h3>
+              <span class="legend push"><b>○</b> Recorded &nbsp; <b>●</b> Expected</span>
+            </div>
+            <div id="arms"></div>
+            <div id="explain"></div>
+            <div class="minor" id="windowRange"></div>
+          </section>
+          <section id="risk">
+            <div class="flex">
+              <h3 id="curveTitle"></h3>
+              <label class="flex push"><input id="bounds" type="checkbox" />All pairings</label>
+            </div>
+            <div id="chart"></div>
+            <div id="riskNote"></div>
+          </section>
+        </div>
+        <div class="row lower">
+          <section id="joint">
+            <div class="flex">
+              <h3>First-token pairs</h3>
+              <span class="push" id="count"></span>
+            </div>
+            <p class="minor" id="axes"></p>
+            <div id="matrix"></div>
+            <div class="flex choices">
+              <button id="observed">Recorded pair</button><button id="likely">Most likely split</button
+              ><button id="impact">Largest contribution</button>
+            </div>
+          </section>
+          <section id="paths">
+            <div class="flex">
+              <h3 id="pairTitle"></h3>
+              <div class="push" id="mass"></div>
+            </div>
+            <div class="flex" id="provenance"></div>
+            <p id="prefix"></p>
+            <div id="a"></div>
+            <div id="b"></div>
+            <div id="timeline"></div>
+            <div class="flex controls">
+              <button id="back" aria-label="Previous token">‹</button
+              ><button class="solid" id="play">Play</button
+              ><button id="forth" aria-label="Next token">›</button><span id="step"></span
+              ><button class="push subtle" id="receipt">Agent query ↗</button>
+            </div>
+            <div id="summary"></div>
+          </section>
+        </div>
+        <footer id="foot"></footer>
+      </div>
+    </main>
+    <dialog id="modal">
+      <div class="flex">
+        <h3 id="heading"></h3>
+        <button id="close" class="subtle push">Close ✕</button>
+      </div>
+      <div id="contents"></div>
+    </dialog>
+    <script type="application/octet-stream" id="bank">
+      __BANK__
+    </script>
+    <script>
+      __SCRIPT__
+    </script>
+  </body>
+</html>

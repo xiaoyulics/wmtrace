@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; connect-src __CONNECT__; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Watermark Time Machine · wmtrace</title>
+    <style>
+      __STYLE__
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap flex">
+        <div class="brand">
+          <svg
+            viewBox="0 0 44 38"
+            width="43"
+            height="37"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+          >
+            <path
+              d="M2 23 C11 18 10 4 19 4 S27 29 41 14M2 27 C13 22 11 8 19 8 S27 33 41 18M3 31 C15 25 12 12 19 12 S27 37 41 22M8 33 C17 28 14 16 19 16 S26 40 40 27"
+            /></svg
+          >wmtrace
+        </div>
+        <h1>Time Machine</h1>
+        <div class="space"></div>
+        <nav class="flex">
+          <a id="study" href="/study" hidden>Propagation</a
+          ><a id="openArena" href="/arena" hidden>Compare algorithms</a>
+          <button class="bare" id="recent" data-i="Recent runs|最近运行" hidden></button>
+          <button class="bare" id="help" data-i="Guide|指南"></button>
+          <button id="new">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M8 2v12M2 8h12" /></svg
+            ><span data-i="New run|新录制"></span>
+          </button>
+          <button id="export" class="ink">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M8 1v10m-4-4 4 4 4-4M2 11v3h12v-3" /></svg
+            ><span data-i="Export|导出"></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="flex headrow">
+        <svg
+          viewBox="0 0 20 20"
+          width="17"
+          height="17"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m10 1 8 4.5v9L10 19l-8-4.5v-9zM2 5.5l8 4.5 8-4.5M10 10v9" /></svg
+        ><span id="model"></span><span id="runmeta"></span>
+        <div class="space"></div>
+        <button id="back" hidden></button><span id="env"></span><button class="bare" id="check"></button>
+      </div>
+
+      <div class="layout">
+        <div class="left">
+          <section class="reading">
+            <div class="rowtitle flex">
+              <h2 data-i="Token replay|逐词回放"></h2>
+              <div class="space"></div>
+              <div class="flex little">
+                <label class="flex"
+                  ><input type="checkbox" id="color" /><span data-i="Greenlist|绿名单"></span></label
+                ><button class="bare" id="promptbtn" aria-expanded="false">
+                  <span data-i="Prompt|提示词"></span
+                  ><svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    stroke="currentColor"
+                    fill="none"
+                    stroke-width="1.3"
+                  >
+                    <path d="M2 4l4 4 4-4" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div id="prompt" hidden></div>
+            <div id="sentence"></div>
+            <div id="read" class="flex muted"></div>
+            <div class="deck">
+              <div id="track">
+                <svg id="timeline" role="img" aria-label="Token sensitivity and realized flips"></svg>
+                <input id="scrub" type="range" min="0" step="1" aria-label="Generation step" />
+                <output id="hover" hidden></output>
+              </div>
+              <div class="flex deckfoot">
+                <span><i class="sw mint"></i><span data-i="Switch probability|改选概率"></span></span
+                ><span><i class="sw amber"></i><span id="flips"></span></span>
+                <div class="space"></div>
+                <span id="position"></span>
+              </div>
+              <div class="flex decktop">
+                <div class="flex tools">
+                  <button id="prev" aria-label="Previous token" title="Previous token (←)">
+                    <svg viewBox="0 0 20 20"><path d="M5 4v12M16 4 7 10l9 6Z" /></svg>
+                  </button>
+                  <button id="play" aria-label="Play or pause" title="Play or pause (Space)">
+                    <svg viewBox="0 0 20 20">
+                      <path d="M6 4 16 10 6 16Z" />
+                      <path d="M7 4v12M13 4v12" />
+                    </svg>
+                  </button>
+                  <button id="next" aria-label="Next token" title="Next token (→)">
+                    <svg viewBox="0 0 20 20"><path d="M15 4v12M4 4l9 6-9 6Z" /></svg>
+                  </button>
+                  <span id="clock"></span>
+                </div>
+                <label class="speed"
+                  ><select id="speed" aria-label="Playback speed">
+                    <option value="1150">0.5×</option>
+                    <option value="575" selected>1×</option>
+                    <option value="285">2×</option>
+                    <option value="145">4×</option>
+                  </select></label
+                >
+                <div class="space"></div>
+                <button id="nextflip" class="bare" title="Next switch (N)">
+                  <span data-i="Next switch|下一处分歧"></span
+                  ><svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 18 18"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    fill="none"
+                  >
+                    <path d="m3 5 4 4-4 4m7-8 4 4-4 4" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="comparison">
+            <div class="rowtitle flex">
+              <h2 data-i="Branch comparison|反事实续写"></h2>
+              <div class="space"></div>
+              <span class="small" id="branchSource"></span>
+            </div>
+            <div id="prefix"></div>
+            <svg
+              class="split"
+              viewBox="0 0 600 28"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M300 1C300 22 140 3 140 27" stroke="var(--a)" />
+              <path d="M300 1C300 22 460 3 460 27" stroke="var(--b)" />
+              <circle cx="300" cy="3" r="2.6" fill="var(--ink)" />
+            </svg>
+            <div class="arms">
+              <article class="a">
+                <div class="flex">
+                  <b>A</b><strong data-i="Recorded|原路径"></strong><span id="pa"></span>
+                </div>
+                <div class="prose" id="a"></div>
+                <div id="evidenceA" class="meter"></div>
+                <div id="aFoot" class="little"></div>
+              </article>
+              <article class="b">
+                <div class="flex"><b>B</b><strong id="modeName"></strong><span id="pb"></span></div>
+                <div class="prose" id="b"></div>
+                <div id="evidenceB" class="meter"></div>
+                <div id="bFoot" class="little"></div>
+              </article>
+            </div>
+            <div class="flex" id="difference"></div>
+            <div class="flex actions">
+              <button id="enter" class="ink" hidden data-i="Explore B →|进入 B 轨迹 →"></button
+              ><span id="details"></span>
+            </div>
+          </section>
+        </div>
+        <aside class="knobs">
+          <div class="rowtitle flex">
+            <h2 data-i="Intervention|改变采样决策"></h2>
+            <div class="space"></div>
+            <button id="reset" class="bare" data-i="Reset|重置"></button>
+          </div>
+          <div class="choice">
+            <button id="preset" aria-expanded="false" aria-controls="presets">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 18 18"
+                stroke="currentColor"
+                stroke-width="1.4"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="M3 4v10m0-2c0-6 11-1 11-8" />
+                <circle cx="3" cy="3" r="1.8" />
+                <circle cx="3" cy="15" r="1.8" />
+                <circle cx="14" cy="3" r="1.8" />
+              </svg>
+              <span id="presetName"></span><span class="space"></span
+              ><svg
+                width="14"
+                height="14"
+                viewBox="0 0 12 12"
+                stroke="currentColor"
+                fill="none"
+                stroke-width="1.3"
+              >
+                <path d="M2 4l4 4 4-4" />
+              </svg>
+            </button>
+            <div id="presets" hidden></div>
+          </div>
+          <div class="flex tokens">
+            <div class="pick a">
+              <span id="pickA"></span>
+              <div id="tokenA"></div>
+            </div>
+            <svg
+              width="32"
+              height="22"
+              viewBox="0 0 32 22"
+              stroke="currentColor"
+              stroke-width="1.4"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M2 11h26M21 4l7 7-7 7" />
+            </svg>
+            <div class="pick b">
+              <span id="pickB"></span>
+              <div id="tokenB"></div>
+            </div>
+          </div>
+          <figure>
+            <svg
+              id="flow"
+              viewBox="0 0 320 98"
+              preserveAspectRatio="none"
+              aria-label="Sampling probabilities before and after intervention"
+            ></svg>
+            <figcaption id="curveNote"></figcaption>
+          </figure>
+          <div id="sliders"></div>
+          <div class="flex" id="actrow">
+            <label class="flex little"
+              ><input type="checkbox" id="once" /><span data-i="This step only|仅干预一步"></span
+            ></label>
+            <div class="space"></div>
+            <select aria-label="Continuation length" id="horizon">
+              <option>8</option>
+              <option>16</option>
+              <option selected>32</option>
+              <option>64</option>
+            </select>
+          </div>
+          <button id="fork" class="primary"></button>
+          <button id="oneStep">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            >
+              <path d="M2 10h3C9 10 8 4 13 4h2M5 10c4 0 3 6 8 6h2" />
+              <circle cx="16" cy="4" r="1.7" />
+              <circle cx="16" cy="16" r="1.7" />
+            </svg>
+            <span id="forkLabel">One-step fork</span>
+          </button>
+          <div class="small" id="hint"></div>
+        </aside>
+      </div>
+      <div class="views flex" aria-label="Analysis views">
+        <button
+          id="showMicro"
+          data-panel="micro"
+          data-i="Candidates|候选词"
+          aria-pressed="true"
+        ></button>
+        <button id="showRipple" data-panel="ripple" data-i="Propagation|分歧传播"></button>
+        <button id="showMap" data-panel="decision" data-i="Decision map|决策分区"></button>
+      </div>
+      <section class="panel" id="ripple" hidden>
+        <div class="rowtitle flex">
+          <h2 data-i="How far did the change travel?|一次干预会影响多远？"></h2>
+          <div class="space"></div>
+          <select id="compareMode" aria-label="Intervention for the propagation map"></select>
+          <button id="rippleCSV" class="bare" data-i="Download CSV|下载 CSV"></button>
+        </div>
+        <div class="flex muted">
+          <span
+            data-i="Each column restarts at a different token. Read down to follow the next steps.|每一列从不同位置重新生成，沿列向下看后续 token。"
+          ></span>
+          <div class="space"></div>
+          <span
+            ><i class="sw" style="background:var(--rose)"></i><span data-i="Different ID|选词不同"></span
+          ></span>
+          <span
+            ><i class="sw" style="background:#c1cde5"></i><span data-i="Same ID|选词相同"></span
+          ></span>
+        </div>
+        <canvas
+          id="echo"
+          aria-label="Aligned token ID differences by intervention step and lag"
+        ></canvas>
+        <div class="flex muted">
+          <span class="mono" id="sample"></span>
+          <div class="space"></div>
+          <button id="goto" data-i="Inspect this fork ↑|查看该分支 ↑"></button>
+        </div>
+        <p id="rippleHint" class="muted"></p>
+      </section>
+      <section class="panel" id="micro">
+        <div class="rowtitle flex">
+          <h2 data-i="Sampling details|候选词显微镜"></h2>
+          <span id="origin"></span>
+          <div class="space"></div>
+          <select id="order" aria-label="Sort candidates"></select
+          ><button id="more" class="bare"></button>
+        </div>
+        <div id="meters" class="flex"></div>
+        <div id="why"></div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr id="tHead"></tr>
+            </thead>
+            <tbody id="tBody"></tbody>
+          </table>
+        </div>
+        <p id="explain" class="muted"></p>
+      </section>
+      <section class="panel" id="decision" hidden>
+        <div class="rowtitle flex">
+          <h2 data-i="Temperature and bias|决策分区图"></h2>
+          <div class="space"></div>
+          <span
+            class="muted"
+            data-i="Same prefix and Gumbel draws · click to inspect|固定前缀与随机数 · 点击色块切换参数"
+          ></span>
+        </div>
+        <div class="mapgrid">
+          <div>
+            <div id="heat"></div>
+            <div class="flex" id="axes"></div>
+          </div>
+          <div id="mapKey"></div>
+        </div>
+        <div id="sweep">
+          <h3 id="sweepTitle"></h3>
+          <p
+            class="muted"
+            data-i="Bias is sampled every 0.05 from 0 to 8. Select a range to try its nearest sampled setting.|偏置在 0 至 8 之间以 0.05 扫描。点击范围，试用该区间内最近的网格值。"
+          ></p>
+          <div id="regions" class="flex"></div>
+        </div>
+      </section>
+      <footer class="flex muted">
+        <span id="foot"></span>
+        <div class="space"></div>
+        <button class="bare" id="lang"></button><span>wmtrace 0.6.0</span>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <div class="flex">
+        <h2 id="dTitle"></h2>
+        <div class="space"></div>
+        <button class="bare" id="close" aria-label="Close">✕</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+    __PULSE__
+    <script type="application/json" id="payload">
+      __DATA__
+    </script>
+    <script>
+      __SCRIPT__
+    </script>
+  </body>
+</html>
