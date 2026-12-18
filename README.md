@@ -1,128 +1,264 @@
 <p align="center">
-  <img src="docs/elsewhen.svg" width="100%" alt="Elsewhen — Explore the futures a model could have taken.">
+  <img src="docs/wmtrace.svg" width="100%" alt="wmtrace — Trace what an LLM watermark changes, one token at a time.">
 </p>
 
 <p align="center">
-  <b><a href="https://xiaoyulics.com/elsewhen/">Open the Observatory</a></b> ·
-  <a href="#run-an-experiment">Quickstart</a> ·
-  <a href="docs/protocol.md">Agent protocol</a> ·
-  <a href="docs/watermark.md">Watermark Lab</a> ·
-  <a href="README.zh-CN.md">中文</a>
+  <a href="https://xiaoyulics.com/wmtrace/"><b>Explore the study</b></a> ·
+  <a href="https://xiaoyulics.com/wmtrace/arena.html">Arena</a> ·
+  <a href="https://xiaoyulics.com/wmtrace/time-machine.html">Time Machine</a> ·
+  <a href="https://xiaoyulics.com/wmtrace/atlas.html">Fork atlas</a> ·
+  <a href="docs/algorithms.md">Plugin API</a> ·
+  <a href="docs/agents.md">Agent guide</a>
 </p>
 
-> **We built tools to train models, evaluate models, and deploy models.**<br>
-> **We are building tools to investigate the futures they never took.**
+## How far can one watermarked token change a generation?
 
-A model begins a sentence with *As the sun rises*. Change the decoding rule for one token and the model writes *rose*. Then the next eleven tokens agree, word for word. Has the effect worn off?
+Turn on a watermark for a single draw. Turn it off. Give the two continuations the same random numbers at every later step. When does the text stop changing?
 
-At the twelfth step, one bakery smells of **pastries**. The other smells of **roasting vegetables**.
+In one recorded generation, Gamma turns *As the sun rises* into *As the sun rose*. **The next eleven tokens agree.** Then one path chooses *pastries* and the other chooses *roasting*. You can [replay Trial 106](https://xiaoyulics.com/wmtrace/) down to the candidate scores and the shared draw.
 
-Elsewhen is an open-source toolkit for running that experiment. Save a decision, intervene briefly, restore the original policy and replay both continuations with the same random draws. A researcher can follow the split in a browser. An agent can find it, test the claim and hand back the exact step.
+[![Interactive comparison of one-step watermark interventions](docs/pulse.png)](https://xiaoyulics.com/wmtrace/forks.html)
 
-[![Elsewhen Observatory showing two real SmolLM2 continuations at the second split, with eleven matching tokens between the differences.](docs/observatory.png)](https://xiaoyulics.com/elsewhen/#case=bakery&lag=12)
+**wmtrace** is an open-source Python toolkit for LLM watermarking research. Compare watermark processors under matched sampling, trace how a decision propagates and audit how detectors choose their thresholds. A researcher and an agent can inspect the same evidence.
 
-<p align="center"><em>Trial 106 · SmolLM2-135M-Instruct · seed 8149478 · one Gamma step · original decoding resumes at +1</em></p>
+| Research question | Start here |
+| --- | --- |
+| How do KGW, Unigram, Gamma and my own algorithm change the same logits? | [Arena](https://xiaoyulics.com/wmtrace/arena.html) · [Write a processor](docs/algorithms.md) |
+| What changes if I switch the watermark for just one token? | [One-step Fork](https://xiaoyulics.com/wmtrace/forks.html) · [Time Machine](https://xiaoyulics.com/wmtrace/time-machine.html) |
+| Is a difference typical across models, prompts and seeds? | [768-fork study](https://xiaoyulics.com/wmtrace/) · [Interval guide](docs/intervals.md) |
+| How much did the first random draw matter? | [Fork atlas](https://xiaoyulics.com/wmtrace/atlas.html) · [Joint winner law](docs/coupling.md) |
+| What happens to false positives after searching multiple keys? | [Detector audit](https://xiaoyulics.com/wmtrace/audit.html) · [Replication](docs/replication.md) |
 
-## Run an experiment
+## Quickstart
 
-**No installation.** [Start at the second split](https://xiaoyulics.com/elsewhen/panel.html#case=trial-106&lag=12) or download the [13-case Observatory](https://github.com/xiaoyulics/elsewhen/releases/download/v0.1.0/elsewhen.html) or the [complete replay panel](https://github.com/xiaoyulics/elsewhen/releases/download/v0.1.0/elsewhen-panel.html) and open the HTML file locally. Use the arrow keys to move one step. Switch to **Temperature 1.5** without moving the playhead. Look at what stays the same.
-
-**Python 3.9+** · Use a fresh environment. Replay works with the standard library, offline, without weights or an API key.
+Python 3.9+ · Standard library replay · Optional CPU inference · Research preview 0.6.0
 
 ~~~sh
-git clone https://github.com/xiaoyulics/elsewhen.git
-cd elsewhen
+git clone https://github.com/xiaoyulics/wmtrace.git
+cd wmtrace
 python -m pip install .
-elsewhen demo --open
-elsewhen inspect bakery --lag 12
-elsewhen twins trial-106
+wmtrace verify-study --html study.html --csv curves.csv
 ~~~
 
-The last command asks a different question. **Could you tell which intervention happened by reading all 24 token IDs?** In this example, Gamma, Unigram, Adaptive and a one-step temperature increase produce exactly the same sequence. All four select *rose* under the same draw, then the original decoder sees the same history and future draws. A single path cannot distinguish those four decisions here.
+Open `study.html` locally. No weights or API key are needed for the recorded examples. To run a new prompt, see [local model setup](docs/models.md). To cite the software, use [CITATION.cff](CITATION.cff).
 
-<details>
-<summary><b>Audit the result</b> · 66 of 152 changed watermark trials shared their path with another watermark</summary>
+## Give an agent a research question
 
-The original panel crosses two model checkpoints, six prompts, sixteen seeds and four watermark processors. Of the 768 one-step interventions, 152 changed the first token. Among those 152, 66 belong to a group of two or more watermark methods with the same changed sequence in a matched context. There are 29 such groups. The temperature probes are separate.
+Install the package with `python -m pip install .` or run `PYTHONPATH=src python -m wmtrace` from this checkout. The recorded study, paired counterfactuals and analytical tools run locally without model downloads.
 
 ~~~sh
-python examples/indistinguishable.py
-elsewhen agent occupancy '{"trial":106}'
-elsewhen verify --full
+wmtrace agent --mcp
 ~~~
 
-[Every matching group](docs/indistinguishable.json) · [Counting script](examples/indistinguishable.py) · [Mathematical derivation](docs/occupancy.md)
-
-What if the one recorded draw was unusual? Integrating over the shared Gumbel noise at those 192 fixed contexts gives **37.710%** for the pooled fraction of changed choices that share their new ID with another watermark. A separate check using 25,165,824 five-arm draws gave **37.713%**. These are re-draws of recorded distributions. They add no new prompts or model calls. See the [counts and audit](docs/occupancy-audit.json).
-
-</details>
-
-## From one fork to thousands
-
-The [field study](https://xiaoyulics.com/elsewhen/field.html#case=scale-0-1-4-kgw&lag=12) compares three watermark interventions and four decoding changes across two SmolLM2 checkpoints, 24 completion prompts and 16 shared seeds. Each of the **5,376 paired trajectories** runs for up to 48 tokens. Click a curve to inspect the pairs that contributed at that lag.
-
-Of the [1,792 pairs that changed at the switch](docs/field-summary.json), **1,133** later agreed at a position and then split again. Stopping the replay at the first matching token would miss each of those later differences.
-
-[![Field study with a propagation curve and a linked pair of continuations](docs/field-study.png)](https://xiaoyulics.com/elsewhen/field.html#case=scale-0-1-4-kgw&lag=12)
+For an agent with a shell, use individual tools or keep one process open for a sequence of requests.
 
 ~~~sh
-elsewhen scale --html field.html --csv curves.csv
-elsewhen agent --field field_point '{"model":0,"arm":"gamma","lag":12,"limit":3}'
+wmtrace agent --schema
+wmtrace agent --jsonl < examples/queries.jsonl
+wmtrace agent atlas '{"trial":32,"lag":12,"limit":2}'
+wmtrace agent integrated '{"target":"gamma","reference":"kgw","lag":12}'
+python examples/research_agent.py --output evidence
 ~~~
 
-A point measures the fraction of **paired token IDs that differ at that step**. Once either path stops, it leaves subsequent denominators. The bands are pointwise 95% bootstrap intervals over seed blocks with prompts fixed. They do not measure semantic distance or establish a ranking on new prompts.
+Ask it to **find a case where identical next-token distributions are followed by a split**, identify the exact trial and lag, and check what happens under a different first draw. The [MCP example](examples/research_agent.py) finds a witness, tests the recorded decisions, evaluates sensitivity to removing blocks and writes replayable evidence. The agent can inspect IDs and scores without reading prompt text. Export and inference are separately enabled by the operator.
 
-[Study design and GPU runner](docs/scale.md) · [Original 768-trial study](docs/study.md) · [Interval guide](docs/intervals.md) · [Sensitivity to coupling](docs/coupling.md)
+[Agent guide](docs/agents.md) · [MCP config](examples/mcp.json) · [Counterexample search](docs/witness.md) · [Leave-one-block-out analysis](docs/influence.md)
 
-## Five labs, one question
+An agent can return a portable brief and a machine-readable manifest. Use `wmtrace verify-brief manifest.json --html brief.html` to recompute the claims against the same study and check the rendering. The verifier uses a fixed read-only analysis.
 
-| Lab | What can you change for one step? | Evidence today |
-| --- | --- | --- |
-| [Watermark](docs/watermark.md) | Substitute a logit processor. How far does a single marked choice travel? | Live local inference, recorded studies, [plugin API](docs/algorithms.md) |
-| [Sampling](docs/sampling.md) | Change temperature, top-p or top-k. Which tokens become possible? | Real model captures, candidate scores and shared noise |
-| [Agent](docs/core.md) | Force a courier to detour. Can identical actions hide different positions? | A replayable grid simulation |
-| [Reasoning](docs/pilots.md) | Corrupt a register. Can a correct final answer conceal the error? | A checked arithmetic program |
-| [Alignment](docs/pilots.md) | Favor urgent requests for a step. Which later request loses a slot? | A constrained allocation simulation |
+## Explore the paths a single recording missed
 
-The last three labs are small programs with observable state and known rules. They demonstrate experiments that can be checked end to end. They provide no evidence about a language model’s private reasoning or safety.
+In Trial 32, a one-step KGW switch changed **0 of 24** token IDs. With the same prefix and future random fields, Adaptive changed **24 of 24**. Integrating over the first draw reverses the order for this example. KGW has **12.26** expected changes and Adaptive **10.03**. One observed pair can be a poor description of its prefix.
 
-## Bring your own system
+~~~sh
+wmtrace atlas --trial 32 --html fork-atlas.html --csv integrated.csv
+~~~
 
-**Core** checkpoints JSON state, forks at an absolute index and addresses random draws by step and label. **Observatory** turns a pair into a portable HTML replay. Here a second server briefly helps a queue.
+![A first-token probability matrix, an expected path comparison and two linked continuations](docs/atlas.png)
+
+Open **Across trials** to compare the integrated estimate with the observed curve, including pointwise block intervals. Choose a lag and a prefix to replay the pair. Change how the first draw is shared or ask for the attainable extrema of the whole-window count. The conditional rollouts reuse the original processor and all future fields.
+
+[How the atlas works](docs/atlas.md) · [Joint winner law](docs/coupling.md) · [Whole-window bounds](docs/transport.md) · [Panel estimates](docs/integrated.md) · [Evidence checks](docs/atlas-verification.json)
+
+![An integrated curve with a recorded analogue and the underlying prompt-by-seed matrix](docs/across.png)
+
+For example, at +12, the observed Gamma minus KGW gap is **6.93 percentage points** when each arm uses its own surviving pairs. Integrating the first draw reduces the gap to **0.71 points**. The pointwise 95% seed-block interval runs from **−0.99 to 2.37 points**. This exploratory comparison holds the two models and six prompts fixed. The interval includes zero and does not establish equivalence.
+
+## From a curve to a single draw
+
+Run this from a source checkout and open `study.html`. The report includes **768 recorded forks** from two SmolLM2 checkpoints, six prompts, sixteen seeds and four watermarking algorithms. You can explore it offline without downloading model weights.
+
+~~~sh
+PYTHONPATH=src python3 -m wmtrace verify-study --html study.html --csv curves.csv
+~~~
+
+Start with **Gamma at +12**. Twelve draws after the switch, the paths chose different token IDs in **46 of 185** pairs that reached that step. That’s **24.9%** with a pointwise 95% bootstrap interval of **19.8% to 29.9%** when resampling seeds on this panel.
+
+![Gamma at +12 with Trial 106 open in the propagation study](docs/study.png)
+
+In **Trial 106**, Gamma changes “As the sun **rises**” to “As the sun **rose**”. The next **11 tokens match** under the original sampler and shared random draws. Then one path chooses “pastries” and the other chooses “roasting”. Open **Time Machine** to see which candidates competed for that token.
+
+Choose **By model** or **By prompt** to compare small multiples on a common scale. Select **vs KGW** to estimate paired differences on matched trials. To run your own grid, edit the [example plan](examples/study.json) and use `wmtrace study` with local models and your own Python processors.
+
+Open **Trace map** to follow one prompt, model, seed and position across all four switches. Select any colored cell to inspect its exact tokens. **Sensitivity** compares the expected and observed first-token changes. In this panel, 69 of the 152 forks that changed the first token later matched and split again. **Full windows** keeps the same pairs at every lag to check the effect of early stopping.
+
+[Read the sensitivity diagnostics](docs/sensitivity.md) · [Run a study](docs/study.md) · [Interpret paired curves and confidence intervals](docs/intervals.md) · [Shared draw checks](docs/study-verification.json) · [Model cross-checks](docs/study-crosscheck.json)
+
+## Switch a watermark for exactly one token
+
+Open the [one-step debugger](docs/pulse.md) from a source checkout. The first command creates an offline, interactive comparison using recorded model runs. The second starts a local Python server for new forks.
+
+~~~sh
+PYTHONPATH=src python3 -m wmtrace arena --fork -o forks.html
+# After installing .[hf] and preparing the snapshots
+wmtrace arena --live --fork --open --snapshot ./smol-135m --model smol-360m=./smol-360m --plugin adaptive=examples/my_watermark.py:mark
+~~~
+
+In **Arena**, click a token in a trajectory and choose **Fork**. In **Time Machine**, use **Switch algorithm**. The fork keeps the entire prefix, changes the algorithm for one draw, then restores the original schedule on each path’s own history. The two paths share the same random number for each absolute step and vocabulary ID.
+
+Try **Jump to #27**. On the bundled 135M path, switching off KGW at #12 changes “dusty soil” to “forgotten memories”. The two paths then choose **13 identical token IDs** before separating again at #27. The chart can show total variation or the conditional probability of drawing different IDs. The ticks mark the IDs actually drawn. A single run measures positional changes over the observed window. It does not establish a typical duration or the size of a semantic change.
+
+The offline example includes 480 forks across two models. Choose a cell on the **Fork map** to inspect a different intervention and lag. For new prompts, additional algorithms or longer windows, use live mode. Export a self-contained HTML replay, candidate-level JSON or per-step CSV. [Python API, plugin example and verification](docs/pulse.md)
+
+## Compare algorithms and models
+
+From a source checkout, open a recorded two-model experiment without installing dependencies.
+
+~~~sh
+PYTHONPATH=src python3 -m wmtrace arena -o arena.html
+~~~
+
+Open `arena.html`. At step 12 of SmolLM2-360M, the five paths select **of**, **star**, **space**, **us** and **astronomer**. Switch from **Own paths** to **Same prefix**. All five now choose **of**. Change the reference to any algorithm and inspect the scores, truncation and common Gumbel draws.
+
+![Five synchronized paths on one prompt](docs/arena.png)
+
+### Plug in a watermark
+
+A processor receives a `Step` and a full, private CPU logits tensor. Return adjusted logits. wmtrace takes care of sampling, branching, prefix reuse, alignment and recording. See the [example processor](examples/my_watermark.py) and [plugin guide](docs/algorithms.md). Load only trusted Python code.
+
+~~~sh
+python -m pip install '.[hf]'
+wmtrace arena --live --open --plugin adaptive=examples/my_watermark.py:mark
+~~~
+
+**New experiment** starts your own generation. The default local engine uses SmolLM2-135M. To select both example models, follow the [snapshot guide](docs/models.md) and add `--snapshot ./smol-135m --model smol-360m=./smol-360m`. The public report contains a no-watermark control, contextual KGW, fixed Unigram, Gamma reweighting and an entropy-gated example plugin.
 
 ~~~python
 from pathlib import Path
-from elsewhen import Experiment, case_from_pair, render, verify_pair
+import wmtrace as wm
 
-def queue(backlog, step, draws, intervention):
-    arrivals = int(draws.uniform("arrivals") * 4)
-    served = 2 if intervention == "extra server" else 1
-    backlog = max(0, backlog + arrivals - served)
-    return backlog, backlog
-
-run = Experiment(start=4, step=queue, seed=42, horizon=24).run()
-pair = run.fork(at=3, intervention="extra server")
-assert verify_pair(pair.to_dict(), queue)["replayed"]
-view = case_from_pair(pair, title="One extra server", unit="tick")
-Path("queue.html").write_text(render(view), encoding="utf-8")
+lab = wm.Arena()
+lab.register("gentle", wm.KGW(delta=0.75))
+lab.register("mine", wm.load_plugin("examples/my_watermark.py:mark"))
+run = lab.compare("What do pulsars sound like?", seed=2026, steps=32)
+print(wm.paired_summary(run, reference="plain"))
+Path("report.html").write_text(wm.render_arena(run), encoding="utf-8")
 ~~~
 
-**Atlas** asks how much the first draw mattered. Integrate over possible first-token pairs, then follow each stored continuation under the original suffix draws. [Explore the atlas](docs/atlas.md) or [inspect the joint law](docs/coupling.md).
+[Compare and reproduce](docs/arena.md) · [Register your own model](docs/models.md) · [Write an algorithm](docs/algorithms.md) · [Full-vocabulary checks](docs/arena-verification.json)
 
-**Protocol** gives agents the same experiment IDs and observations. Start with a read-only server, expose a larger field study when needed, or keep an agent in a single JSONL process.
+For recursive branches, forced tokens and sampling changes, use Time Machine below. For decisions about a detector's search policy, use the separate detector viewer.
+
+
+## Watermark Time Machine
+
+From a source checkout, create an offline debugger with one command. No installation or model download is needed.
 
 ~~~sh
-elsewhen agent --schema
-elsewhen agent --field --mcp
+PYTHONPATH=src python3 -m wmtrace debug -o debugger.html
 ~~~
 
-[Connect an MCP client](examples/elsewhen-mcp.json) · [Ask for a counterexample](docs/witness.md) · [Export a replay and evidence](docs/protocol.md) · [Run an autonomous study](docs/agents.md)
+Open `debugger.html` and select **token 12**. SmolLM2 wrote “old books and **dusty** soil”. Remove the green bias for a single draw and the same random numbers give “old books and **forgotten** memories”. The bias returns at token 13. Over 32 aligned positions, including the intervention, **19 token IDs differ**. Leave the bias off and 25 differ. These counts describe one prompt and seed.
 
-## Reproduce and extend
+![Time Machine comparing the recorded path with a continuation generated without green bias](docs/time-machine.png)
 
-- **Check the recordings** with `elsewhen verify --full`. For fresh model calls, install `python -m pip install '.[hf]'` and follow the [model guide](docs/models.md). Replay checks stored choices. Rerunning inference also requires compatible weights, numerics and software.
-- **Add an algorithm** using the [example processor](examples/my_watermark.py). The distribution includes `wmtrace` and the original recording formats. Use a fresh environment if you previously installed standalone `wmtrace`.
-- **Contribute a counterexample** with a precise intervention, matching assumptions and a small [replayable failure](CONTRIBUTING.md). Please remove private prompts, credentials and sensitive data before sharing.
-- **Cite the software** using [CITATION.cff](CITATION.cff). Code is [MIT licensed](LICENSE). The derived KGW audit panel and associated tables use CC BY-SA 4.0. See [data sources and attribution](NOTICE.md).
+Click a word or scrub through the 96 steps. Press **Space** to play, **← / →** to step and **N** to jump to a changed draw. Inspect the logits and shared noise, try five recorded interventions at every position, or change the sampling parameters for an immediate one-step comparison.
 
-<p align="center"><i>Explore the futures a model could have taken.</i></p>
+To write your own prompt, regenerate arbitrary branches and export a paired HTML report, install the optional model dependencies from the checkout.
+
+~~~sh
+python -m pip install '.[hf]'
+wmtrace debug --live
+~~~
+
+Open the loopback URL printed in the terminal. The first model request loads a pinned [SmolLM2-135M-Instruct snapshot](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b3b4b768ec3050bf629380bac). Pass `--snapshot /path/to/snapshot` to use local files. The interface opens in English. A language switch and `--lang zh` are available.
+
+**[Time Machine guide](docs/time-machine.md)** · [How the sampler works](docs/time-machine.md#what-the-sampler-holds-fixed) · [How to verify a recording](docs/time-machine.md#check-a-result)
+
+## Replay the detector search
+
+Use the separate detector viewer to inspect localization and false positives. These commands use the source tree with no model dependencies.
+
+~~~sh
+PYTHONPATH=src python3 -m wmtrace demo --trace sample.wmtrace.json
+PYTHONPATH=src python3 -m wmtrace replay sample.wmtrace.json
+~~~
+
+Open `wmtrace.html` in a modern browser. For the commands below, install from this checkout with `python -m pip install .` or use the local wheel.
+
+1. **Signal replay.** Select **Clean**. At the winning coordinates the tail rank is 0.023. Let each of 999 reference keys search the same 390 windows and it becomes 0.274. Now insert one sentence. The peak covers 48 tokens even though only 19 were inserted. The public key makes this an illustration.
+2. **Key audit.** Select all ten keys and three prefix lengths. Compare per-test calibration and calibration of the final maximum. Click a column, a row or a single cell to change the rule. The counts preserve overlap across tests on the same texts.
+3. Export a trace and rerun the scan. Both the browser and Python use original token coordinates and a shared exclusion mask. Switch language in the header or use `wmtrace demo --lang zh`.
+
+![Splice experiment using one real generation pair](docs/replay.png)
+
+## Bring your own detector
+
+**I have document scores.** Export one JSON object per document and fixed detector. No key material, model weights or prompt text are needed. The checked-in toy file demonstrates the schema.
+
+~~~json
+{"id":"a","key_id":"k1","label":0,"score":0.12,"group":"news"}
+~~~
+
+~~~sh
+wmtrace audit examples/scores.jsonl --threshold 0.8 --target 0.01
+wmtrace audit examples/scores.jsonl --policy examples/rule.json
+~~~
+
+`audit_scores` compares each score with an inclusive cutoff and reports counts, TPR and simultaneous one-sided FPR upper bounds. With `--require-target` the CLI exits 1 if any observed cell lacks evidence for the requested target. Invalid input exits 2. A pipeline should also check the presence of expected cells. [Assumptions and sample size](docs/risk.md)
+
+**I test multiple keys or configurations.** Give each test its own `key_id`, use one common document ID across tests and supply a complete rectangular panel. `audit_policy` counts one decision per document, with no independence assumption across tests. A missing or duplicated test fails validation. Supply `min_hits=2` for a two-hit rule.
+
+~~~python
+from wmtrace import audit_policy, rank_threshold
+
+# Each calibration item is one document's fixed vector of test scores.
+def evaluate(calibration_vectors, test_rows):
+    threshold = rank_threshold((max(v) for v in calibration_vectors), target=0.01)
+    return audit_policy(test_rows, thresholds={"k1": threshold, "k2": threshold})
+~~~
+
+The calibration and evaluation documents must be disjoint. The [worked replication](docs/replication.md) uses 300,000 public scores on 10,000 unmarked outputs. The original study reports single-test rates. Our additional rule comparison uses its two 5,000-document splits.
+
+**I can score each token.** Wrap a function `score(ids, key)` that returns one number per position and `None` for unavailable positions. Alternatively, construct `Trace(rows=...)` directly from cached contributions. The first row is the candidate and the rest are matched controls. See [custom.py](examples/custom.py) for an executable toy scorer or [HFLeftHash](docs/hf.md) for a tested CPU adapter.
+
+~~~python
+from pathlib import Path
+from wmtrace import demo, run, Plan, render_html
+
+trace = demo(insert=19)
+result = run(trace, Plan(widths=(16, 32, 48, 64, 96)))
+print(result["windows"], result["winner_only_rank"], result["search_rank"])
+# 485 0.001 0.028
+trace.save("story.wmtrace.json")
+Path("story.html").write_text(render_html(trace), encoding="utf-8")
+~~~
+
+~~~sh
+wmtrace replay story.wmtrace.json --deduplicate --widths 16 32 64
+wmtrace view story.wmtrace.json -o story.html
+~~~
+
+The whole text is always included. A bare `--widths` requests the whole text alone. Only a predeclared selection plan supports confirmatory interpretation. [Trace format and statistical contract](docs/trace.md)
+
+## Scope
+
+- The original Time Machine tape uses a CPU model and a one-token lefthash watermark. The one-step workspace also accepts registered algorithms and Arena model adapters. The detector viewer supports additive evidence with a common mask. Document score audits work for arbitrary scalar detectors. The KGW selfhash scores in the key audit come from a separate published experiment.
+- A trace lets a reviewer recompute downstream statistics. It cannot verify the generator, the key sampler, the honesty of the exported scores or the absence of other searches. Shared scores may leak information. Use public experimental keys and cleared text for public fixtures.
+- No result establishes authorship. FPR control does not imply detection power or robustness. This library does not recognize arbitrary AI text.
+
+## Build on it
+
+See [contribution guidelines](CONTRIBUTING.md), the [research roadmap in Chinese](docs/vision.zh.md) and [data attribution](NOTICE.md). The source uses MIT. The derived KGW score panel, its tables and [replication write-up](docs/replication.md) use CC BY-SA 4.0. The demo makes no network requests during computation. Optional generation and public-data rebuild scripts download the documented inputs.
+
+Related projects include [MarkLLM](https://github.com/THU-BPM/MarkLLM) for watermark algorithms and pipelines, [WaterSeeker](https://github.com/THU-BPM/WaterSeeker) for localization and [watermark_validity](https://github.com/Nghi-Dao/watermark_validity) for experiments on fixed-key validity. wmtrace aims to make both generation and evaluation decisions reproducible.

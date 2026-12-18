@@ -83,9 +83,9 @@ class _Session:
                 "id": rid,
                 "result": dict(
                     protocolVersion=self.legacy,
-                    serverInfo=getattr(self.reader, "server_info", _SERVER),
+                    serverInfo=_SERVER,
                     capabilities=_CAPABILITIES,
-                    instructions=getattr(self.reader, "instructions", _INSTRUCTIONS),
+                    instructions=_INSTRUCTIONS,
                 ),
             }
         elif method == "server/discover" or (not self.legacy and method != "ping"):
@@ -99,7 +99,7 @@ class _Session:
             result = dict(
                 supportedVersions=[_MODERN, *_LEGACY],
                 capabilities=_CAPABILITIES,
-                instructions=getattr(self.reader, "instructions", _INSTRUCTIONS),
+                instructions=_INSTRUCTIONS,
             )
         elif method == "tools/list":
             if params.get("cursor") is not None:
@@ -130,10 +130,7 @@ class _Session:
             return _error(rid, -32601, "Method not found")
 
         if version == _MODERN:
-            result.update(
-                resultType="complete",
-                _meta={_NAMESPACE + "serverInfo": getattr(self.reader, "server_info", _SERVER)},
-            )
+            result.update(resultType="complete", _meta={_NAMESPACE + "serverInfo": _SERVER})
         return {"jsonrpc": "2.0", "id": rid, "result": result}
 
 

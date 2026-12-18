@@ -1,19 +1,4 @@
-# Contributing to Elsewhen
-
-The most useful contribution starts with a question and ends with a small replay somebody else can verify. Include the version, model revision, prompt or synthetic substitute, intervention, seed, coupling and expected observation. Never include credentials, private data or model weights.
-
-- For an environment, start from [Core](docs/core.md) and include an executable transition, a no-intervention control and a case where observation and state differ.
-- For a watermark, follow the [processor API](docs/algorithms.md). Record the algorithm settings and test it against an unmodified branch.
-- For a field study, include the [capture plan](docs/scale.md) and report stopping, uncertainty and missing observations.
-
-~~~sh
-python -m pip install .
-python -m unittest discover -s tests
-elsewhen verify --full
-elsewhen scale --html field.html
-~~~
-
-## Watermark Lab
+# Contributing a reproducible failure
 
 A small, executable counterexample is useful even without a new watermark scheme. Include a public test vector or a synthetic fixture, the exact upstream revision and a command that reproduces the mismatch. Describe the decision affected. Do not include secret keys, private prompts or copyrighted corpora without redistribution rights.
 
@@ -49,7 +34,7 @@ Run `wmtrace arena` and `node tests/arena.cjs arena.html`. For the live check, s
 
 ## One-step interventions
 
-Use `wmtrace arena --fork -o forks.html` and `wmtrace debug -o time-machine.html` in the same folder, then run `node tests/pulse.cjs forks.html`. For live testing, serve the two pinned checkpoints and Adaptive plugin using the [Watermark Lab command](docs/watermark.md) and pass the printed URL to the same script. For independent replay of the complete fork map, run `python examples/check_pulses.py`. Add `--noise` with the optional dependencies installed. See [the intervention guide](docs/pulse.md) for regeneration.
+Use `wmtrace arena --fork -o forks.html` and `wmtrace debug -o time-machine.html` in the same folder, then run `node tests/pulse.cjs forks.html`. For live testing, serve the two pinned checkpoints and Adaptive plugin using the README command and pass the printed URL to the same script. For independent replay of the complete fork map, run `python examples/check_pulses.py`. Add `--noise` with the optional dependencies installed. See [the intervention guide](docs/pulse.md) for regeneration.
 
 If editing a processor, rerun the corresponding comparison and fork examples. Source fingerprints and recording hashes deliberately prevent stale demo data from silently replacing the selected live algorithm. Keep indices absolute and preserve the per-ID draws after divergence.
 

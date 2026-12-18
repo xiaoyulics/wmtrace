@@ -1,40 +1,53 @@
-"""Build standalone demos and a small navigation row for the hosted edition."""
+"""Publish the same recorded watermark experiments available in the Python package."""
 
 from pathlib import Path
-
-from elsewhen import render, verify
-from elsewhen.field import Field, bundled_paths
+import re
+import subprocess
+import sys
 
 ROOT = Path("site")
-PAGES = {"index.html": "Observatory", "panel.html": "All trials", "field.html": "Field study"}
+PAGES = {
+    "index.html": ("Propagation", "verify-study --html"),
+    "arena.html": ("Arena", "arena -o"),
+    "time-machine.html": ("Time Machine", "debug -o"),
+    "forks.html": ("One-step Fork", "arena --fork -o"),
+    "atlas.html": ("Fork atlas", "atlas --trial 32 --html"),
+    "audit.html": ("Detector audit", "demo --lang en -o"),
+}
 STYLE = """
-.elsewhere {display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;
-    padding:10px 0;color:#536774;font-size:13px;border-bottom:1px solid #d7deda}
-.elsewhere a {text-decoration:none;color:inherit}
-.elsewhere a:last-child {margin-left:auto}
-.elsewhere strong,.elsewhere a:hover {color:#006e69}
-@media(max-width:580px){.elsewhere{font-size:12px;gap:5px 12px}}
+#wm-pages {
+  background:#f2f5fb; display:flex; align-items:center; gap:6px 22px; flex-wrap:wrap;
+  margin:0; padding:10px clamp(15px,5vw,90px); color:#4c5978; border-bottom:1px solid #e0e5ef;
+  font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+#wm-pages a {text-decoration:none; color:inherit}
+#wm-pages a:last-child {margin-left:auto}
+#wm-pages strong,#wm-pages a:hover {color:#274783}
+@media(max-width:680px){#wm-pages{font-size:12px;gap:6px 14px}}
 """
 
 
-def write(page, html):
+def publish(page, command):
+    path = ROOT / page
+    subprocess.run([sys.executable, "-m", "wmtrace", *command.split(), str(path)], check=True)
     links = [
         f'<strong aria-current="page">{title}</strong>'
         if file == page
         else f'<a href="{file}">{title}</a>'
-        for file, title in PAGES.items()
+        for file, (title, _) in PAGES.items()
     ]
-    links.append('<a href="https://github.com/xiaoyulics/elsewhen">GitHub ↗</a>')
-    nav = '<nav class="elsewhere" aria-label="Experiments">' + "".join(links) + "</nav>"
-    html = html.replace("</style>", STYLE + "</style>", 1).replace(
-        "</header>", "</header>" + nav, 1
+    links.append('<a href="https://github.com/xiaoyulics/wmtrace">GitHub ↗</a>')
+    nav = '<nav id="wm-pages" aria-label="Watermark experiments">' + "".join(links) + "</nav>"
+    html = path.read_text(encoding="utf-8").replace(
+        "</head>", "<style>" + STYLE + "</style></head>", 1
     )
-    (ROOT / page).write_text(html, encoding="utf-8")
+    html, count = re.subn(r"<body(?: [^>]*)?>", lambda m: m.group() + nav, html, count=1)
+    if count != 1:
+        raise ValueError(f"no document body in {page}")
+    path.write_text(html, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    verify(full=True)
     ROOT.mkdir(exist_ok=True)
-    write("index.html", render())
-    write("panel.html", render(panel=True))
-    write("field.html", Field(bundled_paths()).html())
+    for page, (_, command) in PAGES.items():
+        publish(page, command)
